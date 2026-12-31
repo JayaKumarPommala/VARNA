@@ -70,3 +70,30 @@ The complete pinned DCS CoNLL-U corpus was downloaded from its commit archive an
 | Additional compound member groups | — | 44,063 |
 
 The new layer only touches previously open, clean forms. It accepts exact written forms or replayable internal vowel junctions/unchanged concatenation with every member attested as a DCS nominal stem or final word. Both branchings are supported. Limits: 40 native tokens, depth 3, 8 hypotheses per node; 8,343 forms hit search limits or are over length. These are **candidates, not resolved Sanskrit contextual morphology**. One exact member attestation is retained per surface member; alternative senses and grammatical analyses are not exhausted. Marked forms and unresolved source text are not guessed. The complete source and queue manifests, plus 19 hashed analysis shards, remain separate from the earlier indices.
+
+## Reverse Pāṇinian candidate derivation (2026-12-31)
+
+This additive pass starts from the 27,735 open occurrences in the whole-corpus queue and checks all 21,930 clean occurrences for bounded reverse derivations. The 5,805 marked occurrences are deliberately not promoted. It does not repeat exact-type matching. The pinned Pāṇini engine is `aba3c2da1f81c2dd813bb7a90798413067a68b8c`; the DCS corpus pin is unchanged. All 16,051 source-file SHA-256 values were verified again before use.
+
+| Measure | Prior | Current |
+|---|---:|---:|
+| Candidate-bearing written occurrences | 94,323 | 101,599 |
+| Remaining open | 27,735 | 20,459 |
+| New candidate-bearing occurrences (union) | — | 7,276 |
+| New distinct written forms | — | 5,074 |
+| New occurrences with nominal candidates | — | 72 |
+| New occurrences with finite candidates | — | 4 |
+| New occurrences with external sandhi candidates | — | 7,243 |
+| Occurrences with both morphology and sandhi candidates | — | 43 |
+| Nominal / finite candidate rows | — | 119 / 7 |
+| External sandhi candidate rows | — | 24,017 |
+| Three-word external sandhi candidate rows | — | 19,484 |
+| Forms with bounded search limits | — | 5 |
+
+Only completed, exact native forward replay is accepted. A proposed regular masculine/neuter a-stem or feminine āp-stem hypothesis is qualified by an independently annotated DCS nontrivial inflection cell that the engine reproduces exactly, including its gender, case and number. This is class evidence rather than proof of the contextual analysis; no unsupported paradigm is extrapolated. Of 4,361 qualified stem/gender pairs, only forms actually matching clean open target spans are published. Finite hypotheses come from engine-licensed gaṇa cells, including qualified passive and impersonal requests and reviewed lexical preverbs, with exact tiṅ replay; accent-sensitive Vedic cells remain outside this pass.
+
+External sandhi uses independently witnessed non-compound DCS word forms (355,210 eligible surface forms, one existence witness each) and the actual supported external vowel and stop junctions, plus the segmenter's unchanged vowel-to-consonant boundary. Ordered two- and three-word sequences use left-to-right replay. These are *external word divisions*, not automatically compound members or selected sentence parses. An existing native token sequence is never rewritten. The 32-candidate cap per subproblem is reported, not used to select a winner. Right-branching internal compound trees remain in the prior layer. No new semantic senses, arbitrary derivational suffixes, Vedic accents or commentaries are invented. Still open: 14,654 clean occurrences and 5,805 marked occurrences, wider kṛt/taddhita, unsupported nominal classes and historical/lexical sandhi, longer segmentations, contextual disambiguation, and remaining commentary texts. The 108-work commentary register remains unchanged (47 local commentary-containing works; 61 external-only).
+
+The [reverse manifest](../reader/knowledge/reverse-manifest.json) pins the parent manifest, source locators, checksums and limits; [remaining queue](../reader/knowledge/reverse-remaining.json.gz) reconciles exactly to the published counts. Oliver Hellwig's Digital Corpus of Sanskrit, CC BY 3.0, remains independently attributed; software licensing stays unconfirmed. All 7,938 distinct source token witnesses in 3,068 source files were checked directly. The reader has a dedicated Reverse Pāṇinian derivation search with source citation links; ordinary sandhi lookup also includes these candidates.
+
+Rebuild from the repository root with `python -m integration.reverse_derivation DCS_FILES PINNED_PANINI_REPO`. For an existing full-layer SQLite copy, call `integration.reverse_derivation.db(OUT, copy_path)`; it adds a `reverse_candidate` table and nominal/finite analysis rows, without changing original records. Independent forward/source tests can be run with `VARNA_PANINI_PATH` and `VARNA_DCS_PATH` set to the pinned local repositories. The 64 IDs, nine Pāṇinian masks, all archive and reader-data frames, and Khagola wire remain unchanged.
