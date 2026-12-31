@@ -1,6 +1,6 @@
 # VARṆA v0.2 — Candidate specification and Yama/Nāsikya audit
 
-**Status:** updated research candidate, not a frozen standard or an implemented codec. Intended Apache-2.0 release; not yet published. Native IDs 0–63 unchanged from v0.2; v0.1 remains wire-incompatible. ASCII, Unicode and SLP1 are optional adapters, never core dependencies. Khagola's astronomical wire and rules are unchanged.
+**Status:** updated research candidate with an executable RC1 numeric codec; not a frozen standard or comprehensive script adapter. Intended Apache-2.0 release; license not yet confirmed. Native IDs 0–63 unchanged from v0.2; v0.1 remains wire-incompatible. ASCII, Unicode and SLP1 are optional adapters, never core dependencies. Khagola's astronomical wire and rules are unchanged.
 
 ## 1. Architecture and unchanged inventory
 
@@ -154,7 +154,7 @@ For rational sums use exact arithmetic with bounded resources (22 if exceeded); 
 
 ## 5. Validation precedence and vectors
 
-Use the prior audit status registry 0–22; stages consolidated: (1) header length/signature/version; (2) CRC; (3) mode/flags; (4) header arithmetic/resources; (5) bounds/offsets; (6) pad/EOS; (7) reserved primary; (8) bounded feature framing/indices; (9) required metadata/mandatory extensions/attachments; (10) reserved/canonical fields; (11) profiles/archive integrity; (12) requested unique analysis and target representability. Within each stage use stable field order, then byte offset. Nested integer overflow/truncation is checked at point of safe parse, not magically before framing; resource caps at point of allocation. No end-to-end precedence claim without decoder.
+Use the prior audit status registry 0–22; stages consolidated: (1) header length/signature/version; (2) CRC; (3) mode/flags; (4) header arithmetic/resources; (5) bounds/offsets; (6) pad/EOS; (7) reserved primary; (8) bounded feature framing/indices; (9) required metadata/mandatory extensions/attachments; (10) reserved/canonical fields; (11) profiles/archive integrity; (12) requested unique analysis and target representability. Within each stage use stable field order, then byte offset. Nested integer overflow/truncation is checked at point of safe parse, not magically before framing; resource caps at point of allocation. RC1 executes all 22 statuses and nine multi-fault cases; see the [reference codec supplement](VARNA_v0.2_Reference_Codec.md) for precise safe-read exceptions and allocation decisions.
 
 Statuses: 0 OK; 1 BAD_SIGNATURE; 2 UNSUPPORTED_VERSION; 3 HEADER_CHECKSUM; 4 INVALID_MODE; 5 SECTION_BOUNDS; 6 NONZERO_PADDING; 7 TERMINATOR_RULE; 8 RESERVED_SEGMENT; 9 FEATURE_ORDER; 10 RESERVED_FEATURE; 11 ILLEGAL_ATTACHMENT; 12 NONCANONICAL_PLUTA; 13 ARCHIVE_MISMATCH; 14 MISSING_PROFILE; 15 LOSSY_TARGET; 16 TRUNCATED; 17 OVERFLOW; 18 MISSING_REQUIRED_FEATURE; 19 AMBIGUOUS_ANALYSIS; 20 NONCANONICAL_RECORD; 21 UNSUPPORTED_EXTENSION; 22 RESOURCE_LIMIT (ERR_ prefix for nonzero status).
 
@@ -175,10 +175,13 @@ Statuses: 0 OK; 1 BAD_SIGNATURE; 2 UNSUPPORTED_VERSION; 3 HEADER_CHECKSUM; 4 INV
 | unknown mandatory 9 | 09 00 | 21 |
 | unknown optional 8 | 08 00 | skip semantic interpretation, retain bytes |
 
-The supplied type 5 example also incorrectly suggests a Taittirīya/Śaunaka difference merely from these two insertion rules; neither hypothetical vector is textual evidence. The corrected ambiguity vector is a TLV unit test, not a complete valid ambiguous-source container. The user-provided 22 negative scenarios remain planned, not executed full-container vectors. Do not mix source/target representability errors with invalid data or claim unsupported version 0.1 is compatible.
+The supplied type 5 example also incorrectly suggests a Taittirīya/Śaunaka difference merely from these two insertion rules; neither hypothetical vector is textual evidence. The corrected ambiguity vector is a TLV unit test, not a complete valid ambiguous-source container. The RC1 suite executes 22 full-container error fixtures and 100 Yama origin/nasal combinations; the supplement records exact fixture results. The materialized slot-63 vector with only bit 6 still fails 18 until surface mapping is defined. Do not mix source/target representability errors with invalid data or claim unsupported version 0.1 is compatible.
 
 ## 6. Release decision
 
-Native IDs are frozen for this research candidate. Proposed nasal event TLV schema and ext-ID namespace remain provisional, pending all remaining witnesses, edition/profile registry, full surface mapping/opaque source schema, exact flag allocation, reference codec, fuzz tests and end-to-end round-trip checks. No musical or acoustic waveform reconstruction asserted. No repository push, public license grant, or Khagola edits made.
+Native IDs are frozen for this research candidate. Proposed nasal event TLV schema and ext-ID namespace remain provisional, pending all remaining witnesses, edition/profile registry, full surface mapping, production source/profile schemas, independent implementation, expanded fuzz tests and script round-trip checks. RC1 defines provisional executable flags and raw archive framing. No musical or acoustic waveform reconstruction asserted. No public license grant or Khagola edits made.
 
-Executed local checks: five packing assertions, twenty unique source-stop pairs, eleven TLV length assertions, two exact rational sums, one old ambiguity missing-metadata inspection (20 assertions/groups total). All passed. This is a targeted arithmetic/framing check, not a reference decoder.
+Historical pre-codec checks: five packing assertions, twenty unique source-stop pairs, eleven TLV length assertions, two exact rational sums, one old ambiguity missing-metadata inspection (20 assertions/groups total). All passed. This is a targeted arithmetic/framing check, not a reference decoder.
+
+
+**Executable RC1:** see the [reference codec and regression supplement](VARNA_v0.2_Reference_Codec.md) for the tested wire subset, limits, status registry, and remaining gates.
