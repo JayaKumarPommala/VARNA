@@ -97,3 +97,47 @@ External sandhi uses independently witnessed non-compound DCS word forms (355,21
 The [reverse manifest](../reader/knowledge/reverse-manifest.json) pins the parent manifest, source locators, checksums and limits; [remaining queue](../reader/knowledge/reverse-remaining.json.gz) reconciles exactly to the published counts. Oliver Hellwig's Digital Corpus of Sanskrit, CC BY 3.0, remains independently attributed; software licensing stays unconfirmed. All 7,938 distinct source token witnesses in 3,068 source files were checked directly. The reader has a dedicated Reverse Pāṇinian derivation search with source citation links; ordinary sandhi lookup also includes these candidates.
 
 Rebuild from the repository root with `python -m integration.reverse_derivation DCS_FILES PINNED_PANINI_REPO`. For an existing full-layer SQLite copy, call `integration.reverse_derivation.db(OUT, copy_path)`; it adds a `reverse_candidate` table and nominal/finite analysis rows, without changing original records. Independent forward/source tests can be run with `VARNA_PANINI_PATH` and `VARNA_DCS_PATH` set to the pinned local repositories. The 64 IDs, nine Pāṇinian masks, all archive and reader-data frames, and Khagola wire remain unchanged.
+
+## Derivational, written-span and commentary locator pass (2026-12-31)
+
+All 20,459 remaining occurrences were audited against the previous queue. The 14,654 clean occurrences were eligible for new candidate generation; the 5,805 marked occurrences remain outside strict grammar coverage. The complete pinned DCS source inventory (16,051 files) was SHA-256 verified before processing.
+
+| Measure | Prior | Current |
+|---|---:|---:|
+| Strict candidate-bearing written occurrences | 101,599 | 102,994 |
+| Remaining strict open occurrences | 20,459 | 19,064 |
+| Newly candidate-bearing clean occurrences | — | 1,395 |
+| Newly candidate-bearing clean forms | — | 792 |
+| Exact DCS written-span candidate occurrences | — | 1,313 |
+| Deeper recursive compound candidate occurrences | — | 80 |
+| New recursive member groups | — | 400 |
+| Kṛt completed conditional requests | — | 12 |
+| Kṛt new candidate-bearing clean occurrences | — | 0 |
+| Taddhita completed conditional requests | — | 353 |
+| Taddhita new candidate-bearing clean occurrences | — | 2 |
+| Marked avagraha occurrences with exact parallel span evidence (not promoted) | — | 311 |
+
+The DCS CoNLL-U multi-token ranges directly preserve written saṃhitā spans with their annotated token members. They provide independent parallel type evidence rather than a contextual parse of every matching Upaniṣad occurrence. The analysis stores the exact literal range, source file/sentence/range ID, upstream member labels, and all retained distinct candidate annotations. The 32-candidate bound prevents unbounded ambiguity; 1,327 excess annotation observations hit this bound. No samāsa relation or affix is inferred from those labels. Four-level recursive compound search (up to 48 native tokens, eight hypotheses per node) adds 400 ordered-member groups, with 3,459 forms encountering a search bound. Existing tree and source interpretation remains untouched.
+
+Kṛt uses the pinned engine's explicitly supported roots and affixes; taddhita uses attested nominal bases and conditional relation licenses (tva/tal, limited descendant and matup cases). Only completed exact output and supported inflection replay become candidates. This pass generated 12 completed kṛt requests but none added a new eligible written occurrence; it generated 353 completed taddhita requests and two new candidate-bearing occurrences. This is not a general kṛt/taddhita analyzer and no semantic relation is selected.
+
+### Marked source and accent audit
+
+| Existing marked occurrence category | Count |
+|---|---:|
+| Explicit avagraha with otherwise representable phonemes | 3,640 |
+| Feature-marked spans (including nasal notation) | 672 |
+| Opaque or other source notation | 1,493 |
+| Total | 5,805 |
+
+311 avagraha occurrences have exact external DCS written-span parallel evidence. They remain marked strict barriers; the sidecar exposes the upstream member annotations without changing source slots or promoting an unverified reading. Inspection of this particular marked queue found zero literal U+0951–U+0954 or U+1CD0–U+1CFF signs; the feature-marked subset contains nasal notation including candrabindu and U+A8F3. It does not justify recovering absent lexical svara or school-relative pitch. Earlier verified accent, kampa, pluta and notation evidence remains intact. The remaining clean queue is 13,259 occurrences; 5,805 marked occurrences remain separate.
+
+[Derivational manifest](../reader/knowledge/derivation-manifest.json) · [remaining queue](../reader/knowledge/derivation-remaining.json.gz) · [marked source classification](../reader/knowledge/derivation-marked-audit.json.gz). Search **Kṛt, taddhita, attested spans and marked audit** in the research interface. The strict 64 IDs, nine masks, core archive, Khagola wire, previous data shards, and original source accents are unmodified.
+
+### Searchable commentary locators for the 61 external-only works
+
+The already pinned Pramāṇa/Indike commentary catalogue now has an additive literal word locator index for all 61 external-only works: **1,893 provider-labelled Sanskrit prose passages and 54,801 written word occurrences**. Each passage links to its original source, with page and prose digests; root-text blockquotes are excluded. Exact IAST query keys and strictly round-trippable Devanāgarī aliases are indexed as unordered SHA-256 word keys with counts and passage IDs, not as a locally redistributed transcription. There are 55,669 query hashes. This is a separate source-navigation tier, because the provider reports partial digitizations from the Adyar Library series and redistribution rights for individual edition transcriptions are not fully established. No facsimile collation, completeness, Sanskrit correction, or inferred commentary reading is claimed. The existing 47 local commentary-containing editions and their own attribution remain unchanged. Thus all 108 works now have local research or external partial commentary passage search, **not 108 complete local commentaries**.
+
+[Search the 61 external commentary witnesses](../reader/knowledge/commentary-locators/index.html) · [attribution and scope](../reader/knowledge/commentary-locators/ATTRIBUTION.md).
+
+Rebuild from the repository root: `python -m integration.derivational_evidence DCS_FILES PINNED_PANINI_REPO` and `python -m integration.commentary_locator_index PINNED_CATALOGUE_PAGES`. The corresponding `db(OUT, COPY_PATH)` functions append isolated derivational and external-commentary locator tables to a copy of the previous database. No alteration to canonical frames. Unknown, context-dependent and source-unavailable analyses remain open, including wider kṛt and taddhita, longer compounds, and missing original accent witnesses.
