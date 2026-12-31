@@ -78,3 +78,7 @@ Khagola's astronomical wire format is unchanged. The owner has directed that lic
 - [Open the static 108-work reader](reader/index.html) · [reader and locus documentation](docs/VARNA_v0.2_Upanishad_Reader.md) · [corpus manifest](reader/catalog.json). All 8,328 source records and 1,557 evidence rows are accessible. The pinned public source differs byte-for-byte from the former archive; the projected marker and guard ledger matches exactly. The [complete commentary reference register](docs/VARNA_v0.2_Upanishad_Commentary_Register.md) now covers all 108 works (111 printed starts in eight Adyar Library volumes), with distinct locus-specific evidence links. It is not a full commentary transcription.
 
 - [Edition-scoped reading slices and SQLite API](docs/VARNA_v0.2_Locus_Slices.md): 8,604 lossless source reading slices, 19 intact ranges, exact citation and marker search, and all 38 projection guards tested.
+
+## Knowledge research index
+
+[Open morphology, concepts and graph search](reader/knowledge/index.html) · [Specification and coverage](docs/VARNA_v0.2_Knowledge_Index.md). All 108 works indexed; 122,058 written lexical occurrences, 18,560 candidate-bearing occurrences, 53 editorial concepts. Unresolved forms remain searchable without inferred analyses.
