@@ -1,0 +1,711 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "build": "-std=c++17 -O3 -DNDEBUG -fPIC -shared -lcrypto",
+  "samples": 5,
+  "scope": "One process, one calling thread; same documents; prepared native buffers exclude marshalling except binding operation; no subprocess or disk I/O timed.",
+  "rows": [
+    {
+      "workload": "plain",
+      "tokens": 100,
+      "frame_bytes": 127,
+      "operation": "validated_encode_prepared",
+      "iterations_per_sample": 200,
+      "python": {
+        "median_ns": 438245,
+        "samples_ns": [
+          438245,
+          401926,
+          284738,
+          1058150,
+          692477
+        ]
+      },
+      "compiled": {
+        "median_ns": 4611,
+        "samples_ns": [
+          11040,
+          2992,
+          4611,
+          13098,
+          3109
+        ]
+      },
+      "speedup": 95.04
+    },
+    {
+      "workload": "plain",
+      "tokens": 100,
+      "frame_bytes": 127,
+      "operation": "validated_encode_binding",
+      "iterations_per_sample": 200,
+      "python": {
+        "median_ns": 282696,
+        "samples_ns": [
+          282696,
+          282275,
+          342557,
+          295517,
+          264744
+        ]
+      },
+      "compiled": {
+        "median_ns": 16400,
+        "samples_ns": [
+          16618,
+          17008,
+          16245,
+          16068,
+          16400
+        ]
+      },
+      "speedup": 17.24
+    },
+    {
+      "workload": "plain",
+      "tokens": 100,
+      "frame_bytes": 127,
+      "operation": "validate_prepared",
+      "iterations_per_sample": 200,
+      "python": {
+        "median_ns": 186295,
+        "samples_ns": [
+          188204,
+          202232,
+          181290,
+          186295,
+          184016
+        ]
+      },
+      "compiled": {
+        "median_ns": 2348,
+        "samples_ns": [
+          2444,
+          2233,
+          2348,
+          2255,
+          2381
+        ]
+      },
+      "speedup": 79.34
+    },
+    {
+      "workload": "plain",
+      "tokens": 100,
+      "frame_bytes": 127,
+      "operation": "decode_tokens_tuple",
+      "iterations_per_sample": 200,
+      "python": {
+        "median_ns": 219069,
+        "samples_ns": [
+          193714,
+          282555,
+          286941,
+          219069,
+          181971
+        ]
+      },
+      "compiled": {
+        "median_ns": 12450,
+        "samples_ns": [
+          12450,
+          12213,
+          12937,
+          11609,
+          13346
+        ]
+      },
+      "speedup": 17.6
+    },
+    {
+      "workload": "plain",
+      "tokens": 100,
+      "frame_bytes": 127,
+      "operation": "pack_bytes",
+      "iterations_per_sample": 200,
+      "python": {
+        "median_ns": 24784,
+        "samples_ns": [
+          20856,
+          25833,
+          22991,
+          29940,
+          24784
+        ]
+      },
+      "compiled": {
+        "median_ns": 2116,
+        "samples_ns": [
+          2001,
+          8231,
+          3241,
+          2116,
+          1953
+        ]
+      },
+      "speedup": 11.71
+    },
+    {
+      "workload": "plain",
+      "tokens": 10000,
+      "frame_bytes": 7552,
+      "operation": "validated_encode_prepared",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 13444985,
+        "samples_ns": [
+          17084031,
+          16637882,
+          12806411,
+          12291418,
+          13444985
+        ]
+      },
+      "compiled": {
+        "median_ns": 74507,
+        "samples_ns": [
+          82406,
+          74507,
+          71073,
+          70144,
+          77450
+        ]
+      },
+      "speedup": 180.45
+    },
+    {
+      "workload": "plain",
+      "tokens": 10000,
+      "frame_bytes": 7552,
+      "operation": "validated_encode_binding",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 15910796,
+        "samples_ns": [
+          13747619,
+          13914570,
+          15910796,
+          19332714,
+          29970711
+        ]
+      },
+      "compiled": {
+        "median_ns": 699836,
+        "samples_ns": [
+          660638,
+          1497143,
+          466142,
+          699836,
+          823468
+        ]
+      },
+      "speedup": 22.74
+    },
+    {
+      "workload": "plain",
+      "tokens": 10000,
+      "frame_bytes": 7552,
+      "operation": "validate_prepared",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 22169111,
+        "samples_ns": [
+          22169111,
+          29255845,
+          21855514,
+          25031257,
+          15006223
+        ]
+      },
+      "compiled": {
+        "median_ns": 61853,
+        "samples_ns": [
+          60967,
+          360339,
+          89142,
+          61365,
+          61853
+        ]
+      },
+      "speedup": 358.42
+    },
+    {
+      "workload": "plain",
+      "tokens": 10000,
+      "frame_bytes": 7552,
+      "operation": "decode_tokens_tuple",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 26308163,
+        "samples_ns": [
+          28584994,
+          20003071,
+          26308163,
+          19885371,
+          27225327
+        ]
+      },
+      "compiled": {
+        "median_ns": 1355084,
+        "samples_ns": [
+          1242470,
+          1403169,
+          1355084,
+          1305736,
+          1378515
+        ]
+      },
+      "speedup": 19.41
+    },
+    {
+      "workload": "plain",
+      "tokens": 10000,
+      "frame_bytes": 7552,
+      "operation": "pack_bytes",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 2798430,
+        "samples_ns": [
+          2433149,
+          3447183,
+          2798430,
+          2425420,
+          3163820
+        ]
+      },
+      "compiled": {
+        "median_ns": 19772,
+        "samples_ns": [
+          21435,
+          19772,
+          19636,
+          19320,
+          22046
+        ]
+      },
+      "speedup": 141.53
+    },
+    {
+      "workload": "plain",
+      "tokens": 100000,
+      "frame_bytes": 75052,
+      "operation": "validated_encode_prepared",
+      "iterations_per_sample": 2,
+      "python": {
+        "median_ns": 175430757,
+        "samples_ns": [
+          177032056,
+          145396851,
+          149785832,
+          175430757,
+          213299958
+        ]
+      },
+      "compiled": {
+        "median_ns": 1809205,
+        "samples_ns": [
+          737331,
+          2116898,
+          2005164,
+          1795050,
+          1809205
+        ]
+      },
+      "speedup": 96.97
+    },
+    {
+      "workload": "plain",
+      "tokens": 100000,
+      "frame_bytes": 75052,
+      "operation": "validated_encode_binding",
+      "iterations_per_sample": 2,
+      "python": {
+        "median_ns": 253265195,
+        "samples_ns": [
+          152309384,
+          253265195,
+          336748610,
+          270245405,
+          169382440
+        ]
+      },
+      "compiled": {
+        "median_ns": 2977070,
+        "samples_ns": [
+          2977070,
+          3227124,
+          1870836,
+          1877336,
+          6526580
+        ]
+      },
+      "speedup": 85.07
+    },
+    {
+      "workload": "plain",
+      "tokens": 100000,
+      "frame_bytes": 75052,
+      "operation": "validate_prepared",
+      "iterations_per_sample": 2,
+      "python": {
+        "median_ns": 123580767,
+        "samples_ns": [
+          126393470,
+          134039584,
+          121480704,
+          123580767,
+          123056380
+        ]
+      },
+      "compiled": {
+        "median_ns": 637264,
+        "samples_ns": [
+          600650,
+          634815,
+          715604,
+          637264,
+          651550
+        ]
+      },
+      "speedup": 193.92
+    },
+    {
+      "workload": "plain",
+      "tokens": 100000,
+      "frame_bytes": 75052,
+      "operation": "decode_tokens_tuple",
+      "iterations_per_sample": 2,
+      "python": {
+        "median_ns": 129156421,
+        "samples_ns": [
+          127638414,
+          196502204,
+          207207838,
+          119736464,
+          129156421
+        ]
+      },
+      "compiled": {
+        "median_ns": 11341588,
+        "samples_ns": [
+          11200159,
+          14094968,
+          11134272,
+          12021214,
+          11341588
+        ]
+      },
+      "speedup": 11.39
+    },
+    {
+      "workload": "plain",
+      "tokens": 100000,
+      "frame_bytes": 75052,
+      "operation": "pack_bytes",
+      "iterations_per_sample": 2,
+      "python": {
+        "median_ns": 21932709,
+        "samples_ns": [
+          21951912,
+          21932709,
+          21672616,
+          21936990,
+          21744327
+        ]
+      },
+      "compiled": {
+        "median_ns": 187526,
+        "samples_ns": [
+          245272,
+          248516,
+          161222,
+          187526,
+          173681
+        ]
+      },
+      "speedup": 116.96
+    },
+    {
+      "workload": "accent",
+      "tokens": 10000,
+      "frame_bytes": 11556,
+      "operation": "validated_encode_prepared",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 28432850,
+        "samples_ns": [
+          25805443,
+          35670316,
+          60095762,
+          26954968,
+          28432850
+        ]
+      },
+      "compiled": {
+        "median_ns": 172907,
+        "samples_ns": [
+          187644,
+          290866,
+          169425,
+          167963,
+          172907
+        ]
+      },
+      "speedup": 164.44
+    },
+    {
+      "workload": "accent",
+      "tokens": 10000,
+      "frame_bytes": 11556,
+      "operation": "validated_encode_binding",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 29345791,
+        "samples_ns": [
+          26298499,
+          29750277,
+          30851967,
+          26732414,
+          29345791
+        ]
+      },
+      "compiled": {
+        "median_ns": 4432954,
+        "samples_ns": [
+          5358798,
+          4160237,
+          5036813,
+          4359271,
+          4432954
+        ]
+      },
+      "speedup": 6.62
+    },
+    {
+      "workload": "accent",
+      "tokens": 10000,
+      "frame_bytes": 11556,
+      "operation": "validate_prepared",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 24230381,
+        "samples_ns": [
+          27355127,
+          28184519,
+          22367376,
+          24230381,
+          20691515
+        ]
+      },
+      "compiled": {
+        "median_ns": 111750,
+        "samples_ns": [
+          117494,
+          111750,
+          111470,
+          114504,
+          110135
+        ]
+      },
+      "speedup": 216.83
+    },
+    {
+      "workload": "accent",
+      "tokens": 10000,
+      "frame_bytes": 11556,
+      "operation": "decode_tokens_tuple",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 21162655,
+        "samples_ns": [
+          21928336,
+          20575760,
+          23163509,
+          21162655,
+          20738233
+        ]
+      },
+      "compiled": {
+        "median_ns": 1032188,
+        "samples_ns": [
+          1153301,
+          932158,
+          1134981,
+          1032188,
+          877672
+        ]
+      },
+      "speedup": 20.5
+    },
+    {
+      "workload": "accent",
+      "tokens": 10000,
+      "frame_bytes": 11556,
+      "operation": "pack_bytes",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 1660631,
+        "samples_ns": [
+          2246658,
+          1660631,
+          1220798,
+          1599083,
+          1876076
+        ]
+      },
+      "compiled": {
+        "median_ns": 19049,
+        "samples_ns": [
+          19069,
+          18996,
+          21323,
+          19049,
+          19000
+        ]
+      },
+      "speedup": 87.18
+    },
+    {
+      "workload": "archive",
+      "tokens": 10000,
+      "frame_bytes": 47590,
+      "operation": "validated_encode_prepared",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 14088196,
+        "samples_ns": [
+          11222074,
+          14186003,
+          12283241,
+          14088196,
+          14547153
+        ]
+      },
+      "compiled": {
+        "median_ns": 138184,
+        "samples_ns": [
+          142914,
+          138984,
+          138184,
+          136943,
+          134996
+        ]
+      },
+      "speedup": 101.95
+    },
+    {
+      "workload": "archive",
+      "tokens": 10000,
+      "frame_bytes": 47590,
+      "operation": "validated_encode_binding",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 14587803,
+        "samples_ns": [
+          14587803,
+          14082218,
+          15528430,
+          15881621,
+          14265328
+        ]
+      },
+      "compiled": {
+        "median_ns": 1363275,
+        "samples_ns": [
+          1280725,
+          1363275,
+          1516922,
+          1347079,
+          3141677
+        ]
+      },
+      "speedup": 10.7
+    },
+    {
+      "workload": "archive",
+      "tokens": 10000,
+      "frame_bytes": 47590,
+      "operation": "validate_prepared",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 12048154,
+        "samples_ns": [
+          12315886,
+          11984270,
+          12048154,
+          11923741,
+          13233868
+        ]
+      },
+      "compiled": {
+        "median_ns": 104173,
+        "samples_ns": [
+          109539,
+          92656,
+          95930,
+          104173,
+          110086
+        ]
+      },
+      "speedup": 115.66
+    },
+    {
+      "workload": "archive",
+      "tokens": 10000,
+      "frame_bytes": 47590,
+      "operation": "decode_tokens_tuple",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 12419995,
+        "samples_ns": [
+          12846208,
+          14366951,
+          12419995,
+          12354315,
+          12063940
+        ]
+      },
+      "compiled": {
+        "median_ns": 1143175,
+        "samples_ns": [
+          1169039,
+          1169098,
+          1126045,
+          1143175,
+          1126598
+        ]
+      },
+      "speedup": 10.86
+    },
+    {
+      "workload": "archive",
+      "tokens": 10000,
+      "frame_bytes": 47590,
+      "operation": "pack_bytes",
+      "iterations_per_sample": 10,
+      "python": {
+        "median_ns": 2164045,
+        "samples_ns": [
+          2238771,
+          2164554,
+          2148957,
+          2164045,
+          2126146
+        ]
+      },
+      "compiled": {
+        "median_ns": 20142,
+        "samples_ns": [
+          23368,
+          20142,
+          20282,
+          20039,
+          17664
+        ]
+      },
+      "speedup": 107.44
+    }
+  ]
+}

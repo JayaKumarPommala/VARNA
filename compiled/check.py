@@ -1,4 +1,4 @@
-"""Differential checks against unchanged Python RC1. Run from repository root."""
+"""Differential checks against Python reference, including RC2 metadata. Run from repository root."""
 import json,random,sys,collections,tempfile
 from pathlib import Path
 from dataclasses import replace
@@ -47,8 +47,11 @@ def audit(native):
         for rel in (1,2,3):
             for prov in (0,1,2):
                 check(encode_unchecked(with_tlv(nasal_tlv(2,rel,46,1,11,5,prov),(46,n),profile=11)),'45_shaunaka')
-    for h in ('01 01 00','01 00 00','02 00 00','00 00 00'):
-        check(encode_unchecked(with_tlv(TLV(13,bytes.fromhex(h)),(0,19),profile=1)),'provisional_TLV13')
+    from tests.test_rc2 import vectors
+    for name,d,status,level in vectors():
+        raw=encode_unchecked(d)
+        assert expected(raw)==(status,level),name
+        check(raw,'rc2_metadata')
     for n in (0,1,2,3,4,5,7,8,64,257,1024):
         for s in range(64): 
             tokens=(s,)*n; check(encode_unchecked(plain(tokens)),'all_slots_padding')
@@ -83,7 +86,7 @@ def audit(native):
             check(encode(ingest(data,f).document()),'byte_recovery_archives')
     # Targeted random payloads exercise parser, ordering, bounded integers and semantic precedence.
     for _ in range(1300):
-        typ=rng.choice((0,3,5,7,8,9,11,13,127,128))
+        typ=rng.choice((0,3,5,7,8,9,11,13,15,127,128))
         t=TLV(typ,rng.randbytes(rng.randrange(0,40)))
         d=with_tlv(t,(rng.randrange(53),rng.randrange(53)),profile=rng.choice((0,1,2,4,11,128)))
         check(encode_unchecked(d),'random_tlv')

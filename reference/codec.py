@@ -31,6 +31,7 @@ NAPS={4,9,14,19,24}
 VOWELS=set(range(25,39))
 LONG_PAIRED={26,28,30,32,34}
 PROFILE_IDS={1,2,3,4,11,128} # 128: unresolved school, adapter archive only
+ARCHIVE_IDENTITY_ONLY={5,6,7,8,9,10,12}
 # Registry scoped to directly inspected clauses; no general acoustic claims.
 RULES={1:(4,1,{1},NAPS),2:(4,2,{1},{14,19,24}),4:(11,1,{1},NAPS),5:(11,2,{1},{14,19,24})}
 @dataclass(frozen=True)
@@ -189,6 +190,10 @@ def read_records(r,tokens,mode,lim,depth=0,nested=False,profile=0):
 def parse_payload(typ,r,parsed,idx,mode,lim,depth):
     if typ==11:
         v=(r.byte(),r.byte(),r.byte(),r.var(),r.var(),r.var(),r.byte())
+    elif typ==13:
+        v=(r.byte(),r.byte(),r.take(r.var()))
+    elif typ==15:
+        v=(r.byte(),r.byte())
     elif typ==3:
         k,rel,flags=r.byte(),r.byte(),r.byte()
         p,q=r.var(),r.var(); scope=r.byte(); c=r.var()
@@ -223,7 +228,7 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
     def check(p,nested=False):
         fmap={f.index:f for f in p.features}
         prof=p.profile if nested else active_profile
-        if prof and (prof not in PROFILE_IDS or (prof==128 and (mode!=1 or nested))): err(14,11,'unknown or inapplicable profile')
+        if prof and ((prof not in PROFILE_IDS and not (mode==1 and not nested and prof in ARCHIVE_IDENTITY_ONLY)) or (prof==128 and (mode!=1 or nested))): err(14,11,'unknown or inapplicable profile')
         for i,t in enumerate(p.tokens):
             f=fmap.get(i,Feature(i)); d=dict(f.fields)
             if t==63:
@@ -251,11 +256,15 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
             if target_features is not None:
                 if any(('bit',k) not in target_features for k in d) or any(('tlv',x.type) not in target_features for x in f.tlvs):
                     err(15,12,'target cannot represent feature',pos,f.index)
+        origins_by_index={}; accent_counts={}
+        for idx,pos,typ,v in p.semantics:
+            if typ==13: origins_by_index.setdefault(idx,[]).append(v)
+            elif typ==15: accent_counts[idx]=accent_counts.get(idx,0)+1
         for idx,pos,typ,v in p.semantics:
             t=p.tokens[idx]; f=fmap[idx]
             if typ=='empty_block': err(20,10,'empty TLV block',pos,idx); continue
             if typ==0: err(10,10,'type zero reserved',pos,idx); continue
-            if typ not in (3,5,7,11):
+            if typ not in (3,5,7,11,13,15):
                 if typ&1: err(21,9,'unsupported mandatory TLV',pos,idx)
                 continue
             if typ==11:
@@ -266,6 +275,14 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
                 if not delta or delta>=len(p.tokens)-idx or (delta<len(p.tokens)-idx and p.tokens[idx+delta] not in NAPS):
                     err(11,9,'following nasal index invalid',pos,idx)
                 if delta!=1: err(11,9,'nonadjacent nasal not audited',pos,idx)
+                origins=origins_by_index.get(idx,())
+                if len(origins)==1 and k==1 and prov==1:
+                    origin,flags,_=origins[0]
+                    if origin==2 and authority==1:
+                        err(11,9,'spirant-derived stop excluded for Shakala',pos,idx)
+                    if rel==3 and authority in (2,3):
+                        if origin==2 or flags&2 or not flags&1 or not idx or p.tokens[idx-1] not in VOWELS:
+                            err(11,9,'doubling antecedent not established',pos,idx)
                 if authority==2 and k==2: err(11,9,'Madhyandina inventory exclusion VP VIII.35',pos,idx)
                 elif not authority or authority not in PROFILE_IDS or (prof and prof!=authority):
                     err(14,11,'missing, unknown or mismatched authority profile',pos,idx)
@@ -275,6 +292,23 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
                     _,_,relations,nasals=RULES[rule]
                     if rel not in relations or (0<delta<len(p.tokens)-idx and p.tokens[idx+delta] not in nasals):
                         err(11,9,'rule does not authorize relation or nasal',pos,idx)
+            elif typ==13:
+                origin,flags,citation=v
+                if origin>2 or flags&~3: err(10,10,'reserved origin class or flag',pos,idx)
+                if t>24 or t%5==4: err(11,9,'origin anchor not oral stop',pos,idx)
+                if len(origins_by_index.get(idx,()))!=1: err(20,10,'multiple origin records',pos,idx)
+                if origin!=1 and flags&1: err(20,10,'doubling assertion requires primary origin',pos,idx)
+                try: citation.decode('utf-8')
+                except UnicodeDecodeError: err(20,10,'citation is not UTF-8',pos,idx)
+                if flags and (prof not in PROFILE_IDS or prof==128): err(14,11,'derivation flags require asserted supported school',pos,idx)
+            elif typ==15:
+                mark,recitation=v
+                if mark>4 or recitation>2: err(10,10,'reserved accent-state value',pos,idx)
+                if t not in VOWELS: err(11,9,'accent-state anchor not vowel',pos,idx)
+                if accent_counts.get(idx,0)!=1: err(20,10,'multiple accent-state records',pos,idx)
+                svara=dict(f.fields).get(0,0)
+                if (mark==4 and not svara) or (mark in (1,2,3) and svara):
+                    err(20,10,'accent-state contradicts lexical svara',pos,idx)
             elif typ==3:
                 k,rel,flags,num,den,scope,parts=v
                 if k not in (1,2) or rel>2 or flags&0xc0 or ((flags>>2)&7)>5 or scope>1 or any(region not in (1,2,3,4) for region,_,_ in parts):
@@ -298,8 +332,11 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
                 pp,points=v
                 if not points: err(20,10,'empty contour',pos,idx)
                 if any(m>3 for _,m in points): err(10,10,'reserved pitch movement',pos,idx)
-                # Only an explicitly synthetic profile is executable; no Kauthuma assumptions.
-                if pp not in (*range(1,9),127): err(21,9,'unknown pitch profile',pos,idx)
+                # Named rank is separately registered; no Kauthuma assumptions.
+                if pp not in (*range(1,9),127,129): err(21,9,'unknown pitch profile',pos,idx)
+                elif pp==129:
+                    # Textual label inventory only, not a śākhā or acoustic map.
+                    if any(not 0<=s<=6 or m!=0 for s,m in points): err(11,9,'named rank/movement outside textual inventory',pos,idx)
                 elif pp!=127: err(14,11,'pitch scale not audited/registered',pos,idx)
                 elif any(not -2<=s<=2 for s,_ in points): err(11,9,'step outside synthetic scale',pos,idx)
                 if t not in VOWELS: err(11,9,'pitch anchor not vowel',pos,idx)
@@ -387,6 +424,11 @@ def validate(raw,**kw):
 
 def nasal_tlv(kind,relation,origin,delta,profile,rule,provenance):
     return TLV(11,bytes((kind,relation,origin))+uleb(delta)+uleb(profile)+uleb(rule)+bytes((provenance,)))
+def origin_tlv(origin, flags=0, citation=''):
+    raw=citation.encode('utf-8')
+    return TLV(13,bytes((origin,flags))+uleb(len(raw))+raw)
+def accent_state_tlv(mark,recitation=0):
+    return TLV(15,bytes((mark,recitation)))
 def yama_coordinates(s):
     if not isinstance(s,int) or not 0<=s<=24 or s%5==4: fail(11,9,'not an oral stop')
     return s//5,s%5+1

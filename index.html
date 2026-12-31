@@ -6,8 +6,8 @@
 @media(max-width:850px){.layout{display:block}.rail{height:auto;max-height:80dvh;border-right:0;border-bottom:1px solid var(--line);padding:10px 16px}.brandrow{display:flex;justify-content:space-between;align-items:center}.brand{margin:0}.brandmark{width:39px;height:39px;font-size:24px}.brand b{font-size:21px}.ready #mobile{display:block}.ready .rail:not(.open) nav,.ready .rail:not(.open) footer{display:none}.top{top:60px}.page{scroll-margin-top:115px}nav{margin-top:10px}}
 @media(max-width:600px){:root{--gap:15px}.cards,.layers{grid-template-columns:1fr}.hero{padding:22px}.hero-copy{max-width:100%}.hero h1{font-size:2.6rem}.wordmark{display:none}.metrics{gap:8px}.metric{padding:15px}.metric b{font-size:27px}.top{gap:5px}.actions button{padding:5px 7px}.tablewrap{max-width:100%;overflow-x:auto}table{min-width:420px}.source{text-align:left}}
 @media print{.rail,.top,.skip,#notice{display:none!important}.layout{display:block}main{padding:0}.page[hidden]{display:block!important}.hero{color:#111;background:white}.hero *{color:#111!important}.wordmark{display:none}a{color:#111}.page+.page{page-break-before:always}.tablewrap{overflow:visible}table{min-width:0}body{background:white;font-size:11pt}tr,.card{break-inside:avoid}}
-</style></head><body><a class="skip" href="#reading">Skip to content</a><div class="layout"><aside class="rail" id="rail"><div class="brandrow"><a class="brand" href="#overview"><span class="brandmark" lang="sa">व</span><span><b>VARṆA</b><small>Phonetic encoding · v0.2</small></span></a><button id="mobile" aria-expanded="false" aria-controls="nav">☰ Menu</button></div><nav id="nav" aria-label="Documentation"><label class="search-label" for="search">Find a topic or Sanskrit term</label><input id="search" type="search" placeholder="e.g. Yama, नासिक्य, TLV"><div id="groups"><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Start here</button><div class="links"><a href="#overview" data-section="overview">Overview</a><a href="#documents" data-section="documents">All documents</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Current candidate</button><div class="links"><a href="#core" data-section="core">6-bit core &amp; grammar</a><a href="#evidence" data-section="evidence">Original Sanskrit evidence</a><a href="#nasal" data-section="nasal">Yama &amp; Nāsikya</a><a href="#framing" data-section="framing">Container &amp; extensions</a><a href="#validation" data-section="validation">Validation &amp; vectors</a><a href="#release" data-section="release">Release gates</a><a href="#reference" data-section="reference">Reference codec &amp; tests</a><a href="#adapters" data-section="adapters">Script &amp; Vedic adapters</a><a href="#gate1" data-section="gate1">Śākhā evidence matrix</a><a href="#compiled" data-section="compiled">Compiled codec &amp; benchmarks</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Research history</button><div class="links"><a href="#review" data-section="review">Design review</a><a href="#audit" data-section="audit">Validation &amp; phonetic audit</a><a href="#v01" data-section="v01">Historical draft v0.1</a></div></div></div><p class="noresult" id="noresult" hidden>No matching topic. <button id="clear">Clear search</button></p></nav><footer><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">GitHub · source branch ↗</a><br>Research candidate · executable RC1</footer></aside><div class="maincol"><header class="top"><div id="crumb">VARṆA / Overview</div><div class="actions"><button id="copy">Copy link</button><button id="print">Print all</button></div><div class="progress" id="progress"></div></header><main id="reading" tabindex="-1"><section id="overview" class="page" data-title="Overview" tabindex="-1"><div class="hero"><div class="hero-copy"><div class="eyebrow">Sanskrit phonetic encoding · Research candidate 0.2</div><h1>VARṆA <span lang="sa">वर्ण</span></h1><p>One compact binary representation for Sanskrit, with a separate Vedic recitation layer. Preserve the phonetic text, school-specific distinctions and original source without making any script or ASCII encoding the computational core.</p></div><div class="wordmark" aria-hidden="true">व</div></div>
-<div class="callout"><strong>Candidate, not a frozen standard.</strong><span>v0.2 is wire-incompatible with v0.1. The Python reference and independent C++ codec are implemented and differentially tested. The provisional adapter supports 25 format entries. Full script and scholarly conformance remain outstanding.</span></div>
+</style></head><body><a class="skip" href="#reading">Skip to content</a><div class="layout"><aside class="rail" id="rail"><div class="brandrow"><a class="brand" href="#overview"><span class="brandmark" lang="sa">व</span><span><b>VARṆA</b><small>Phonetic encoding · v0.2</small></span></a><button id="mobile" aria-expanded="false" aria-controls="nav">☰ Menu</button></div><nav id="nav" aria-label="Documentation"><label class="search-label" for="search">Find a topic or Sanskrit term</label><input id="search" type="search" placeholder="e.g. Yama, नासिक्य, TLV"><div id="groups"><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Start here</button><div class="links"><a href="#overview" data-section="overview">Overview</a><a href="#documents" data-section="documents">All documents</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Current candidate</button><div class="links"><a href="#core" data-section="core">6-bit core &amp; grammar</a><a href="#evidence" data-section="evidence">Original Sanskrit evidence</a><a href="#nasal" data-section="nasal">Yama &amp; Nāsikya</a><a href="#framing" data-section="framing">Container &amp; extensions</a><a href="#validation" data-section="validation">Validation &amp; vectors</a><a href="#release" data-section="release">Release gates</a><a href="#reference" data-section="reference">Reference codec &amp; tests</a><a href="#adapters" data-section="adapters">Script &amp; Vedic adapters</a><a href="#gate1" data-section="gate1">Śākhā evidence matrix</a><a href="#compiled" data-section="compiled">Compiled codec &amp; benchmarks</a><a href="#rc2" data-section="rc2">RC2 release-gate report</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Research history</button><div class="links"><a href="#review" data-section="review">Design review</a><a href="#audit" data-section="audit">Validation &amp; phonetic audit</a><a href="#v01" data-section="v01">Historical draft v0.1</a></div></div></div><p class="noresult" id="noresult" hidden>No matching topic. <button id="clear">Clear search</button></p></nav><footer><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">GitHub · source branch ↗</a><br>Research candidate · executable RC1</footer></aside><div class="maincol"><header class="top"><div id="crumb">VARṆA / Overview</div><div class="actions"><button id="copy">Copy link</button><button id="print">Print all</button></div><div class="progress" id="progress"></div></header><main id="reading" tabindex="-1"><section id="overview" class="page" data-title="Overview" tabindex="-1"><div class="hero"><div class="hero-copy"><div class="eyebrow">Sanskrit phonetic encoding · Research candidate 0.2</div><h1>VARṆA <span lang="sa">वर्ण</span></h1><p>One compact binary representation for Sanskrit, with a separate Vedic recitation layer. Preserve the phonetic text, school-specific distinctions and original source without making any script or ASCII encoding the computational core.</p></div><div class="wordmark" aria-hidden="true">व</div></div>
+<div class="callout"><strong>Candidate, not a frozen standard.</strong><span>v0.2 is wire-incompatible with v0.1. The Python reference and independent C++ codec are implemented and differentially tested. The provisional adapter supports 25 format entries. RC2 adds origin and accent-state metadata, archival identities, and a broader corpus check. Full script and scholarly conformance remain outstanding.</span></div>
 <div class="metrics"><a class="metric" href="#core"><b>6</b><span>Bits per native segment</span></a><a class="metric" href="#core"><b>64</b><span>Native IDs unchanged</span></a><a class="metric" href="#nasal"><b>20</b><span>Ordinary Yama realizations</span></a><a class="metric" href="#validation"><b>22/22</b><span>Error statuses tested</span></a></div>
 <h2>Explore the specification</h2><div class="cards">
 <a class="card" href="#core"><h3>Canonical alphabet</h3><p>Vargas, vowels, Māheśvara positions and pratyāhāra masks.</p><span>Read the core →</span></a>
@@ -19,9 +19,13 @@
 <a class="card" href="#adapters"><h3>Script and Vedic adapters</h3><p>25 formats, 625 common-word ordered pairs and 361 explicit Vedic-bar pairs; exact Archive recovery.</p><span>Explore adapter coverage →</span></a>
 <a class="card" href="#gate1"><h3>Śākhā evidence matrix</h3><p>52 rule rows, Sanskrit and commentary witnesses, and exact unresolved gates.</p><span>Inspect Gate 1 →</span></a>
 <a class="card" href="#compiled"><h3>Compiled codec &amp; benchmarks</h3><p>Independent native encoding, validation, exact byte checks and Python performance comparison.</p><span>Read results →</span></a>
-<a class="card" href="#documents"><h3>Document archive</h3><p>All eight VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
+<a class="card" href="#rc2"><h3>RC2 release gates</h3><p>Derivation origin, accent-state metadata, named textual pitch rank, archive identities, and corpus results.</p><span>Read status →</span></a>
+<a class="card" href="#documents"><h3>Document archive</h3><p>All nine VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
 <h2>Separation of concerns</h2><div class="layers"><div><strong>Canonical core</strong><small>Native six-bit segment stream</small></div><div><strong>Grammar</strong><small>Pāṇinian rules and masks</small></div><div><strong>Vedic realization</strong><small>Svara, Yama, Nāsikya, timing</small></div><div><strong>Source fidelity</strong><small>Śākhā, edition and archived bytes</small></div></div><p>ITRANS, SLP1, IAST and Unicode are interoperability adapters, not core dependencies. Khagola's astronomical wire format stays unchanged.</p></section>
 <section id="core" class="page" data-title="6-bit core &amp; grammar" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Download original Markdown ↓</a></p><h1 id="varṇa-v02--candidate-specification-and-yamanāsikya-audit">VARṆA v0.2 — Candidate specification and Yama/Nāsikya audit</h1>
+<blockquote>
+<p><strong>RC2 update:</strong> This document records the earlier candidate/RC1 state. See the <a href="#rc2">RC2 report</a> for additive registry, corpus and current validation results. The 6-bit core is unchanged.</p>
+</blockquote>
 <p><strong>Status:</strong> updated research candidate with an executable RC1 numeric codec; not a frozen standard; a provisional 25-format adapter subset is now executable. Intended Apache-2.0 release; license not yet confirmed. Native IDs 0–63 unchanged from v0.2; v0.1 remains wire-incompatible. ASCII, Unicode and SLP1 are optional adapters, never core dependencies. Khagola's astronomical wire and rules are unchanged.</p>
 <h2 id="1-architecture-and-unchanged-inventory">1. Architecture and unchanged inventory</h2>
 <table>
@@ -833,6 +837,9 @@
 <p>Scharf/Hyman, Linguistic Issues in Encoding Sanskrit, Appendix B, <a href="https://www.sanskritlibrary.org/pub/SLP1LiesAppendixB.pdf">https://www.sanskritlibrary.org/pub/SLP1LiesAppendixB.pdf</a> — interoperability reference, not the internal representation. Exact feature inventories and input mappings remain unverified in this draft.</p>
 </section>
 <section id="reference" class="page" data-title="Reference codec &amp; tests" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Download original Markdown ↓</a></p><h1 id="varṇa-v02--executable-reference-codec">VARṆA v0.2 — Executable reference codec</h1>
+<blockquote>
+<p><strong>RC2 update:</strong> This document records the earlier candidate/RC1 state. See the <a href="#rc2">RC2 report</a> for additive registry, corpus and current validation results. The 6-bit core is unchanged.</p>
+</blockquote>
 <p><strong>Implementation candidate RC1 · 31 December 2026.</strong> This is an executable numerical reference, not a frozen standard, complete transliteration engine, or scholarly certification. The complete 0–63 inventory and Khagola remain unchanged. RC1 follows the latest published candidate rather than earlier contradictory TLV 11 drafts.</p>
 <h2 id="executed-regression-results">Executed regression results</h2>
 <table>
@@ -1484,6 +1491,9 @@ python -m tests.independent_oracle</code></pre>
 <p><strong>Gate 1 follow-up:</strong> Uvaṭa direct digital commentary distinguishes four Yama classes from twenty conditioned origins. The restricted Śaunaka Nāsikya rule 5 is executable; all remaining unsupported relations fail closed. See the <a href="#gate1">evidence matrix</a>.</p>
 </section>
 <section id="gate1" class="page" data-title="Śākhā evidence matrix" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Download original Markdown ↓</a></p><h1 id="gate-1--śākhā-specific-nāsikya-and-dvirvacana-yama">Gate 1 — Śākhā-specific Nāsikya and Dvirvacana Yama</h1>
+<blockquote>
+<p><strong>RC2 update:</strong> This document records the earlier candidate/RC1 state. See the <a href="#rc2">RC2 report</a> for additive registry, corpus and current validation results. The 6-bit core is unchanged.</p>
+</blockquote>
 <p><strong>Research register, 2026-12-31 · VARṆA v0.2 RC1.</strong> Complete <em>coverage of the requested matrix</em>, not complete manuscript collation. No native ID, Pāṇinian mask, wire layout, adapter, Khagola format, licensing or release tag changed.</p>
 <h2 id="1-findings-and-decision">1. Findings and decision</h2>
 <ul>
@@ -2352,6 +2362,9 @@ python -m tests.independent_oracle</code></pre>
 <p><strong>Freeze decision:</strong> retain 4 permissions, 1 exclusion, 3 commentary-only and 44 no-assertion rows. Separate Mādhyandina and Kāṇva Dvirvacana rows, no automatic inheritance. Keep Kāṇva Nāsikya and Taittirīya alternate nasalized-ha analysis open. No license grant or release tag.</p>
 </section>
 <section id="compiled" class="page" data-title="Compiled codec &amp; benchmarks" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Compiled_Codec.md" download>Download original Markdown ↓</a></p><h1 id="independent-compiled-rc1-codec-and-performance-report">Independent compiled RC1 codec and performance report</h1>
+<blockquote>
+<p><strong>RC2 update:</strong> This document records the earlier candidate/RC1 state. See the <a href="#rc2">RC2 report</a> for additive registry, corpus and current validation results. The 6-bit core is unchanged.</p>
+</blockquote>
 <p><strong>Research candidate — independent C++17 implementation of the current v0.2 RC1 wire, not a release freeze.</strong> The existing Python reference and adapters are byte-identical to commit a011c19. All 64 native IDs, Pāṇinian masks and Khagola's astronomy wire/rules remain unchanged. Neither the phonetic registry nor licensing changed.</p>
 <h2 id="implementation-and-interface">Implementation and interface</h2>
 <p>The compiled <a href="compiled/codec.cpp">codec</a> has its own bit packing, header/CRC-32C, uint64 ULEB128 parser, feature framing, known TLV validation (3, 5, 7, 11), recursive candidates, SHA-256 Archive integrity and source-map checks. It uses OpenSSL libcrypto for SHA-256 and arbitrary-precision rational sums; no Python runtime or transliteration dependency for the C++ library. C++17 was chosen because GCC was available; Rust was not installed. The library is portable to environments with a compatible C++ compiler and libcrypto; only this Linux x86-64 build was exercised.</p>
@@ -2655,7 +2668,161 @@ python -m tests.independent_oracle</code></pre>
 </table>
 <p>Raw measurements (including each sample and frame size) are in <code>compiled/benchmark-results.json</code>; the differential summary is in <code>compiled/conformance.json</code>. The binding measurement includes Python conversion costs; use it rather than prepared encode to estimate Python-client latency. No Khagola benchmark or wire change is implied.</p>
 </section>
-<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 25,978 bytes</summary><code>b44a3c23a13b5e4b711364f9d5b74a1e76378fe717a5f60d47f43214a9a8520c</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article><article class="card"><small>Executable reference</small><h3>Reference codec &amp; tests</h3><p>VARNA_v0.2_Reference_Codec.md</p><div class="doc-actions"><a href="#reference">Read online</a><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,247 bytes</summary><code>8eda61150901862323b8eb2707f15d0651aec895b7cfb6b887f024dd034ce212</code></details></article><article class="card"><small>Executable reference</small><h3>Script &amp; Vedic adapters</h3><p>VARNA_v0.2_Adapter_Specification.md</p><div class="doc-actions"><a href="#adapters">Read online</a><a href="docs/VARNA_v0.2_Adapter_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 15,278 bytes</summary><code>2eb9616508a76490f848ba60f5858e57c2673bc37cd70e72ce626f658c9b2444</code></details></article><article class="card"><small>Research review</small><h3>Śākhā evidence matrix</h3><p>VARNA_v0.2_Gate1_Evidence_Register.md</p><div class="doc-actions"><a href="#gate1">Read online</a><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 40,192 bytes</summary><code>8c789c839a6e52eb8d59d15fe316683e14e87f4705c7e555375c2c1c2bbe24d0</code></details></article><article class="card"><small>Executable reference</small><h3>Compiled codec &amp; benchmarks</h3><p>VARNA_v0.2_Compiled_Codec.md</p><div class="doc-actions"><a href="#compiled">Read online</a><a href="docs/VARNA_v0.2_Compiled_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 7,661 bytes</summary><code>867cd6bbdfa08a4f8e7d31b18a4758ff05166c9df9d42a26ed44fb3d4fb772c1</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
+<section id="rc2" class="page" data-title="RC2 release-gate report" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_RC2_Closure.md" download>Download original Markdown ↓</a></p><h1 id="varṇa-02-rc2--bounded-implementation-and-release-gate-report">VARṆA 0.2 RC2 — bounded implementation and release-gate report</h1>
+<p><strong>31 December 2026.</strong> This is an additive candidate milestone, not a claim to have collated every manuscript or a frozen scholarly standard. Same 52-byte header (00 02), same native IDs 0–63, same Māheśvara position table and Pāṇinian masks, same Khagola astronomy wire and rules. No licensing grant. RC1 reports are historical measurements; the new implementation supersedes them for the additions below.</p>
+<h2 id="1-evidence-resolution--what-changed-and-what-did-not">1. Evidence resolution — what changed and what did not</h2>
+<p>The 52-row <a href="#gate1">Gate 1 evidence register</a> remains the authority ledger: 4 restricted positive permissions, 1 explicit exclusion, 3 commentary-only attestations and 44 no assertions. Rule 6 is still unallocated, not a hidden positive rule. The finite pass included the following additional accessible witnesses:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Witness</th>
+<th>Direct finding</th>
+<th>Encoding decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nāradīyā Śikṣā I.1.2–3 and I.8.1</td>
+<td>The text distinguishes tonal <strong>intervals</strong> (antara) and itself describes three ārcika svaras; “one interval” does not establish one tone.</td>
+<td>Do not equate ārcika/gāthika/sāmika with cardinalities 1/2/3.</td>
+</tr>
+<tr class="even">
+<td>Nāradīyā Śikṣā I.1.12, I.7.1–2</td>
+<td>Seven separately named ranks, from kruṣṭa through atisvāra. I.7 describes their relative placement, not a measured pitch law.</td>
+<td>Executable textual rank inventory 129, not the Kauthuma/Rāṇāyanīya/Jaiminīya scale mapping.</td>
+</tr>
+<tr class="odd">
+<td>Nāradīyā Śikṣā II, clause immediately following rules 6–7 on doubling (verse 8 in the displayed section)</td>
+<td>Non-final varga member before final member, with Yama in between.</td>
+<td>A Sāmavedic parallel only, no assertion for profiles 8–10.</td>
+</tr>
+<tr class="even">
+<td>Atharva Prātiśākhya, Whitney edition, printed p.396, I.100</td>
+<td>Commentary paraphrases the same-word post-ha interposition; it supplies examples including brahma and vi hnute.</td>
+<td>Reinforces existing rule 5; does not expand to velar/palatal nasal.</td>
+</tr>
+<tr class="odd">
+<td>Taittirīya Prātiśākhya, Whitney edition, printed pp.19, 80, I.18 and II.49</td>
+<td>Commentary identifies nose-sounds with Yamas; editor separately discusses XXI.14.</td>
+<td>No new nasalized-ha replacement rule. XXI.14 commentary facsimile remains unverified.</td>
+</tr>
+<tr class="even">
+<td>Vājasaneyi 1934 Madras and Weber</td>
+<td>Tamil Digital Library and IIIT catalogue confirm a printed witness exists; relevant printed pages not obtained. The prior independently typeset MIU mūla and digital commentary crosswalk stands.</td>
+<td>Do not change the branch-specific status or activate Rule 6.</td>
+</tr>
+</tbody>
+</table>
+<p>Primary Sanskrit anchors (short excerpts): Nāradīyā I.8.1 <strong>उदात्तश्चानुदात्तश्च तृतीयः स्वरितः स्वरः</strong>. Its Yama clause reads <strong>अनन्त्यश्च भवेत् पूर्वोऽन्त्यश्च परतो यदि । तत्र मध्ये यमस्तिष्ठेत्</strong>. The named ranks are listed in I.1.12; their order is also given in I.7.1–2. The Nāradīyā distinction is not sufficient to infer lexical accent from chant notation.</p>
+<p>Sources consulted:</p>
+<ul>
+<li><a href="https://vishvasa.github.io/sanskrit/shixA/granthAH/sAma-vedaH/naradIyA_shixA/">Nāradīyā Śikṣā, Sanskrit transcription</a></li>
+<li><a href="https://vedicreserve.miu.edu/shiksha/naradiya_shiksha.pdf">Nāradīyā Śikṣā, MIU typeset witness</a></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/7/73/The_Atharva-Veda_Pr%C3%A2ti%C3%A7%C3%A2khya%2C_or_%C3%87%C3%A2unak%C3%AEy%C3%A2_Catur%C3%A2dhy%C3%A2yik%C3%A2_%28IA_jstor-592161%29.pdf#page=64">Whitney, Atharva Prātiśākhya (1862), printed p.396</a></li>
+<li><a href="https://upload.wikimedia.org/wikipedia/commons/2/23/The_Taittiriya_Pratisakhya_%28IA_in.ernet.dli.2015.61160%29.pdf#page=83">Whitney, Taittirīya Prātiśākhya with Tribhāṣyaratna (1871), scanned first portion</a></li>
+<li><a href="https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/books/WSC17book.pdf#page=216">Ramakrishnan, secondary quotation of XXI.14 commentary, p.200</a> — corroboration only; not a direct facsimile.</li>
+<li><a href="https://tamildigitallibrary.in/book-details/TlRjMk16WT1BdG9aYXRvejB0bzk-/TkE9PUF0b1phdG96MHRvOQ--/TWpBPUF0b1phdG96MHRvOQ--">Madras 1934 catalogue</a>, <a href="https://sanskritdocuments.org/scannedbooks/SanskritIIIT.html">IIIT scan catalogue</a>.</li>
+<li><a href="https://www.vedicheritage.gov.in/pdf/Paipalada_Samhita_Atharvaveda.pdf">Paippalāda study, Vedic Heritage Portal</a> — identifies relevant textual witnesses, but no independent phonetic permission inferred.</li>
+</ul>
+<p>No new permission was established for Maitrāyaṇī, Kāṭhaka, Kapiṣṭhala, Kauthuma, Rāṇāyanīya, Jaiminīya or Paippalāda. Kāṇva Nāsikya remains 14, not a positive rule inferred from non-exclusion. The direct printed commentary collation, especially IV.163–164 and XXI.14, could not be completed; absence of access or evidence is not historical exclusion. The code does not pretend that all available Śikṣā commentaries have been inspected.</p>
+<h2 id="2-executable-additive-registry">2. Executable additive registry</h2>
+<p><a href="docs/rc2-registry.json">Machine-readable RC2 registry</a>. The codec still treats unrecognized odd TLVs as mandatory (21) and preserves even raw TLVs. ID 13 and 15 are mandatory when present; no new fixed feature bits. Old decoders safely reject the new mandatory records with 21. New readers accept old valid frames unchanged; previously unsupported metadata may now be valid, and known malformed metadata has precise failure statuses. The wire minor byte stays 2, with these additive prerelease registry changes recorded explicitly.</p>
+<h3 id="tlv-13--derivation-origin-metadata">TLV 13 — derivation-origin metadata</h3>
+<p>Type 13, then canonical ULEB128 payload length; payload bytes: origin class (0 unknown, 1 primary sparśa, 2 spirant-derived), flags (bit0 independently authorized doubling asserted; bit1 post-spirant exclusion asserted), canonical ULEB128 UTF-8 citation byte count, then the citation. Reserved class/flags return 10. Maximum one per grouped segment; duplicate or contradictory origin-and-authorization flags return 20. A citation string is descriptive evidence, not authentication; this metadata does not by itself prove derivation. It attaches only to an oral non-nasal stop; other anchors return 11. Nonzero flags require a supported asserted school, not profile 128 or an archival-only identity.</p>
+<p>For derived Yama (RC1 provenance 01), explicit spirant-origin under Śākala returns 11 at level 9. For proposed relation 3 under profile 2 or 3, where TLV13 is supplied, a missing preceding vowel or authorization, post-spirant exclusion, or spirant-derived origin returns 11. If all narrow preliminary guards pass, Rule 6 remains unallocated and the frame returns 14 at level 11. This is not a comprehensive doubling rule; no auto-promotion via caller flags. Unknown origin alone is a preservable metadata assertion, not an automatic ambiguity error. A valid explicit blocking TLV5 returns 19 under unique decode after earlier validation succeeds. Old relation-3 frames without metadata retain existing failures.</p>
+<p>Minimal origin payloads: <code>0D 03 01 01 00</code> (primary + authorized assertion), <code>0D 03 01 00 00</code> (primary), <code>0D 03 02 00 00</code> (spirant), <code>0D 03 00 00 00</code> (unknown). The base consonant is untouched. First-component de-aspiration remains the research formula s−1 for zero-based columns 1/3; no surface expansion is executed until a positive scoped rule has been registered.</p>
+<h3 id="tlv-15--independent-accent-state-metadata">TLV 15 — independent accent-state metadata</h3>
+<p>Two bytes: source marking state (0 unspecified, 1 absent, 2 undecoded, 3 explicitly unmarked, 4 decoded) and recitation state (0 unspecified, 1 ekaśruti, 2 pracaya). Single record per vowel; duplicate, inconsistent decoded/undecoded versus nonzero bit-0 lexical svara, or decoded without the nonzero svara returns 20. Reserved values return 10, nonvowel attachment 11. Lexical svara and recitation are independent; no silent accent inference or contour reconstruction from an unmarked form. Existing adapters do not auto-generate these new assertions; they retain raw source and may refuse strict target rendering. TLV 15 is a new design decision, not a claim that an ancient text specified its wire format.</p>
+<h3 id="pitch-tlv-7-and-śākhā-identities">Pitch TLV 7 and śākhā identities</h3>
+<p>Profiles 1–8 remain named but unbound; status 14. Synthetic profile 127 remains test-only. New ULEB128 ID 129 (81 01) explicitly means <strong>Nāradīyā named-rank inventory</strong>, not a branch or measured pitch scale: 0 kruṣṭa, 1 prathama, 2 dvitīya, 3 tṛtīya, 4 caturtha, 5 mandra, 6 atisvāra. Only movement 0 (no movement assertion) is accepted; other movements or out-of-domain ranks return 11, reserved movement values also fail validation. No interval, absolute frequency, melody, duration, school-specific numeral mapping or cross-profile conversion is inferred. No chant melody has been generated or reconstructed.</p>
+<p>Separate profile identities 5–10 and 12 now work in top-level <strong>Archive</strong> with original source bytes, even though their semantic rule registries are unbound. Profile 128 remains likewise Archive-only and school-unspecified. These identities do not inherit another school's phonetic permissions; Compute/Interchange without support still return 14. No new permanent extended segment ID allocated; slot 63 remains a reserved escape requiring supported mapping (1/2 historical placeholders still fail 18; unknown extension IDs fail 21). Choosing no allocation is safer than an invented independent phoneme.</p>
+<h2 id="3-finite-validation-and-release-decision">3. Finite validation and release decision</h2>
+<p>Run the standard-library Python reference tests, independent C++17 differential tests, and corpus harness. The latter tests source-byte recovery, independent native validation, exact native re-encoding and primary-token equality; all strict rendered text is reparsed. Unsupported targets are counted separately as expected failures, not successful conversions. The 21 source-backed digital phrases across all 12 profile identities (including two ancillary Gṛhyasūtra phrases in place of directly inspected Rāṇāyanīya/Jaiminīya Saṃhitā passages) are not a collation of independent manuscripts, and the broader workspace corpus is not an accented Vedic corpus.</p>
+<p>The existing 25 input formats preserve source data in Archive, but not every target can express every feature. No claim of universally lossless strict cross-script text projection. Default runtime resource ceilings remain implementation policy; finite x86-64 validation is not proof of correctness on every platform. The old benchmark remains RC1 historical data; new benchmark, when recorded, is same workload methodology.</p>
+<p><strong>Release decision:</strong> RC2 candidate implementation closes the explicit origin metadata, accent-state separation, archived identity coverage and bounded corpus check gates. It defines a conservative textual-pitch registry without guessing branch contour rules. The broader historical rule, facsimile, slot-63 materialization, cross-school pitch mapping, comprehensive corpus and full release freeze gates remain open; do not tag a frozen standard or assert an open-source license. No further iterative search is implied by this report.</p>
+<h2 id="4-executed-conformance-and-corpus-results">4. Executed conformance and corpus results</h2>
+<p><strong>26 Python unittest methods passed; 12,993 independent differential probes, 0 mismatches, all 23 statuses 0–22, including 171 new RC2 fixture checks and 1,668 accepted framed vectors re-encoded byte for byte.</strong> The separate C++ undefined-behavior sanitizer build (-fsanitize=undefined, nonrecovering) completed the identical differential suite with no reported sanitizer errors; <a href="compiled/rc2-ubsan-results.json">results</a>. This does not certify memory safety or other architectures.</p>
+<p><a href="compiled/rc2-conformance.json">Conformance JSON</a> · <a href="tests/fixtures/attested/vedic_excerpts.json">Source-backed fixture manifest</a> · <a href="compiled/rc2-corpus-results.json">Corpus results JSON</a>. Digital snippets are identified by phrase locator and URL, and the two ancillary texts are explicitly marked. All 12 profile identities appear as source-backed Archive examples; 9 and 10 are ancillary texts only. Roman lexical marking is a declared input notation, not proof of each exact recitation system.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Scope</th>
+<th style="text-align: right;">Records</th>
+<th style="text-align: right;">Source bytes</th>
+<th style="text-align: right;">Primary tokens</th>
+<th style="text-align: right;">Opaque tokens</th>
+<th style="text-align: right;">Accent fields</th>
+<th>Exact native/Archive recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Digital Vedic/ancillary phrases</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">2,041</td>
+<td style="text-align: right;">768</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">109</td>
+<td>All</td>
+</tr>
+<tr class="even">
+<td>Workspace-supplied 108 Upanishad corpus</td>
+<td style="text-align: right;">8,328</td>
+<td style="text-align: right;">3,416,749</td>
+<td style="text-align: right;">1,313,523</td>
+<td style="text-align: right;">18,709</td>
+<td style="text-align: right;">0</td>
+<td>All</td>
+</tr>
+</tbody>
+</table>
+<p>Across 21 × 25 = 525 attempted strict format renders, <strong>286</strong> passed signature reparse and <strong>239</strong> failed closed (15). Not a 525/525 semantic conversion claim. All original bytes recover even when target rendering is blocked. The 8,328 broader records include 18,709 opaque tokens: these are preserved, not phonologically decoded. Its input SHA-256: <code>edc968729f4598d9f3f290032eb2c020cca023c4f78bc080086b7ad47edf1a94</code>. The input corpus is not redistributed here; pass the original JSON to the corpus harness to reproduce the stress test.</p>
+<h3 id="updated-benchmark--100000-plain-segments">Updated benchmark — 100,000 plain segments</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Operation</th>
+<th style="text-align: right;">Python (ms)</th>
+<th style="text-align: right;">Native (ms)</th>
+<th style="text-align: right;">Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>validated_encode_prepared</td>
+<td style="text-align: right;">175.431</td>
+<td style="text-align: right;">1.809</td>
+<td style="text-align: right;">96.97×</td>
+</tr>
+<tr class="even">
+<td>validated_encode_binding</td>
+<td style="text-align: right;">253.265</td>
+<td style="text-align: right;">2.977</td>
+<td style="text-align: right;">85.07×</td>
+</tr>
+<tr class="odd">
+<td>validate_prepared</td>
+<td style="text-align: right;">123.581</td>
+<td style="text-align: right;">0.637</td>
+<td style="text-align: right;">193.92×</td>
+</tr>
+<tr class="even">
+<td>decode_tokens_tuple</td>
+<td style="text-align: right;">129.156</td>
+<td style="text-align: right;">11.342</td>
+<td style="text-align: right;">11.39×</td>
+</tr>
+<tr class="odd">
+<td>pack_bytes</td>
+<td style="text-align: right;">21.933</td>
+<td style="text-align: right;">0.188</td>
+<td style="text-align: right;">116.96×</td>
+</tr>
+</tbody>
+</table>
+<p><a href="compiled/rc2-benchmark-results.json">Full measurements</a>. Single machine, five batch medians; binding includes Python conversion, and prepared native buffers exclude it. Speedups vary with scheduling and document size. GCC x86-64, OpenSSL libcrypto dependency; no extrapolation to Khagola.</p>
+</section>
+<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 26,191 bytes</summary><code>d360ecb266618f735d04d986150fd7502a87f59b984260838923786d8341e0d7</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article><article class="card"><small>Executable reference</small><h3>Reference codec &amp; tests</h3><p>VARNA_v0.2_Reference_Codec.md</p><div class="doc-actions"><a href="#reference">Read online</a><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,460 bytes</summary><code>0015ae1b085d207dd300a49267cbafa52e64fa7d39225a42540d66fbea13dd49</code></details></article><article class="card"><small>Executable reference</small><h3>Script &amp; Vedic adapters</h3><p>VARNA_v0.2_Adapter_Specification.md</p><div class="doc-actions"><a href="#adapters">Read online</a><a href="docs/VARNA_v0.2_Adapter_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 15,278 bytes</summary><code>2eb9616508a76490f848ba60f5858e57c2673bc37cd70e72ce626f658c9b2444</code></details></article><article class="card"><small>Research review</small><h3>Śākhā evidence matrix</h3><p>VARNA_v0.2_Gate1_Evidence_Register.md</p><div class="doc-actions"><a href="#gate1">Read online</a><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 40,405 bytes</summary><code>8ee1925c285f1af92dcabae9c7d2a8e24f1dc0465d8254ce7b14d6cf49787965</code></details></article><article class="card"><small>Executable reference</small><h3>Compiled codec &amp; benchmarks</h3><p>VARNA_v0.2_Compiled_Codec.md</p><div class="doc-actions"><a href="#compiled">Read online</a><a href="docs/VARNA_v0.2_Compiled_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 7,874 bytes</summary><code>e062138b6ce7664ebc8d66c515779f87ad2e131cb105180bfaede13b3e9552ff</code></details></article><article class="card"><small>Executable reference</small><h3>RC2 release-gate report</h3><p>VARNA_v0.2_RC2_Closure.md</p><div class="doc-actions"><a href="#rc2">Read online</a><a href="docs/VARNA_v0.2_RC2_Closure.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 13,638 bytes</summary><code>91b7b5cdd52b0d0eb37330ae543d0cebbd6fc7b481cc1df3c9ece046c0944281</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
 <script>
 (()=>{const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-section]')],rail=document.getElementById('rail'),search=document.getElementById('search'),menu=document.getElementById('mobile'),notice=document.getElementById('notice');document.querySelectorAll('table').forEach(t=>{const d=document.createElement('div');d.className='tablewrap';t.before(d);d.append(t);});document.body.classList.add('ready');function route(){const hash=decodeURIComponent(location.hash.slice(1)); const id=pages.some(x=>x.id===hash)?hash:'overview';pages.forEach(x=>x.hidden=x.id!==id);nav.forEach(x=>x.dataset.section===id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));document.getElementById('crumb').textContent='VARṆA / '+pages.find(x=>x.id===id).dataset.title;window.scrollTo(0,0);rail.classList.remove('open');menu.setAttribute('aria-expanded','false');progress();}function progress(){const range=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(range>0?Math.min(100,scrollY/range*100):0)+'%';}function filter(){const q=search.value.trim().normalize('NFC').toLowerCase();let count=0;nav.forEach(a=>{const p=pages.find(x=>x.id===a.dataset.section);const hit=!q||(a.textContent+' '+p.textContent).normalize('NFC').toLowerCase().includes(q);a.hidden=!hit;if(hit)count++;});document.querySelectorAll('.group').forEach(g=>{g.hidden=![...g.querySelectorAll('a')].some(a=>!a.hidden);if(q){g.querySelector('.links').hidden=false;g.querySelector('button').setAttribute('aria-expanded','true');}});document.getElementById('noresult').hidden=count>0;}document.querySelectorAll('.group-toggle').forEach(b=>b.addEventListener('click',()=>{let open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));b.nextElementSibling.hidden=open;}));search.addEventListener('input',filter);document.getElementById('clear').addEventListener('click',()=>{search.value='';filter();search.focus();});menu.addEventListener('click',()=>{menu.setAttribute('aria-expanded',String(rail.classList.toggle('open')));});nav.forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))route();}));document.getElementById('copy').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#'+pages.find(p=>!p.hidden).id;try{await navigator.clipboard.writeText(url);notice.textContent='Link copied';}catch{prompt('Copy this link:',url);return;}setTimeout(()=>notice.textContent='',2000);});document.getElementById('print').addEventListener('click',()=>window.print());addEventListener('hashchange',route);addEventListener('scroll',progress,{passive:true});route();})();
 </script></body></html>

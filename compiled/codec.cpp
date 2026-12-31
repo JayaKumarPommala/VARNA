@@ -42,6 +42,7 @@ static Bytes unpack6(Reader r,U n){if(r.n!=size6(n))bad(5,5);if(n%4&&r.n&&(r.p[r
 static bool nasal(U s){return s<25&&s%5==4;}
 static bool vowel(U s){return s>=25&&s<=38;}
 static bool profile_ok(U p){return p==1||p==2||p==3||p==4||p==11||p==128;}
+static bool archive_identity(U p){return (p>=5&&p<=10)||p==12;}
 static void primary(const Bytes& a,int mode){if(std::find(a.begin(),a.end(),53)!=a.end())bad(7,6);for(B s:a)if((s>=58&&s<=62)||(s==57&&mode!=1))bad(8,7);}
 struct Tlv {U type=0,pos=0,payload_pos=0; Bytes data;};
 struct Record {U index=0,pos=0; unsigned mask=0; std::array<U,7> f{};std::vector<Tlv> tlvs;bool empty_block=false;};
@@ -52,6 +53,8 @@ static void parse_payload(const Tlv& t,Node& a,int mode,const Options& lim,U dep
  Reader r{t.data.data(),t.data.size(),0,t.payload_pos};
  switch(t.type){
  case 11:r.take(3);r.var();r.var();r.var();r.byte();break;
+ case 13:r.take(2);r.take(r.var());break;
+ case 15:r.take(2);break;
  case 3:{r.take(3);r.var();r.var();r.byte();U c=r.var();if(c>lim.components)bad(22,8);while(c--){r.byte();r.var();r.var();}break;}
  case 7:{r.var();U k=r.var();if(k>lim.points)bad(22,8);while(k--)r.take(2);break;}
  case 5:{r.byte();r.var();r.byte();U m=r.var();if(m>lim.candidates||depth>=lim.depth)bad(22,8);while(m--){auto c=r.sub(r.var());Node child;child.profile=c.var();U n=c.var();if(n>lim.tokens)bad(22,8);child.tokens=unpack6(c.sub(size6(n)),n);primary(child.tokens,mode);parse_records(c,child,mode,lim,depth+1,true);c.end();a.children.push_back(std::move(child));}break;}
@@ -81,9 +84,16 @@ struct Errors {Fault first{0,0,0,MAX};void add(int c,int l,U p=0,U i=MAX){
  Fault e{c,l,p,i};if(!first.code||key(e)<key(first))first=e;
  }};
 static bool has(const Record& f,int b){return f.mask&(1u<<b);}
+static bool valid_utf8(const B* a,U n){
+ for(U i=0;i<n;){unsigned c=a[i++];if(c<128)continue;unsigned k=0;uint32_t cp=0,min=0;
+ if(c>=0xc2&&c<=0xdf){k=1;cp=c&31;min=0x80;}else if(c>=0xe0&&c<=0xef){k=2;cp=c&15;min=0x800;}else if(c>=0xf0&&c<=0xf4){k=3;cp=c&7;min=0x10000;}else return false;
+ if(k>n-i)return false;while(k--){unsigned d=a[i++];if((d&0xc0)!=0x80)return false;cp=(cp<<6)|(d&63);}
+ if(cp<min||cp>0x10ffff||(cp>=0xd800&&cp<=0xdfff))return false;
+ }return true;
+}
 static bool target_has(const Options& o,U t){for(U i=0;i<o.target_count;i++)if(o.target_tlvs[i]==t)return true;return false;}
 static void semantics(const Node& a,int mode,const Options& lim,const std::vector<Map>& maps,bool unique,bool nested,Errors& e){
- U prof=a.profile,n=a.tokens.size();if(prof&&(!profile_ok(prof)||(prof==128&&(mode!=1||nested))))e.add(14,11);
+ U prof=a.profile,n=a.tokens.size();if(prof&&((!profile_ok(prof)&&!(mode==1&&!nested&&archive_identity(prof)))||(prof==128&&(mode!=1||nested))))e.add(14,11);
  size_t fi=0;for(U i=0;i<n;i++){const Record* f=nullptr;if(fi<a.records.size()&&a.records[fi].index==i)f=&a.records[fi++];B t=a.tokens[i];bool ext=f&&has(*f,6);if(t==63){if(!ext)e.add(18,9,0,i);else if(f->f[6]!=1&&f->f[6]!=2)e.add(21,9,0,i);else e.add(18,9,0,i);}else if(ext)e.add(11,9,0,i);
  if(t==57&&(nested||std::none_of(maps.begin(),maps.end(),[i](const Map& m){return i>=m[0]&&i-m[0]<m[1];})))e.add(18,9,0,i);}
  for(const auto& f:a.records){U i=f.index,p=f.pos,t=a.tokens[i];auto err=[&](int c,int l){e.add(c,l,p,i);};auto d=f.f;
@@ -97,17 +107,33 @@ static void semantics(const Node& a,int mode,const Options& lim,const std::vecto
  for(size_t j=1;j<f.tlvs.size();j++){auto& x=f.tlvs[j-1];auto& y=f.tlvs[j];if(std::tie(x.type,x.data)>=std::tie(y.type,y.data))err(20,10);}
  if(lim.target){if(f.mask&~lim.target_bits)err(15,12);for(auto& x:f.tlvs)if(!target_has(lim,x.type))err(15,12);}
  }
- for(const auto& f:a.records){U i=f.index,t=a.tokens[i];if(f.empty_block)e.add(20,10,f.pos,i);for(auto& x:f.tlvs){auto err=[&](int c,int l){e.add(c,l,x.pos,i);};Reader r{x.data.data(),x.data.size()};
+ for(const auto& f:a.records){U i=f.index,t=a.tokens[i];if(f.empty_block)e.add(20,10,f.pos,i);const Tlv* origin_record=nullptr;U origin_count=0,accent_count=0;for(auto& z:f.tlvs){if(z.type==13){origin_record=&z;origin_count++;}else if(z.type==15)accent_count++;}for(auto& x:f.tlvs){auto err=[&](int c,int l){e.add(c,l,x.pos,i);};Reader r{x.data.data(),x.data.size()};
  switch(x.type){
  case 0:err(10,10);break;
  case 11:{U k=r.byte(),rel=r.byte(),s=r.byte(),delta=r.var(),auth=r.var(),rule=r.var(),prov=r.byte();if((k!=1&&k!=2)||rel>3||prov>2){err(10,10);break;}
  if((k==1&&(s>24||s%5==4))||(k==2&&s!=46)||s!=t)err(11,9);
  bool in=delta>0&&delta<n-i;if(!in||!nasal(a.tokens[i+delta]))err(11,9);if(delta!=1)err(11,9);
+ if(k==1&&prov==1){
+ if(origin_count==1){U origin=origin_record->data[0],flags=origin_record->data[1];
+ if(origin==2&&auth==1)err(11,9);
+ if(rel==3&&(auth==2||auth==3)&&(origin==2||(flags&2)||!(flags&1)||!i||!vowel(a.tokens[i-1])))err(11,9);
+ }}
  if(auth==2&&k==2)err(11,9);
  else if(!auth||!profile_ok(auth)||(prof&&prof!=auth))err(14,11);
  else if(!((rule==1&&auth==4&&k==1)||(rule==2&&auth==4&&k==2)||(rule==4&&auth==11&&k==1)||(rule==5&&auth==11&&k==2)))err(14,11);
  else if(rel!=1||(in&&(!nasal(a.tokens[i+delta])||(k==2&&a.tokens[i+delta]<14))))err(11,9);
  break;}
+ case 13:{U origin=r.byte(),flags=r.byte(),size=r.var();auto cite=r.take(size);
+ if(origin>2||(flags&~3ULL))err(10,10);
+ if(t>24||t%5==4)err(11,9);
+ if(origin_count!=1)err(20,10);
+ if(origin!=1&&(flags&1))err(20,10);
+ if(!valid_utf8(cite,size))err(20,10);
+ if(flags&&(!profile_ok(prof)||prof==128))err(14,11);break;}
+ case 15:{U mark=r.byte(),rec=r.byte();
+ if(mark>4||rec>2)err(10,10);if(!vowel(t))err(11,9);
+ if(accent_count!=1)err(20,10);
+ U svara=has(f,0)?f.f[0]:0;if((mark==4&&!svara)||(mark>=1&&mark<=3&&svara))err(20,10);break;}
  case 3:{U k=r.byte(),rel=r.byte(),flags=r.byte(),p=r.var(),q=r.var(),scope=r.byte(),cnt=r.var();std::vector<std::array<U,3>> parts;bool reg=false,over=p>UINT32_MAX||q>UINT32_MAX,invalid=!p||!q||std::gcd(p,q)!=1;
  while(cnt--){U z=r.byte(),u=r.var(),v=r.var();parts.push_back({z,u,v});reg|=z<1||z>4;over|=u>UINT32_MAX||v>UINT32_MAX;invalid|=!u||!v||std::gcd(u,v)!=1;}
  if((k!=1&&k!=2)||rel>2||(flags&0xc0)||((flags>>2)&7)>5||scope>1||reg)err(10,10);
@@ -118,8 +144,8 @@ static void semantics(const Node& a,int mode,const Options& lim,const std::vecto
  case 5:{U cause=r.byte(),span=r.var(),policy=r.byte(),m=r.var();if(cause<1||cause>5||policy>1)err(10,10);
  bool ordered=true;Bytes prev;for(U j=0;j<m;j++){auto c=r.sub(r.var());Bytes bytes=c.copy();if(j&&prev>=bytes)ordered=false;prev=std::move(bytes);}
  if(!span||span>n-i||m==1||!ordered)err(20,10);if(policy==1&&unique)err(19,12);break;}
- case 7:{U pp=r.var(),k=r.var();bool moves=false,steps=false;if(!k)err(20,10);while(k--){int s=r.byte();if(s>=128)s-=256;steps|=s< -2||s>2;moves|=r.byte()>3;}
- if(moves)err(10,10);if((pp<1||pp>8)&&pp!=127)err(21,9);else if(pp!=127)err(14,11);else if(steps)err(11,9);if(!vowel(t))err(11,9);if(has(f,5))err(20,10);break;}
+ case 7:{U pp=r.var(),k=r.var();bool moves=false,steps=false,rank=false;if(!k)err(20,10);while(k--){int s=r.byte();if(s>=128)s-=256;steps|=s< -2||s>2;U m=r.byte();moves|=m>3;rank|=s<0||s>6||m!=0;}
+ if(moves)err(10,10);if((pp<1||pp>8)&&pp!=127&&pp!=129)err(21,9);else if(pp==129){if(rank)err(11,9);}else if(pp!=127)err(14,11);else if(steps)err(11,9);if(!vowel(t))err(11,9);if(has(f,5))err(20,10);break;}
  default:if(x.type&1)err(21,9);break;
  }}}
  for(auto& child:a.children)semantics(child,mode,lim,maps,unique,true,e);

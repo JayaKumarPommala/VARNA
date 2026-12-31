@@ -1,5 +1,7 @@
 # Independent compiled RC1 codec and performance report
 
+> **RC2 update:** This document records the earlier candidate/RC1 state. See the [RC2 report](VARNA_v0.2_RC2_Closure.md) for additive registry, corpus and current validation results. The 6-bit core is unchanged.
+
 **Research candidate — independent C++17 implementation of the current v0.2 RC1 wire, not a release freeze.** The existing Python reference and adapters are byte-identical to commit a011c19. All 64 native IDs, Pāṇinian masks and Khagola's astronomy wire/rules remain unchanged. Neither the phonetic registry nor licensing changed.
 
 ## Implementation and interface

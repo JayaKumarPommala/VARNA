@@ -1,0 +1,234 @@
+{
+  "source_backed_excerpts": 21,
+  "totals": {
+    "source_bytes": 2041,
+    "tokens": 768,
+    "opaque": 2,
+    "accent_fields": 109,
+    "strict_roundtrip": 286,
+    "blocked_15": 239
+  },
+  "rows": [
+    {
+      "id": "AVS-1.1.1a-phrase",
+      "profile": 11,
+      "source_bytes": 96,
+      "tokens": 28,
+      "opaque": 0,
+      "accent_fields": 5,
+      "strict_roundtrip": 15,
+      "blocked_15": 10
+    },
+    {
+      "id": "AVS-1.1.1b-phrase",
+      "profile": 11,
+      "source_bytes": 102,
+      "tokens": 31,
+      "opaque": 0,
+      "accent_fields": 6,
+      "strict_roundtrip": 15,
+      "blocked_15": 10
+    },
+    {
+      "id": "AVS-1.1.2a-phrase",
+      "profile": 11,
+      "source_bytes": 87,
+      "tokens": 32,
+      "opaque": 0,
+      "accent_fields": 5,
+      "strict_roundtrip": 16,
+      "blocked_15": 9
+    },
+    {
+      "id": "AVS-1.1.3a-phrase",
+      "profile": 11,
+      "source_bytes": 81,
+      "tokens": 23,
+      "opaque": 0,
+      "accent_fields": 5,
+      "strict_roundtrip": 16,
+      "blocked_15": 9
+    },
+    {
+      "id": "AVS-1.1.4b-phrase",
+      "profile": 11,
+      "source_bytes": 63,
+      "tokens": 23,
+      "opaque": 0,
+      "accent_fields": 3,
+      "strict_roundtrip": 17,
+      "blocked_15": 8
+    },
+    {
+      "id": "VSM-1.1-opening-phrase",
+      "profile": 2,
+      "source_bytes": 101,
+      "tokens": 30,
+      "opaque": 0,
+      "accent_fields": 6,
+      "strict_roundtrip": 15,
+      "blocked_15": 10
+    },
+    {
+      "id": "VSM-1.2-opening-phrase",
+      "profile": 2,
+      "source_bytes": 177,
+      "tokens": 56,
+      "opaque": 1,
+      "accent_fields": 11,
+      "blocked_15": 25
+    },
+    {
+      "id": "VSM-1.3-excerpt-phrase",
+      "profile": 2,
+      "source_bytes": 150,
+      "tokens": 50,
+      "opaque": 1,
+      "accent_fields": 10,
+      "blocked_15": 25
+    },
+    {
+      "id": "VSK-1.1-excerpt-phrase",
+      "profile": 3,
+      "source_bytes": 121,
+      "tokens": 39,
+      "opaque": 0,
+      "accent_fields": 7,
+      "strict_roundtrip": 15,
+      "blocked_15": 10
+    },
+    {
+      "id": "VSK-1.2-excerpt-phrase",
+      "profile": 3,
+      "source_bytes": 187,
+      "tokens": 57,
+      "opaque": 0,
+      "accent_fields": 9,
+      "strict_roundtrip": 15,
+      "blocked_15": 10
+    },
+    {
+      "id": "VSK-1.4-excerpt-phrase",
+      "profile": 3,
+      "source_bytes": 129,
+      "tokens": 39,
+      "opaque": 0,
+      "accent_fields": 7,
+      "strict_roundtrip": 13,
+      "blocked_15": 12
+    },
+    {
+      "id": "VSK-1.6-excerpt-phrase",
+      "profile": 3,
+      "source_bytes": 124,
+      "tokens": 38,
+      "opaque": 0,
+      "accent_fields": 8,
+      "strict_roundtrip": 16,
+      "blocked_15": 9
+    },
+    {
+      "id": "TS-1.1.1-phrase",
+      "profile": 4,
+      "source_bytes": 124,
+      "tokens": 36,
+      "opaque": 0,
+      "accent_fields": 7,
+      "strict_roundtrip": 15,
+      "blocked_15": 10
+    },
+    {
+      "id": "MS-1.1.1-phrase",
+      "profile": 5,
+      "source_bytes": 42,
+      "tokens": 28,
+      "opaque": 0,
+      "accent_fields": 3,
+      "strict_roundtrip": 3,
+      "blocked_15": 22
+    },
+    {
+      "id": "KS-1.1-phrase",
+      "profile": 6,
+      "source_bytes": 65,
+      "tokens": 47,
+      "opaque": 0,
+      "accent_fields": 5,
+      "strict_roundtrip": 3,
+      "blocked_15": 22
+    },
+    {
+      "id": "KAPS-1.1-phrase",
+      "profile": 7,
+      "source_bytes": 30,
+      "tokens": 26,
+      "opaque": 0,
+      "accent_fields": 0,
+      "strict_roundtrip": 20,
+      "blocked_15": 5
+    },
+    {
+      "id": "SVK-1.1-phrase",
+      "profile": 8,
+      "source_bytes": 21,
+      "tokens": 18,
+      "opaque": 0,
+      "accent_fields": 0,
+      "strict_roundtrip": 21,
+      "blocked_15": 4
+    },
+    {
+      "id": "KhadiraGS-1.1.1-phrase",
+      "profile": 9,
+      "source_bytes": 27,
+      "tokens": 19,
+      "opaque": 0,
+      "accent_fields": 0,
+      "strict_roundtrip": 22,
+      "blocked_15": 3
+    },
+    {
+      "id": "JaiminiyaGS-1-phrase",
+      "profile": 10,
+      "source_bytes": 59,
+      "tokens": 45,
+      "opaque": 0,
+      "accent_fields": 0,
+      "strict_roundtrip": 17,
+      "blocked_15": 8
+    },
+    {
+      "id": "AVP-1.1-phrase",
+      "profile": 12,
+      "source_bytes": 52,
+      "tokens": 40,
+      "opaque": 0,
+      "accent_fields": 0,
+      "strict_roundtrip": 19,
+      "blocked_15": 6
+    },
+    {
+      "id": "RV-1.1.1-VHP",
+      "profile": 1,
+      "source_bytes": 203,
+      "tokens": 63,
+      "opaque": 0,
+      "accent_fields": 12,
+      "strict_roundtrip": 13,
+      "blocked_15": 12
+    }
+  ],
+  "mismatches": 0,
+  "external_corpus": {
+    "sha256": "edc968729f4598d9f3f290032eb2c020cca023c4f78bc080086b7ad47edf1a94",
+    "works": 108,
+    "records": 8328,
+    "totals": {
+      "source_bytes": 3416749,
+      "tokens": 1313523,
+      "opaque": 18709,
+      "accent_fields": 0
+    },
+    "scope": "Workspace-supplied unaccented/unspecified-school text; not independently collated. Exact archival and codec parity only."
+  }
+}

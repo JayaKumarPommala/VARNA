@@ -1,0 +1,158 @@
+[
+  {
+    "id": "AVS-1.1.1a-phrase",
+    "profile": 11,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/atharvaveda-samhitas/shaunaka-samhita/kanda-01-sukta-001/",
+    "text": "ये॑ त्रिषप्ताः प॑रि॒य॑न्ति वि॑श्वा"
+  },
+  {
+    "id": "AVS-1.1.1b-phrase",
+    "profile": 11,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/atharvaveda-samhitas/shaunaka-samhita/kanda-01-sukta-001/",
+    "text": "वा॒चस्प॒तिर्बला॒ तेषां॑ तन्वो॒ अ॒द्य"
+  },
+  {
+    "id": "AVS-1.1.2a-phrase",
+    "profile": 11,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/atharvaveda-samhitas/shaunaka-samhita/kanda-01-sukta-001/",
+    "text": "पु॑नरे॑हि वचस्पते दे॒वेन॒ म॑नसा"
+  },
+  {
+    "id": "AVS-1.1.3a-phrase",
+    "profile": 11,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/atharvaveda-samhitas/shaunaka-samhita/kanda-01-sukta-001/",
+    "text": "इ॒हैवाभि॑ वि त॑नू॒भे आर्त्नी॑"
+  },
+  {
+    "id": "AVS-1.1.4b-phrase",
+    "profile": 11,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/atharvaveda-samhitas/shaunaka-samhita/kanda-01-sukta-001/",
+    "text": "सं श्रु॒तेन॑ गमेमहि॒ मा"
+  },
+  {
+    "id": "VSM-1.1-opening-phrase",
+    "profile": 2,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/yajurveda/vajasneyi-madhyandina-samhita/samhita-patha-0-10-adhyaya-01/",
+    "text": "इ॒षे त्वो॒र्जे त्वा॑ वा॒यव॑ स्थ दे॒वो"
+  },
+  {
+    "id": "VSM-1.2-opening-phrase",
+    "profile": 2,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/yajurveda/vajasneyi-madhyandina-samhita/samhita-patha-0-10-adhyaya-01/",
+    "text": "वसो॑: प॒वित्र॑मसि॒ द्यौ॑रसि पृथि॒व्य॒सि मात॒रिश्व॑नो घ॒र्मो॒ऽसि"
+  },
+  {
+    "id": "VSM-1.3-excerpt-phrase",
+    "profile": 2,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/yajurveda/vajasneyi-madhyandina-samhita/samhita-patha-0-10-adhyaya-01/",
+    "text": "दे॒वस्त्वा॑ सवि॒ता पु॑नातु॒ वसो॑: प॒वित्र॑मसि श॒तधा॑रं"
+  },
+  {
+    "id": "VSK-1.1-excerpt-phrase",
+    "profile": 3,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/yajurveda/vajasaneyi-kanva-samhita/vajasaneyi-kanva-samhita-chapter-01/",
+    "text": "दे॒वो वः॑ सवि॒ता प्रार्प॑यतु॒ श्रेष्ठ॑तमाय॒"
+  },
+  {
+    "id": "VSK-1.2-excerpt-phrase",
+    "profile": 3,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/yajurveda/vajasaneyi-kanva-samhita/vajasaneyi-kanva-samhita-chapter-01/",
+    "text": "आप्या॑यध्वमघ्न्या॒ इन्द्रा॑य भा॒गं प्र॒जाव॑तीरनमी॒वा अ॑य॒क्ष्माः।"
+  },
+  {
+    "id": "VSK-1.4-excerpt-phrase",
+    "profile": 3,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/yajurveda/vajasaneyi-kanva-samhita/vajasaneyi-kanva-samhita-chapter-01/",
+    "text": "द्यौर॑सि पृथि॒व्य॑सि मात॒रिश्व॑नो घ॒र्मो॑ऽसि।"
+  },
+  {
+    "id": "VSK-1.6-excerpt-phrase",
+    "profile": 3,
+    "notation": "rigvedic-bars",
+    "url": "https://vedicheritage.gov.in/samhitas/yajurveda/vajasaneyi-kanva-samhita/vajasaneyi-kanva-samhita-chapter-01/",
+    "text": "दे॒वस्त्वा॑ सवि॒ता पु॑नातु॒ वसोः॑ प॒वित्रे॑ण"
+  },
+  {
+    "id": "TS-1.1.1-phrase",
+    "profile": 4,
+    "notation": "rigvedic-bars",
+    "source_format": "devanagari",
+    "url": "https://vedshala.org/taittiriya-samhita/1/1/1",
+    "text": "इ॒षे त्वो॒र्जे त्वा॑ वा॒यवः॑ स्थोपा॒यव॑स्स्थ",
+    "scope": "accented samhita phrase"
+  },
+  {
+    "id": "MS-1.1.1-phrase",
+    "profile": 5,
+    "notation": "lexical",
+    "source_format": "iast",
+    "url": "https://indike.org/pramana/in.veda.samhita.krsnayajur%2Amaitrayani.1.1.1",
+    "text": "iṣé tvā subhūtā́ya vāyávaḥ stha",
+    "scope": "accented Roman samhita phrase; not independent phonetic rule"
+  },
+  {
+    "id": "KS-1.1-phrase",
+    "profile": 6,
+    "notation": "lexical",
+    "source_format": "iast",
+    "url": "https://indike.org/pramana/in.veda.samhita.krsnayajur%2Akathaka.1.1",
+    "text": "devó vas savitā́ prā́rpayatu śréṣṭhatamāya kármaṇe",
+    "scope": "accented Roman samhita phrase"
+  },
+  {
+    "id": "KAPS-1.1-phrase",
+    "profile": 7,
+    "notation": "unresolved",
+    "source_format": "iast",
+    "url": "https://titus.uni-frankfurt.de/texte/etcs/ind/aind/ved/yvs/kaps/kaps001.htm",
+    "text": "devo vaḥ savitā prārpayatu",
+    "scope": "unaccented excerpt; no branch accent assertion"
+  },
+  {
+    "id": "SVK-1.1-phrase",
+    "profile": 8,
+    "notation": "unresolved",
+    "source_format": "iast",
+    "url": "https://druvx13.github.io/GRETIL-mirror/gretil/corpustei/transformations/html/sa_sAmavedasaMhitA.htm",
+    "text": "agna ā yāhi vītaye",
+    "scope": "unaccented mantra text, no chant data"
+  },
+  {
+    "id": "KhadiraGS-1.1.1-phrase",
+    "profile": 9,
+    "notation": "unresolved",
+    "source_format": "iast",
+    "url": "https://indike.org/pramana/in.vedanga.kalpa.grhya.samaveda.khadira.1.1",
+    "text": "athāto gṛhyā karmāṇi",
+    "scope": "Rāṇāyanīya-associated ancillary Gṛhyasūtra, not Samhita"
+  },
+  {
+    "id": "JaiminiyaGS-1-phrase",
+    "profile": 10,
+    "notation": "unresolved",
+    "source_format": "iast",
+    "url": "https://indike.org/pramana/in.vedanga.kalpa.grhya.samaveda.jaiminiya.1",
+    "text": "athāto 'gniṃ praṇoṣyanprāgudakpravaṇamabhyukṣya",
+    "scope": "Jaiminiya ancillary Gṛhyasūtra, not Samhita"
+  },
+  {
+    "id": "AVP-1.1-phrase",
+    "profile": 12,
+    "notation": "unresolved",
+    "source_format": "iast",
+    "url": "https://indike.org/pramana/in.veda.samhita.atharva%2Apaippalada.1.1",
+    "text": "śaṃ no devīr abhiṣṭaya āpo bhavantu pītaye",
+    "scope": "unaccented Roman samhita phrase"
+  }
+]

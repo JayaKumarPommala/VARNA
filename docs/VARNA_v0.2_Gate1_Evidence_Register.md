@@ -1,5 +1,7 @@
 # Gate 1 — Śākhā-specific Nāsikya and Dvirvacana Yama
 
+> **RC2 update:** This document records the earlier candidate/RC1 state. See the [RC2 report](VARNA_v0.2_RC2_Closure.md) for additive registry, corpus and current validation results. The 6-bit core is unchanged.
+
 **Research register, 2026-12-31 · VARṆA v0.2 RC1.** Complete *coverage of the requested matrix*, not complete manuscript collation. No native ID, Pāṇinian mask, wire layout, adapter, Khagola format, licensing or release tag changed.
 
 ## 1. Findings and decision

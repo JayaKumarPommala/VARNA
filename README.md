@@ -2,7 +2,7 @@
 
 ASCII-independent six-bit Sanskrit phonetic encoding, with Vedic pronunciation and source-preserving extensions.
 
-**Status:** v0.2 research candidate, executable RC1 numerical encoder/validator, not a frozen standard. Base IDs 0–63 remain unchanged from the v0.2 candidate. The earlier v0.1 draft is wire-incompatible.
+**Status:** v0.2 research candidate, executable RC2 additive numerical encoder/validator, not a frozen standard. Base IDs 0–63 remain unchanged from the v0.2 candidate. The earlier v0.1 draft is wire-incompatible.
 
 ## Documentation
 
@@ -25,7 +25,7 @@ Run `python -m unittest tests.test_codec -v` or `python -m reference --help` wit
 
 - [C++17 codec and performance report](docs/VARNA_v0.2_Compiled_Codec.md) · [implementation](compiled/codec.cpp) · [C ABI](compiled/codec.h).
 - [Differential results](compiled/conformance.json) · [benchmark measurements](compiled/benchmark-results.json). Native implementation is independent of Python; ctypes is only a harness.
-- Run `python -m compiled.check` (requires a C++17 compiler and OpenSSL libcrypto development headers). The existing Python codec remains the reference; TLV 13 and Rule 06 are still provisional, not registered.
+- Run `python -m compiled.check` (requires a C++17 compiler and OpenSSL libcrypto development headers). The Python codec remains the reference. RC2 registers TLV 13 (origin), TLV 15 (accent state), and a narrowly scoped Nāradīyā textual-pitch inventory; Rule 06 remains unallocated.
 
 ## Script and transliteration adapters
 
@@ -39,6 +39,12 @@ Run `python -m unittest tests.test_codec -v` or `python -m reference --help` wit
 - [Original Sanskrit and commentary audit](docs/VARNA_v0.2_Gate1_Evidence_Register.md) · [52-row JSON register](docs/gate1-evidence.json).
 - 4 explicit permissions, 1 exclusion, 3 commentary-only attestations, 44 no assertions. These are evidence states; all four positive rows now have a restricted executable registry entry, including additive Śaunaka Nāsikya rule 5. Gate remains open. 25 test methods pass, including six Śaunaka Rule 5 vectors and seven Dvirvacana pre-promotion rejection fixtures. Rule 6 is not allocated.
 - Run `python -m unittest discover -v` for full regression including matrix and profile 128 checks.
+
+## RC2 implementation closure
+
+- [RC2 report and remaining evidence gates](docs/VARNA_v0.2_RC2_Closure.md) · [registry](docs/rc2-registry.json).
+- [Differential results](compiled/rc2-conformance.json) · [source-backed corpus checks](compiled/rc2-corpus-results.json). All base IDs, Pāṇinian masks, and Khagola unchanged.
+- Run `python -m compiled.check` and `python -m compiled.corpus_check /path/to/libvarna.so` (optional second argument: external corpus JSON).
 
 ## Static site
 

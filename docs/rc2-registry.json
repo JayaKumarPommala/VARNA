@@ -1,0 +1,14 @@
+{
+ "revision":"v0.2 RC2 additive candidate",
+ "wire_version":[0,2],
+ "native_ids":"unchanged 0..63",
+ "profiles":{"1":"Shakala","2":"Madhyandina","3":"Kanva","4":"Taittiriya","5":"Maitrayani","6":"Kathaka","7":"Kapisthala","8":"Kauthuma","9":"Ranayaniya","10":"Jaiminiya","11":"Shaunaka","12":"Paippalada","128":"No asserted school"},
+ "archive_identity_only":[5,6,7,8,9,10,12,128],
+ "nasal_rules":{"1":{"authority":4,"kind":1,"relation":1,"nasals":[4,9,14,19,24]},"2":{"authority":4,"kind":2,"relation":1,"nasals":[14,19,24]},"4":{"authority":11,"kind":1,"relation":1,"nasals":[4,9,14,19,24]},"5":{"authority":11,"kind":2,"relation":1,"nasals":[14,19,24]},"6":{"status":"unallocated; no positive branch authority established"}},
+ "mandatory_tlv_types":[3,5,7,11,13,15],
+ "origin":{"type":13,"classes":{"0":"unknown","1":"primary sparsha","2":"spirant-derived"},"flags":{"0":"asserted independently authorized doubling","1":"post-spirant exclusion"},"citation":"canonical ULEB128 byte length followed by UTF-8; optional, not authentication"},
+ "accent_state":{"type":15,"mark":{"0":"unspecified","1":"absent","2":"undecoded","3":"explicitly unmarked","4":"decoded (nonzero fixed svara required)"},"recitation":{"0":"unspecified","1":"ekashruti","2":"pracaya"}},
+ "pitch":{"1":"unbound arcika","2":"unbound gathika","3":"unbound samika","4":"unbound Kauthuma","5":"unbound Ranayaniya","6":"unbound Jaiminiya","7":"unbound Shatapatha","8":"unbound Krishna Yajurveda","127":"synthetic test only","129":{"scope":"Naradiya Shiksha named rank inventory, not a shakha/acoustic mapping","rank":["krushta","prathama","dvitiya","tritiya","chaturtha","mandra","atisvara"],"movement":[0],"source":"Naradiya Shiksha I.1.12 and I.7.1-2"}},
+ "extended_segment_ids":{"1":"historical provisional; returns 18","2":"historical provisional; returns 18","permanent_allocations":[]},
+ "licensing":"unconfirmed"
+}

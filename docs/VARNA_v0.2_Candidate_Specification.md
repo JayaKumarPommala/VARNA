@@ -1,5 +1,7 @@
 # VARṆA v0.2 — Candidate specification and Yama/Nāsikya audit
 
+> **RC2 update:** This document records the earlier candidate/RC1 state. See the [RC2 report](VARNA_v0.2_RC2_Closure.md) for additive registry, corpus and current validation results. The 6-bit core is unchanged.
+
 **Status:** updated research candidate with an executable RC1 numeric codec; not a frozen standard; a provisional 25-format adapter subset is now executable. Intended Apache-2.0 release; license not yet confirmed. Native IDs 0–63 unchanged from v0.2; v0.1 remains wire-incompatible. ASCII, Unicode and SLP1 are optional adapters, never core dependencies. Khagola's astronomical wire and rules are unchanged.
 
 ## 1. Architecture and unchanged inventory

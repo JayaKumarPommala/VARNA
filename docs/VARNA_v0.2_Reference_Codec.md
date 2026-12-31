@@ -1,5 +1,7 @@
 # VARṆA v0.2 — Executable reference codec
 
+> **RC2 update:** This document records the earlier candidate/RC1 state. See the [RC2 report](VARNA_v0.2_RC2_Closure.md) for additive registry, corpus and current validation results. The 6-bit core is unchanged.
+
 **Implementation candidate RC1 · 31 December 2026.** This is an executable numerical reference, not a frozen standard, complete transliteration engine, or scholarly certification. The complete 0–63 inventory and Khagola remain unchanged. RC1 follows the latest published candidate rather than earlier contradictory TLV 11 drafts.
 
 ## Executed regression results
