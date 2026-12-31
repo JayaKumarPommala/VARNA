@@ -70,3 +70,5 @@ Khagola's astronomical wire format is unchanged. The owner has directed that lic
 ## RC2 residual marker and pluta audit
 
 - [681-position final audit](docs/VARNA_v0.2_Residual_Audit.md) · [results](integration/residual-audit/results.json) · [ledger](integration/residual-audit/positions.csv). 380 additional structural roles and 22 separately indexed source-backed durations. No native rewrites.
+
+- [Final 1,557-position evidence audit](docs/VARNA_v0.2_Final_Evidence_Audit.md) · [ledger](integration/final-evidence/positions.csv) · [results](integration/final-evidence/results.json): 34 duration marks, 42 contextual vocalic-ṛ collations, two witness-scoped kampa readings; exact search and source archives unchanged. Full recitation remains unresolved.

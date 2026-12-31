@@ -1,0 +1,11 @@
+{
+  "unit_tests": 50,
+  "unit_failures": 0,
+  "python_cpp_differential_checks": 12993,
+  "differential_mismatches": 0,
+  "khagola_external_comparisons": 648,
+  "core_files_sha256_unchanged": 6,
+  "works": 108,
+  "records": 8328,
+  "corpus_sha256": "edc968729f4598d9f3f290032eb2c020cca023c4f78bc080086b7ad47edf1a94"
+}

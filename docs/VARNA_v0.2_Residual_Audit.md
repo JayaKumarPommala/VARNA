@@ -75,3 +75,5 @@ Reproduce using the prior notation-audited database; target must be a new file:
 - All 64 IDs, nine Pāṇinian masks and Khagola wire are unchanged. No new license grant or permanent registry allocation.
 
 [Regression results](../integration/residual-audit/regression.json): 46 Python tests passed with both upstream integrations enabled; 12,993 Python–C++ differential checks returned zero mismatches; all six reference/compiled core file hashes verified and 648 Khagola requests matched.
+
+**Follow-up:** [Final 1,557-position evidence audit](VARNA_v0.2_Final_Evidence_Audit.md) records the subsequent source collations and separates written signs from parallel readings without changing the original index.

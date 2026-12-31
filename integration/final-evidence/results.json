@@ -1,0 +1,44 @@
+{
+  "effective_positions": 1557,
+  "roles": {
+    "NASAL": 356,
+    "OM": 862,
+    "chant_number": 97,
+    "collated_pluta": 12,
+    "confirmed_pluta": 22,
+    "heading_colon": 37,
+    "other_rra": 1,
+    "parallel_kampa": 2,
+    "short_vowel_guard": 38,
+    "unresolved_colon": 2,
+    "unresolved_dot": 1,
+    "witness_editorial_artifact": 1,
+    "witness_hrasva_variant": 2,
+    "witness_idam_variant": 1,
+    "witness_rra_vocalic_r": 84,
+    "witness_visarga": 1,
+    "written_short_e": 1,
+    "written_short_o": 37
+  },
+  "states": {
+    "duration_verified": 34,
+    "guard_retained": 38,
+    "parallel_accent": 2,
+    "parallel_reading": 89,
+    "unresolved": 138,
+    "written_quality_verified": 38,
+    "written_sign_only": 1218
+  },
+  "written_accent_range_scan": {
+    "U+A8F3": 356
+  },
+  "new_collated_pluta": 12,
+  "parallel_kampa": 2,
+  "rra_pairs": 42,
+  "original_postings": 1294776,
+  "parallel_r_candidate_postings": 42,
+  "archive_records": 8328,
+  "original_tables_identical": true,
+  "integrity": "ok",
+  "ledger_sha256": "a877b6610c916787e558cc2ea78498aff6d6f2fa02b13af46ad03122fb1e53c6"
+}
