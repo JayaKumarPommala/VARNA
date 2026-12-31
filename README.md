@@ -46,6 +46,12 @@ Run `python -m unittest tests.test_codec -v` or `python -m reference --help` wit
 - [Differential results](compiled/rc2-conformance.json) · [source-backed corpus checks](compiled/rc2-corpus-results.json). All base IDs, Pāṇinian masks, and Khagola unchanged.
 - Run `python -m compiled.check` and `python -m compiled.corpus_check /path/to/libvarna.so` (optional second argument: external corpus JSON).
 
+## RC2 engine integration
+
+- [Master TLV registry and engine integration](docs/VARNA_v0.2_Engine_Integration.md) · [machine-readable registry](docs/rc2-registry.json).
+- [Python/SQLite bridges](integration/bridge.py) · [native numeric bridge](integration/bitengine.h) · [Java counted packed view](integration/BitEngineView.java) · [integration tests](tests/test_integration.py).
+- Actual pinned Pāṇini/Sanskrit index and Khagola kernel used in compatibility tests; BitEngine consumer-facing bridges are tested independently, not linked to an unavailable BitEngine repository. No downstream repository or native codec modification.
+
 ## Static site
 
 `index.html` is a standalone static file with embedded CSS and JavaScript. No server, external libraries, or build is needed to read it. The layout follows the project's ResearchPapers navigation style. To regenerate from the Markdown sources, install Pandoc and run `python3 build_site.py`. GitHub Pages can publish the root of the `varna-v0.2` branch.

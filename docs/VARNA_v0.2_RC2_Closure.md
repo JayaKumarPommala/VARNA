@@ -82,3 +82,7 @@ Across 21 × 25 = 525 attempted strict format renders, **286** passed signature 
 | pack_bytes | 21.933 | 0.188 | 116.96× |
 
 [Full measurements](../compiled/rc2-benchmark-results.json). Single machine, five batch medians; binding includes Python conversion, and prepared native buffers exclude it. Speedups vary with scheduling and document size. GCC x86-64, OpenSSL libcrypto dependency; no extrapolation to Khagola.
+
+### Engine integration supplement
+
+The complete master TLV registry and downstream compatibility checks are consolidated in [Engine integration](VARNA_v0.2_Engine_Integration.md). This supplement does not change the release-gate decisions above.

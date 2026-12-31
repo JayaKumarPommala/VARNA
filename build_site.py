@@ -13,12 +13,13 @@ files=[
 ("adapters","Script & Vedic adapters","VARNA_v0.2_Adapter_Specification.md"),
 ("gate1","Śākhā evidence matrix","VARNA_v0.2_Gate1_Evidence_Register.md"),
 ("compiled","Compiled codec & benchmarks","VARNA_v0.2_Compiled_Codec.md"),
-("rc2","RC2 release-gate report","VARNA_v0.2_RC2_Closure.md")]
+("rc2","RC2 release-gate report","VARNA_v0.2_RC2_Closure.md"),
+("integration","Engine integration & master TLV registry","VARNA_v0.2_Engine_Integration.md")]
 candidate_ids=['core','evidence','nasal','framing','validation','release']
 candidate_labels=['6-bit core & grammar','Original Sanskrit evidence','Yama & Nāsikya','Container & extensions','Validation & vectors','Release gates']
 def render(md):
     result=subprocess.run(['pandoc','--from=gfm','--to=html','--wrap=none','--no-highlight'],input=md,text=True,capture_output=True,check=True)
-    return re.sub(r'href="(?:\.\./)?((?:reference|tests|compiled)/[^"]+)"', r'href="\1"', result.stdout).replace('href="VARNA_v0.2_Reference_Codec.md"', 'href="#reference"').replace('href="VARNA_v0.2_Adapter_Specification.md"', 'href="#adapters"').replace('href="VARNA_v0.2_Gate1_Evidence_Register.md"', 'href="#gate1"').replace('href="gate1-evidence.json"', 'href="docs/gate1-evidence.json"').replace('href="rc2-registry.json"', 'href="docs/rc2-registry.json"').replace('href="VARNA_v0.2_RC2_Closure.md"','href="#rc2"')
+    return re.sub(r'href="(?:\.\./)?((?:reference|tests|compiled|integration)/[^"]+)"', r'href="\1"', result.stdout).replace('href="VARNA_v0.2_Reference_Codec.md"', 'href="#reference"').replace('href="VARNA_v0.2_Adapter_Specification.md"', 'href="#adapters"').replace('href="VARNA_v0.2_Gate1_Evidence_Register.md"', 'href="#gate1"').replace('href="gate1-evidence.json"', 'href="docs/gate1-evidence.json"').replace('href="rc2-registry.json"', 'href="docs/rc2-registry.json"').replace('href="VARNA_v0.2_RC2_Closure.md"','href="#rc2"').replace('href="VARNA_v0.2_Engine_Integration.md"','href="#integration"')
 def esc(s): return html.escape(s,quote=True)
 pages=[]
 menus=[]
@@ -39,10 +40,11 @@ overview='''<div class="hero"><div class="hero-copy"><div class="eyebrow">Sanskr
 <a class="card" href="#gate1"><h3>Śākhā evidence matrix</h3><p>52 rule rows, Sanskrit and commentary witnesses, and exact unresolved gates.</p><span>Inspect Gate 1 →</span></a>
 <a class="card" href="#compiled"><h3>Compiled codec &amp; benchmarks</h3><p>Independent native encoding, validation, exact byte checks and Python performance comparison.</p><span>Read results →</span></a>
 <a class="card" href="#rc2"><h3>RC2 release gates</h3><p>Derivation origin, accent-state metadata, named textual pitch rank, archive identities, and corpus results.</p><span>Read status →</span></a>
-<a class="card" href="#documents"><h3>Document archive</h3><p>All nine VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
+<a class="card" href="#integration"><h3>Engine integration &amp; master TLV registry</h3><p>BitEngine numeric views, native Pāṇini masks, Sanskrit search and unchanged Khagola payloads.</p><span>Explore engine integration →</span></a>
+<a class="card" href="#documents"><h3>Document archive</h3><p>All ten VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
 <h2>Separation of concerns</h2><div class="layers"><div><strong>Canonical core</strong><small>Native six-bit segment stream</small></div><div><strong>Grammar</strong><small>Pāṇinian rules and masks</small></div><div><strong>Vedic realization</strong><small>Svara, Yama, Nāsikya, timing</small></div><div><strong>Source fidelity</strong><small>Śākhā, edition and archived bytes</small></div></div><p>ITRANS, SLP1, IAST and Unicode are interoperability adapters, not core dependencies. Khagola's astronomical wire format stays unchanged.</p>'''
 page('overview','Overview',overview)
-navs=[('Start here',[('overview','Overview'),('documents','All documents')]),('Current candidate',list(zip(candidate_ids,candidate_labels))+[('reference','Reference codec & tests'),('adapters','Script & Vedic adapters'),('gate1','Śākhā evidence matrix'),('compiled','Compiled codec & benchmarks'),('rc2','RC2 release-gate report')]),('Research history',[(x[0],x[1]) for x in files[1:4]])]
+navs=[('Start here',[('overview','Overview'),('documents','All documents')]),('Current candidate',list(zip(candidate_ids,candidate_labels))+[('reference','Reference codec & tests'),('adapters','Script & Vedic adapters'),('gate1','Śākhā evidence matrix'),('compiled','Compiled codec & benchmarks'),('rc2','RC2 release-gate report'),('integration','Engine integration & master TLV registry')]),('Research history',[(x[0],x[1]) for x in files[1:4]])]
 content=(docs/files[0][2]).read_text()
 parts=re.split(r'(?m)(?=^## )',content)
 assert len(parts)==7
@@ -53,7 +55,7 @@ for id,label,filename in files[1:]:
 document_cards=[]
 for id,label,filename in files:
     raw=(docs/filename).read_bytes()
-    version='Current candidate' if id=='candidate' else ('Historical · wire-incompatible' if id=='v01' else ('Executable reference' if id in ('reference','adapters','compiled','rc2') else 'Research review'))
+    version='Current candidate' if id=='candidate' else ('Historical · wire-incompatible' if id=='v01' else ('Executable reference' if id in ('reference','adapters','compiled','rc2','integration') else 'Research review'))
     document_cards.append(f'<article class="card"><small>{version}</small><h3>{esc(label)}</h3><p>{esc(filename)}</p><div class="doc-actions"><a href="#{("core" if id=="candidate" else id)}">Read online</a><a href="docs/{filename}" download>Markdown ↓</a></div><details><summary>SHA-256 · {len(raw):,} bytes</summary><code>{hashlib.sha256(raw).hexdigest()}</code></details></article>')
 page('documents','All documents','<h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards">'+''.join(document_cards)+'</div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p>')
 menu=''.join(f'<div class="group"><button type="button" class="group-toggle" aria-expanded="true">{esc(g)}</button><div class="links">'+''.join(f'<a href="#{id}" data-section="{id}">{esc(label)}</a>' for id,label in items)+'</div></div>' for g,items in navs)
