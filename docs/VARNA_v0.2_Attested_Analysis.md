@@ -44,3 +44,15 @@ The complete all-108 printed source register is accessible beside the mixed-edit
 Rebuild `python -m integration.attested_analysis --dcs PATH --panini PATH --sqlite NEW_DB` (or omit the source options to rebuild from static data). Add witness tables with `python -m integration.commentary_witness --source PATH --sqlite NEW_DB`. DCS and recursive data are separate from RC2; the commentary witnesses are separate from both root and commentary-only tables. No shared server is needed.
 
 The 64 native IDs, nine masks, existing archive frames, Khagola wire and Pāṇini implementation are untouched. Existing commentary data remains unchanged. The remaining 62,343 occurrences, sense/parse disambiguation, additional compound rules, blocked single-vowel members and unresolved commentary boundaries are open research rather than inferred completions.
+
+## Supplemental exact-type evidence (2026-12-31)
+
+A separate [DCS parallel manifest](../reader/knowledge/parallel-manifest.json) adds 162 CoNLL-U source files from 10 works (108,593 eligible annotated source tokens). The same pinned DCS commit and CC BY 3.0 terms apply. Only exact reversible native written-form matches are added for previously open clean forms. No selected contextual analysis or new compound inference is claimed.
+
+| Measure | Previous | Current |
+|---|---:|---:|
+| Candidate-bearing written occurrences | 59,715 | 65,901 |
+| Remaining without candidates or marked | 62,343 | 56,157 |
+| Additional distinct written forms with candidates | — | 2,282 |
+
+The [current queue](../reader/knowledge/parallel-remaining.json.gz) retains all remaining positions. No existing source shard, recursive tree, root index or morphological assignment is rewritten. Three new digital edition Sanskrit witnesses add searchable prose blocks; see the source checklist for the remaining collation gates. Total distinct works with searchable commentary-containing text across the three isolated collections is 34 (8 original, 23 mixed, 3 digital edition witnesses); 74 remain outside those published collections. This is not the count of fully verified bhāṣya texts.

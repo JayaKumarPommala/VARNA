@@ -25,3 +25,15 @@ The Sanskrit Wikisource versions inspected have unstructured mixed verses and co
 Inspected Kena HTML SHA-256: `e0e789ed63e2c40bd498eec3135be7ad7f2c5e296a9c8ab38de8c8303bd6904b`. This is the retrieved rendered HTML, not an approved text extraction.
 
 Inspected Muṇḍaka HTML SHA-256: `f883b71f9c8ca451b4d32562e3588503ea1f215e91941550f94b39b9f0f8cbfc`. This is the retrieved rendered HTML, not an approved text extraction.
+
+## Digital witness update (2026-12-31)
+
+The three original Sanskrit digital editions on the Modern Translation Project have now been inspected at HTML-block level. Their source copyright records explicitly identify ancient Sanskrit as public domain. The [isolated edition search](../reader/knowledge/edition-witnesses/index.html) preserves Sanskrit prose blocks (including embedded quotations and colophons) and stores separate verse context with source-supplied locators. Modern translations, transliterations, notes and scan images are not redistributed.
+
+| Work | printed edition | numbered anchors | prose/marker blocks | written search occurrences |
+|---|---|---:|---:|---:|
+| [Kena](https://moderntranslationproject.com/shankara/kena-upanishad-commentary/sanskrit/) | Anandashrama 6, Agashe 1909 | 35 | 46 | 3,162 |
+| [Muṇḍaka](https://moderntranslationproject.com/shankara/mundaka-upanishad-commentary/sanskrit/) | Anandashrama 9, Apate 1909, pp. 1–47 | 64 | 84 | 4,479 |
+| [Śvetāśvatara](https://moderntranslationproject.com/shankara/shvetashvatara-upanishad-commentary/sanskrit/) | Anandashrama 17, 1927 | 113 | 198 | 10,200 |
+
+The Kena source divides the printed combined verse 3 into two navigation anchors; numbering is edition-specific, not silently standardized. Śvetāśvatara has 2 uncertain prose blocks retained verbatim; the source reports incomplete computer-assisted collation. A shared explanation can follow multiple verses; the stored preceding anchor is only a navigation locator. All three are **digital edition witnesses**, not fully verified commentary-only corpus shards. Full printed-page collation, identification of every combined explanation, Kena alternate bhāṣya witnesses and exact verse-level links to the root corpus remain pending. Software license stays unconfirmed.
