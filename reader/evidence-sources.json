@@ -1,0 +1,20 @@
+{
+ "T6":[["Taittirīya 2.6 Sanskrit","https://readthevedas.com/vedas/upanishads/taittiriya/2-6/"],["Śrīnivāsatīrtha khaṇḍārtha — commentary","https://www.dvaitavedanta.in/category-details/15505/932/upanas/7-tata/taka-t/braham/athata"]],
+ "A13":[["Aitareya 1.3.13","https://sanatankosh.sanatanhindudharma.org/upanishads/aitareyopanishad/1/3/13"]],
+ "C293":[["Chāndogya 2.9.3","https://mouseia.org/texts/chandogya-upanishad/section-22"]],
+ "C418":[["Chāndogya 4.1.8 Sanskrit","https://sanatankosh.sanatanhindudharma.org/upanishads/chhandogyopanishad/4/1/8"],["Madhva bhāṣya — pluti, chapter 4.1","https://heritage.iitk.ac.in/CHU/4.1.4/read"]],
+ "C53":[["Chāndogya 5.3.2–3","https://mouseia.org/texts/chandogya-upanishad/section-76"],["Śaṅkara bhāṣya — section 5.3","https://sa.wikisource.org/wiki/छान्दोग्योपनिषद्भाष्यम्"]],
+ "C687":[["Śaṅkara bhāṣya — 6.8.7","https://sa.wikisource.org/wiki/छान्दोग्योपनिषद्भाष्यम्"]],
+ "AR3":[["Āruṇeya 3","https://sa.wikisource.org/wiki/आरुणेय_उपनिषद्"]],
+ "K4":[["Kauṣītaki 4","https://sanskrit.anshir.ru/corpus/kaushitaki-upanishad-syrkin/"],["Śāṅkhāyana Āraṇyaka 6","https://bikashacharya.com/shruti/aranyakas/02-6.verses.html"]],
+ "RV125":[["Śākala Ṛgveda 10.125.2 — parallel accented witness","https://vedicheritage.gov.in/hi/samhitas/rigveda/shakala-samhita/rigveda-shakala-samhita-mandal-10-sukta-125/"]],
+ "RV71":[["Ṛgveda 10.71.4 — parallel accented witness","https://www.vedicsamhita.in/vedas/rigveda/10/71?lang=en"],["Sarasvatīrahasya 2.9","https://sanskritdocuments.org/doc_upanishhat/sarasvati_upan.pdf"]],
+ "PARAMA":[["Longer recension","https://sanskritdocuments.org/doc_upanishhat/paramahansaparivrAjaka.html"],["Parallel Sanskrit and IAST","https://www.tititudorancea.org/z/paramahamsa_parivrajaka_upanishad_sanskrit_devanagari_with_transliteration.htm"],["Collation certificate","../integration/final-evidence/rra-collation.json"]],
+ "VARAHA":[["Varāha text p. 22","https://sanskritdocuments.org/doc_upanishhat/varaha.pdf"]],
+ "NIRVANA":[["Nirvāṇa parallel Sanskrit","https://sanskritdocuments.org/doc_upanishhat/nirvana.html"]],
+ "BRHAD437":[["Bṛhadāraṇyaka 4.3.7 with commentary","https://sanatanplatform.in/hi/granth/brihadaranyaka-upanishad-with-commentary/4.3"]],
+ "UNICODE-SHORT":[["Short e/o proposal and Mahābhāṣya references","https://www.unicode.org/L2/L2011/11011-short-e-and-o.pdf"]],
+ "NOTATION":[["Notation audit","../docs/VARNA_v0.2_Notation_Audit.md"]],
+ "PRIOR-PLUTA":[["Residual audit","../docs/VARNA_v0.2_Residual_Audit.md"]],
+ "SOURCE-ONLY":[["Final evidence audit","../docs/VARNA_v0.2_Final_Evidence_Audit.md"]]
+}
