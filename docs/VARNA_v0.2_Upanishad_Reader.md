@@ -25,3 +25,7 @@ The public source snapshot is [vedicscriptures/upanishads at 61dcc7340fbca31b2cd
 - `integration.varna_locus.LocusIndex` provides hash-checked read-only work and locus lookup and literal, native, mask and evidence search. Native bytes and existing masks are taken from the unchanged reference adapter and bridge. Neither Khagola code nor its astronomical wire is touched.
 
 To rebuild from a clean checkout of the pinned public source, run `python -m integration.varna_locus /path/to/upanishads`. The builder fails closed on marker or guard mismatches. The static reader uses deterministic gzip shards (browser DecompressionStream) and can be served directly by GitHub Pages; local testing uses `python -m http.server` from the repository root. The generated `reader/catalog.json` contains per-shard gzip hashes, exact counts, and the existing masks.
+
+## Edition-scoped reading slices
+
+The [additive slice and citation index](VARNA_v0.2_Locus_Slices.md) now provides 8,604 ordered reading units, including 19 intact printed ranges, isolated audited headings and unnumbered prose. Exact raw source and projection ranges are separate. The SQLite API and browser slice navigation use the same generated manifest, while existing whole-record links remain unchanged.
