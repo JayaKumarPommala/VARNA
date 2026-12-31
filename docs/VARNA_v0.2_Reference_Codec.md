@@ -106,3 +106,6 @@ TLV 7 validates basic contour framing using synthetic profile 127 with steps −
 - Independent implementation, expanded malformed-input fuzzing and conformance review, and open-source license confirmation before a frozen release.
 
 Khagola remains an independent astronomical engine. The VARṆA reference has no dependency on Khagola or transliteration ASCII. Its example CLI is simply one numeric interoperability interface.
+
+
+**Adapter milestone:** the [adapter supplement](VARNA_v0.2_Adapter_Specification.md) adds a provisional orthographic-only Archive profile 128 and a separate script/transliteration layer. All original native IDs and reference fixtures remain unchanged. The full script and school audit remains open.

@@ -30,7 +30,7 @@ HEADER=52
 NAPS={4,9,14,19,24}
 VOWELS=set(range(25,39))
 LONG_PAIRED={26,28,30,32,34}
-PROFILE_IDS={1,2,3,4,11}
+PROFILE_IDS={1,2,3,4,11,128} # 128: unresolved school, adapter archive only
 # Registry scoped to directly inspected clauses; no general acoustic claims.
 RULES={1:(4,1,{1},NAPS),2:(4,2,{1},{14,19,24}),4:(11,1,{1},NAPS)}
 @dataclass(frozen=True)
@@ -223,7 +223,7 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
     def check(p,nested=False):
         fmap={f.index:f for f in p.features}
         prof=p.profile if nested else active_profile
-        if prof and prof not in PROFILE_IDS: err(14,11,'unknown profile')
+        if prof and (prof not in PROFILE_IDS or (prof==128 and (mode!=1 or nested))): err(14,11,'unknown or inapplicable profile')
         for i,t in enumerate(p.tokens):
             f=fmap.get(i,Feature(i)); d=dict(f.fields)
             if t==63:

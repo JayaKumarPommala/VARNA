@@ -1,0 +1,13 @@
+{
+  "scope": "Synthetic common inventory word; not a corpus attestation",
+  "tokens": [40,26,24,25],
+  "forms": {
+    "iast": "rāma", "iso15919": "rāma", "itrans": "rAma", "hk": "rAma",
+    "slp1": "rAma", "wx": "rAma", "velthuis": "raama", "ipa": "raːmɐ",
+    "slp2": "4CD 030 4C6 000", "devanagari": "राम", "bengali": "রাম",
+    "gujarati": "રામ", "gurmukhi": "ਰਾਮ", "odia": "ରାମ", "telugu": "రామ",
+    "kannada": "ರಾಮ", "malayalam": "രാമ", "tamil": "ராம", "grantha": "𑌰𑌾𑌮",
+    "sharada": "𑆫𑆳𑆩", "brahmi": "𑀭𑀸𑀫", "siddham": "𑖨𑖯𑖦",
+    "nandinagari": "𑧈𑧑𑧆", "newa": "𑐬𑐵𑐩", "tirhuta": "𑒩𑒰𑒧"
+  }
+}

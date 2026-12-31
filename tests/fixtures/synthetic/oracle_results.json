@@ -1,0 +1,976 @@
+{
+  "oracle_version": "2.7.6",
+  "rows": [
+    {
+      "format": "iast",
+      "source": "राम",
+      "reference": "rāma",
+      "oracle": "rāma",
+      "status": "match"
+    },
+    {
+      "format": "iast",
+      "source": "अग्निम्",
+      "reference": "agnim",
+      "oracle": "agnim",
+      "status": "match"
+    },
+    {
+      "format": "iast",
+      "source": "धर्मः",
+      "reference": "dharmaḥ",
+      "oracle": "dharmaḥ",
+      "status": "match"
+    },
+    {
+      "format": "iast",
+      "source": "कृष्ण",
+      "reference": "kṛṣṇa",
+      "oracle": "kṛṣṇa",
+      "status": "match"
+    },
+    {
+      "format": "iast",
+      "source": "विद्या",
+      "reference": "vidyā",
+      "oracle": "vidyā",
+      "status": "match"
+    },
+    {
+      "format": "iast",
+      "source": "संस्कृतम्",
+      "reference": "saṃskṛtam",
+      "oracle": "saṃskṛtam",
+      "status": "match"
+    },
+    {
+      "format": "iso15919",
+      "source": "राम",
+      "reference": "rāma",
+      "oracle": "rāma",
+      "status": "match"
+    },
+    {
+      "format": "iso15919",
+      "source": "अग्निम्",
+      "reference": "agnim",
+      "oracle": "agnim",
+      "status": "match"
+    },
+    {
+      "format": "iso15919",
+      "source": "धर्मः",
+      "reference": "dharmaḥ",
+      "oracle": "dharmaḥ",
+      "status": "match"
+    },
+    {
+      "format": "iso15919",
+      "source": "कृष्ण",
+      "reference": "kr̥ṣṇa",
+      "oracle": "kr̥ṣṇa",
+      "status": "match"
+    },
+    {
+      "format": "iso15919",
+      "source": "विद्या",
+      "reference": "vidyā",
+      "oracle": "vidyā",
+      "status": "match"
+    },
+    {
+      "format": "iso15919",
+      "source": "संस्कृतम्",
+      "reference": "saṁskr̥tam",
+      "oracle": "saṁskr̥tam",
+      "status": "match"
+    },
+    {
+      "format": "itrans",
+      "source": "राम",
+      "reference": "rAma",
+      "oracle": "rAma",
+      "status": "match"
+    },
+    {
+      "format": "itrans",
+      "source": "अग्निम्",
+      "reference": "agnim",
+      "oracle": "agnim",
+      "status": "match"
+    },
+    {
+      "format": "itrans",
+      "source": "धर्मः",
+      "reference": "dharmaH",
+      "oracle": "dharmaH",
+      "status": "match"
+    },
+    {
+      "format": "itrans",
+      "source": "कृष्ण",
+      "reference": "kRRiShNa",
+      "oracle": "kRRiShNa",
+      "status": "match"
+    },
+    {
+      "format": "itrans",
+      "source": "विद्या",
+      "reference": "vidyA",
+      "oracle": "vidyA",
+      "status": "match"
+    },
+    {
+      "format": "itrans",
+      "source": "संस्कृतम्",
+      "reference": "saMskRRitam",
+      "oracle": "saMskRRitam",
+      "status": "match"
+    },
+    {
+      "format": "hk",
+      "source": "राम",
+      "reference": "rAma",
+      "oracle": "rAma",
+      "status": "match"
+    },
+    {
+      "format": "hk",
+      "source": "अग्निम्",
+      "reference": "agnim",
+      "oracle": "agnim",
+      "status": "match"
+    },
+    {
+      "format": "hk",
+      "source": "धर्मः",
+      "reference": "dharmaH",
+      "oracle": "dharmaH",
+      "status": "match"
+    },
+    {
+      "format": "hk",
+      "source": "कृष्ण",
+      "reference": "kRSNa",
+      "oracle": "kRSNa",
+      "status": "match"
+    },
+    {
+      "format": "hk",
+      "source": "विद्या",
+      "reference": "vidyA",
+      "oracle": "vidyA",
+      "status": "match"
+    },
+    {
+      "format": "hk",
+      "source": "संस्कृतम्",
+      "reference": "saMskRtam",
+      "oracle": "saMskRtam",
+      "status": "match"
+    },
+    {
+      "format": "slp1",
+      "source": "राम",
+      "reference": "rAma",
+      "oracle": "rAma",
+      "status": "match"
+    },
+    {
+      "format": "slp1",
+      "source": "अग्निम्",
+      "reference": "agnim",
+      "oracle": "agnim",
+      "status": "match"
+    },
+    {
+      "format": "slp1",
+      "source": "धर्मः",
+      "reference": "DarmaH",
+      "oracle": "DarmaH",
+      "status": "match"
+    },
+    {
+      "format": "slp1",
+      "source": "कृष्ण",
+      "reference": "kfzRa",
+      "oracle": "kfzRa",
+      "status": "match"
+    },
+    {
+      "format": "slp1",
+      "source": "विद्या",
+      "reference": "vidyA",
+      "oracle": "vidyA",
+      "status": "match"
+    },
+    {
+      "format": "slp1",
+      "source": "संस्कृतम्",
+      "reference": "saMskftam",
+      "oracle": "saMskftam",
+      "status": "match"
+    },
+    {
+      "format": "wx",
+      "source": "राम",
+      "reference": "rAma",
+      "oracle": "rAma",
+      "status": "match"
+    },
+    {
+      "format": "wx",
+      "source": "अग्निम्",
+      "reference": "agnim",
+      "oracle": "agnim",
+      "status": "match"
+    },
+    {
+      "format": "wx",
+      "source": "धर्मः",
+      "reference": "XarmaH",
+      "oracle": "XarmaH",
+      "status": "match"
+    },
+    {
+      "format": "wx",
+      "source": "कृष्ण",
+      "reference": "kqRNa",
+      "oracle": "kqRNa",
+      "status": "match"
+    },
+    {
+      "format": "wx",
+      "source": "विद्या",
+      "reference": "vixyA",
+      "oracle": "vixyA",
+      "status": "match"
+    },
+    {
+      "format": "wx",
+      "source": "संस्कृतम्",
+      "reference": "saMskqwam",
+      "oracle": "saMskqwam",
+      "status": "match"
+    },
+    {
+      "format": "velthuis",
+      "source": "राम",
+      "reference": "raama",
+      "oracle": "raama",
+      "status": "match"
+    },
+    {
+      "format": "velthuis",
+      "source": "अग्निम्",
+      "reference": "agnim",
+      "oracle": "agnim",
+      "status": "match"
+    },
+    {
+      "format": "velthuis",
+      "source": "धर्मः",
+      "reference": "dharma.h",
+      "oracle": "dharma.h",
+      "status": "match"
+    },
+    {
+      "format": "velthuis",
+      "source": "कृष्ण",
+      "reference": "k.r.s.na",
+      "oracle": "k.r.s.na",
+      "status": "match"
+    },
+    {
+      "format": "velthuis",
+      "source": "विद्या",
+      "reference": "vidyaa",
+      "oracle": "vidyaa",
+      "status": "match"
+    },
+    {
+      "format": "velthuis",
+      "source": "संस्कृतम्",
+      "reference": "sa.msk.rtam",
+      "oracle": "sa.msk.rtam",
+      "status": "match"
+    },
+    {
+      "format": "devanagari",
+      "source": "राम",
+      "reference": "राम",
+      "oracle": "राम",
+      "status": "match"
+    },
+    {
+      "format": "devanagari",
+      "source": "अग्निम्",
+      "reference": "अग्निम्",
+      "oracle": "अग्निम्",
+      "status": "match"
+    },
+    {
+      "format": "devanagari",
+      "source": "धर्मः",
+      "reference": "धर्मः",
+      "oracle": "धर्मः",
+      "status": "match"
+    },
+    {
+      "format": "devanagari",
+      "source": "कृष्ण",
+      "reference": "कृष्ण",
+      "oracle": "कृष्ण",
+      "status": "match"
+    },
+    {
+      "format": "devanagari",
+      "source": "विद्या",
+      "reference": "विद्या",
+      "oracle": "विद्या",
+      "status": "match"
+    },
+    {
+      "format": "devanagari",
+      "source": "संस्कृतम्",
+      "reference": "संस्कृतम्",
+      "oracle": "संस्कृतम्",
+      "status": "match"
+    },
+    {
+      "format": "bengali",
+      "source": "राम",
+      "reference": "রাম",
+      "oracle": "রাম",
+      "status": "match"
+    },
+    {
+      "format": "bengali",
+      "source": "अग्निम्",
+      "reference": "অগ্নিম্",
+      "oracle": "অগ্নিম্",
+      "status": "match"
+    },
+    {
+      "format": "bengali",
+      "source": "धर्मः",
+      "reference": "ধর্মঃ",
+      "oracle": "ধর্মঃ",
+      "status": "match"
+    },
+    {
+      "format": "bengali",
+      "source": "कृष्ण",
+      "reference": "কৃষ্ণ",
+      "oracle": "কৃষ্ণ",
+      "status": "match"
+    },
+    {
+      "format": "bengali",
+      "source": "विद्या",
+      "reference": null,
+      "oracle": "বিদ্যা",
+      "status": "blocked"
+    },
+    {
+      "format": "bengali",
+      "source": "संस्कृतम्",
+      "reference": "সংস্কৃতম্",
+      "oracle": "সংস্কৃতম্",
+      "status": "match"
+    },
+    {
+      "format": "gujarati",
+      "source": "राम",
+      "reference": "રામ",
+      "oracle": "રામ",
+      "status": "match"
+    },
+    {
+      "format": "gujarati",
+      "source": "अग्निम्",
+      "reference": "અગ્નિમ્",
+      "oracle": "અગ્નિમ્",
+      "status": "match"
+    },
+    {
+      "format": "gujarati",
+      "source": "धर्मः",
+      "reference": "ધર્મઃ",
+      "oracle": "ધર્મઃ",
+      "status": "match"
+    },
+    {
+      "format": "gujarati",
+      "source": "कृष्ण",
+      "reference": "કૃષ્ણ",
+      "oracle": "કૃષ્ણ",
+      "status": "match"
+    },
+    {
+      "format": "gujarati",
+      "source": "विद्या",
+      "reference": "વિદ્યા",
+      "oracle": "વિદ્યા",
+      "status": "match"
+    },
+    {
+      "format": "gujarati",
+      "source": "संस्कृतम्",
+      "reference": "સંસ્કૃતમ્",
+      "oracle": "સંસ્કૃતમ્",
+      "status": "match"
+    },
+    {
+      "format": "gurmukhi",
+      "source": "राम",
+      "reference": "ਰਾਮ",
+      "oracle": "ਰਾਮ",
+      "status": "match"
+    },
+    {
+      "format": "gurmukhi",
+      "source": "अग्निम्",
+      "reference": "ਅਗ੍ਨਿਮ੍",
+      "oracle": "ਅਗ੍ਨਿਮ੍",
+      "status": "match"
+    },
+    {
+      "format": "gurmukhi",
+      "source": "धर्मः",
+      "reference": "ਧਰ੍ਮਃ",
+      "oracle": "ਧਰ੍ਮਃ",
+      "status": "match"
+    },
+    {
+      "format": "gurmukhi",
+      "source": "कृष्ण",
+      "reference": null,
+      "oracle": "ਕृਸ਼਼੍ਣ",
+      "status": "blocked"
+    },
+    {
+      "format": "gurmukhi",
+      "source": "विद्या",
+      "reference": "ਵਿਦ੍ਯਾ",
+      "oracle": "ਵਿਦ੍ਯਾ",
+      "status": "match"
+    },
+    {
+      "format": "gurmukhi",
+      "source": "संस्कृतम्",
+      "reference": null,
+      "oracle": "ਸਂਸ੍ਕृਤਮ੍",
+      "status": "blocked"
+    },
+    {
+      "format": "odia",
+      "source": "राम",
+      "reference": "ରାମ",
+      "oracle": "ରାମ",
+      "status": "match"
+    },
+    {
+      "format": "odia",
+      "source": "अग्निम्",
+      "reference": "ଅଗ୍ନିମ୍",
+      "oracle": "ଅଗ୍ନିମ୍",
+      "status": "match"
+    },
+    {
+      "format": "odia",
+      "source": "धर्मः",
+      "reference": "ଧର୍ମଃ",
+      "oracle": "ଧର୍ମଃ",
+      "status": "match"
+    },
+    {
+      "format": "odia",
+      "source": "कृष्ण",
+      "reference": "କୃଷ୍ଣ",
+      "oracle": "କୃଷ୍ଣ",
+      "status": "match"
+    },
+    {
+      "format": "odia",
+      "source": "विद्या",
+      "reference": "ଵିଦ୍ଯା",
+      "oracle": "ଵିଦ୍ଯା",
+      "status": "match"
+    },
+    {
+      "format": "odia",
+      "source": "संस्कृतम्",
+      "reference": "ସଂସ୍କୃତମ୍",
+      "oracle": "ସଂସ୍କୃତମ୍",
+      "status": "match"
+    },
+    {
+      "format": "telugu",
+      "source": "राम",
+      "reference": "రామ",
+      "oracle": "రామ",
+      "status": "match"
+    },
+    {
+      "format": "telugu",
+      "source": "अग्निम्",
+      "reference": "అగ్నిమ్",
+      "oracle": "అగ్నిమ్",
+      "status": "match"
+    },
+    {
+      "format": "telugu",
+      "source": "धर्मः",
+      "reference": "ధర్మః",
+      "oracle": "ధర్మః",
+      "status": "match"
+    },
+    {
+      "format": "telugu",
+      "source": "कृष्ण",
+      "reference": "కృష్ణ",
+      "oracle": "కృష్ణ",
+      "status": "match"
+    },
+    {
+      "format": "telugu",
+      "source": "विद्या",
+      "reference": "విద్యా",
+      "oracle": "విద్యా",
+      "status": "match"
+    },
+    {
+      "format": "telugu",
+      "source": "संस्कृतम्",
+      "reference": "సంస్కృతమ్",
+      "oracle": "సంస్కృతమ్",
+      "status": "match"
+    },
+    {
+      "format": "kannada",
+      "source": "राम",
+      "reference": "ರಾಮ",
+      "oracle": "ರಾಮ",
+      "status": "match"
+    },
+    {
+      "format": "kannada",
+      "source": "अग्निम्",
+      "reference": "ಅಗ್ನಿಮ್",
+      "oracle": "ಅಗ್ನಿಮ್",
+      "status": "match"
+    },
+    {
+      "format": "kannada",
+      "source": "धर्मः",
+      "reference": "ಧರ್ಮಃ",
+      "oracle": "ಧರ್ಮಃ",
+      "status": "match"
+    },
+    {
+      "format": "kannada",
+      "source": "कृष्ण",
+      "reference": "ಕೃಷ್ಣ",
+      "oracle": "ಕೃಷ್ಣ",
+      "status": "match"
+    },
+    {
+      "format": "kannada",
+      "source": "विद्या",
+      "reference": "ವಿದ್ಯಾ",
+      "oracle": "ವಿದ್ಯಾ",
+      "status": "match"
+    },
+    {
+      "format": "kannada",
+      "source": "संस्कृतम्",
+      "reference": "ಸಂಸ್ಕೃತಮ್",
+      "oracle": "ಸಂಸ್ಕೃತಮ್",
+      "status": "match"
+    },
+    {
+      "format": "malayalam",
+      "source": "राम",
+      "reference": "രാമ",
+      "oracle": "രാമ",
+      "status": "match"
+    },
+    {
+      "format": "malayalam",
+      "source": "अग्निम्",
+      "reference": "അഗ്നിമ്",
+      "oracle": "അഗ്നിമ്",
+      "status": "match"
+    },
+    {
+      "format": "malayalam",
+      "source": "धर्मः",
+      "reference": "ധര്മഃ",
+      "oracle": "ധര്മഃ",
+      "status": "match"
+    },
+    {
+      "format": "malayalam",
+      "source": "कृष्ण",
+      "reference": "കൃഷ്ണ",
+      "oracle": "കൃഷ്ണ",
+      "status": "match"
+    },
+    {
+      "format": "malayalam",
+      "source": "विद्या",
+      "reference": "വിദ്യാ",
+      "oracle": "വിദ്യാ",
+      "status": "match"
+    },
+    {
+      "format": "malayalam",
+      "source": "संस्कृतम्",
+      "reference": "സംസ്കൃതമ്",
+      "oracle": "സംസ്കൃതമ്",
+      "status": "match"
+    },
+    {
+      "format": "tamil",
+      "source": "राम",
+      "reference": "ராம",
+      "oracle": "ராம",
+      "status": "match"
+    },
+    {
+      "format": "tamil",
+      "source": "अग्निम्",
+      "reference": null,
+      "oracle": "அக்நிம்",
+      "status": "blocked"
+    },
+    {
+      "format": "tamil",
+      "source": "धर्मः",
+      "reference": null,
+      "oracle": "தர்மஃ",
+      "status": "blocked"
+    },
+    {
+      "format": "tamil",
+      "source": "कृष्ण",
+      "reference": null,
+      "oracle": "க்ற்₂ஷ்ண",
+      "status": "blocked"
+    },
+    {
+      "format": "tamil",
+      "source": "विद्या",
+      "reference": null,
+      "oracle": "வித்யா",
+      "status": "blocked"
+    },
+    {
+      "format": "tamil",
+      "source": "संस्कृतम्",
+      "reference": null,
+      "oracle": "ஸம்ஸ்க்ற்₂தம்",
+      "status": "blocked"
+    },
+    {
+      "format": "grantha",
+      "source": "राम",
+      "reference": "𑌰𑌾𑌮",
+      "oracle": "𑌰𑌾𑌮",
+      "status": "match"
+    },
+    {
+      "format": "grantha",
+      "source": "अग्निम्",
+      "reference": "𑌅𑌗𑍍𑌨𑌿𑌮𑍍",
+      "oracle": "𑌅𑌗𑍍𑌨𑌿𑌮𑍍",
+      "status": "match"
+    },
+    {
+      "format": "grantha",
+      "source": "धर्मः",
+      "reference": "𑌧𑌰𑍍𑌮𑌃",
+      "oracle": "𑌧𑌰𑍍𑌮𑌃",
+      "status": "match"
+    },
+    {
+      "format": "grantha",
+      "source": "कृष्ण",
+      "reference": "𑌕𑍃𑌷𑍍𑌣",
+      "oracle": "𑌕𑍃𑌷𑍍𑌣",
+      "status": "match"
+    },
+    {
+      "format": "grantha",
+      "source": "विद्या",
+      "reference": "𑌵𑌿𑌦𑍍𑌯𑌾",
+      "oracle": "𑌵𑌿𑌦𑍍𑌯𑌾",
+      "status": "match"
+    },
+    {
+      "format": "grantha",
+      "source": "संस्कृतम्",
+      "reference": "𑌸𑌂𑌸𑍍𑌕𑍃𑌤𑌮𑍍",
+      "oracle": "𑌸𑌂𑌸𑍍𑌕𑍃𑌤𑌮𑍍",
+      "status": "match"
+    },
+    {
+      "format": "sharada",
+      "source": "राम",
+      "reference": "𑆫𑆳𑆩",
+      "oracle": "𑆫𑆳𑆩",
+      "status": "match"
+    },
+    {
+      "format": "sharada",
+      "source": "अग्निम्",
+      "reference": "𑆃𑆓𑇀𑆤𑆴𑆩𑇀",
+      "oracle": "𑆃𑆓𑇀𑆤𑆴𑆩𑇀",
+      "status": "match"
+    },
+    {
+      "format": "sharada",
+      "source": "धर्मः",
+      "reference": "𑆣𑆫𑇀𑆩𑆂",
+      "oracle": "𑆣𑆫𑇀𑆩𑆂",
+      "status": "match"
+    },
+    {
+      "format": "sharada",
+      "source": "कृष्ण",
+      "reference": "𑆑𑆸𑆰𑇀𑆟",
+      "oracle": "𑆑𑆸𑆰𑇀𑆟",
+      "status": "match"
+    },
+    {
+      "format": "sharada",
+      "source": "विद्या",
+      "reference": "𑆮𑆴𑆢𑇀𑆪𑆳",
+      "oracle": "𑆮𑆴𑆢𑇀𑆪𑆳",
+      "status": "match"
+    },
+    {
+      "format": "sharada",
+      "source": "संस्कृतम्",
+      "reference": "𑆱𑆁𑆱𑇀𑆑𑆸𑆠𑆩𑇀",
+      "oracle": "𑆱𑆁𑆱𑇀𑆑𑆸𑆠𑆩𑇀",
+      "status": "match"
+    },
+    {
+      "format": "brahmi",
+      "source": "राम",
+      "reference": "𑀭𑀸𑀫",
+      "oracle": "𑀭𑀸𑀫",
+      "status": "match"
+    },
+    {
+      "format": "brahmi",
+      "source": "अग्निम्",
+      "reference": "𑀅𑀕𑁆𑀦𑀺𑀫𑁆",
+      "oracle": "𑀅𑀕𑁆𑀦𑀺𑀫𑁆",
+      "status": "match"
+    },
+    {
+      "format": "brahmi",
+      "source": "धर्मः",
+      "reference": "𑀥𑀭𑁆𑀫𑀂",
+      "oracle": "𑀥𑀭𑁆𑀫𑀂",
+      "status": "match"
+    },
+    {
+      "format": "brahmi",
+      "source": "कृष्ण",
+      "reference": "𑀓𑀾𑀱𑁆𑀡",
+      "oracle": "𑀓𑀾𑀱𑁆𑀡",
+      "status": "match"
+    },
+    {
+      "format": "brahmi",
+      "source": "विद्या",
+      "reference": "𑀯𑀺𑀤𑁆𑀬𑀸",
+      "oracle": "𑀯𑀺𑀤𑁆𑀬𑀸",
+      "status": "match"
+    },
+    {
+      "format": "brahmi",
+      "source": "संस्कृतम्",
+      "reference": "𑀲𑀁𑀲𑁆𑀓𑀾𑀢𑀫𑁆",
+      "oracle": "𑀲𑀁𑀲𑁆𑀓𑀾𑀢𑀫𑁆",
+      "status": "match"
+    },
+    {
+      "format": "siddham",
+      "source": "राम",
+      "reference": "𑖨𑖯𑖦",
+      "oracle": "𑖨𑖯𑖦",
+      "status": "match"
+    },
+    {
+      "format": "siddham",
+      "source": "अग्निम्",
+      "reference": "𑖀𑖐𑖿𑖡𑖰𑖦𑖿",
+      "oracle": "𑖀𑖐𑖿𑖡𑖰𑖦𑖿",
+      "status": "match"
+    },
+    {
+      "format": "siddham",
+      "source": "धर्मः",
+      "reference": "𑖠𑖨𑖿𑖦𑖾",
+      "oracle": "𑖠𑖨𑖿𑖦𑖾",
+      "status": "match"
+    },
+    {
+      "format": "siddham",
+      "source": "कृष्ण",
+      "reference": "𑖎𑖴𑖬𑖿𑖜",
+      "oracle": "𑖎𑖴𑖬𑖿𑖜",
+      "status": "match"
+    },
+    {
+      "format": "siddham",
+      "source": "विद्या",
+      "reference": "𑖪𑖰𑖟𑖿𑖧𑖯",
+      "oracle": "𑖪𑖰𑖟𑖿𑖧𑖯",
+      "status": "match"
+    },
+    {
+      "format": "siddham",
+      "source": "संस्कृतम्",
+      "reference": "𑖭𑖽𑖭𑖿𑖎𑖴𑖝𑖦𑖿",
+      "oracle": "𑖭𑖽𑖭𑖿𑖎𑖴𑖝𑖦𑖿",
+      "status": "match"
+    },
+    {
+      "format": "nandinagari",
+      "source": "राम",
+      "reference": "𑧈𑧑𑧆",
+      "oracle": "𑧈𑧑𑧆",
+      "status": "match"
+    },
+    {
+      "format": "nandinagari",
+      "source": "अग्निम्",
+      "reference": "𑦠𑦰𑧠𑧁𑧒𑧆𑧠",
+      "oracle": "𑦠𑦰𑧠𑧁𑧒𑧆𑧠",
+      "status": "match"
+    },
+    {
+      "format": "nandinagari",
+      "source": "धर्मः",
+      "reference": "𑧀𑧈𑧠𑧆𑧟",
+      "oracle": "𑧀𑧈𑧠𑧆𑧟",
+      "status": "match"
+    },
+    {
+      "format": "nandinagari",
+      "source": "कृष्ण",
+      "reference": "𑦮𑧖𑧌𑧠𑦼",
+      "oracle": "𑦮𑧖𑧌𑧠𑦼",
+      "status": "match"
+    },
+    {
+      "format": "nandinagari",
+      "source": "विद्या",
+      "reference": "𑧊𑧒𑦿𑧠𑧇𑧑",
+      "oracle": "𑧊𑧒𑦿𑧠𑧇𑧑",
+      "status": "match"
+    },
+    {
+      "format": "nandinagari",
+      "source": "संस्कृतम्",
+      "reference": "𑧍𑧞𑧍𑧠𑦮𑧖𑦽𑧆𑧠",
+      "oracle": "𑧍𑧞𑧍𑧠𑦮𑧖𑦽𑧆𑧠",
+      "status": "match"
+    },
+    {
+      "format": "newa",
+      "source": "राम",
+      "reference": "𑐬𑐵𑐩",
+      "oracle": "𑐬𑐵𑐩",
+      "status": "match"
+    },
+    {
+      "format": "newa",
+      "source": "अग्निम्",
+      "reference": "𑐀𑐐𑑂𑐣𑐶𑐩𑑂",
+      "oracle": "𑐀𑐐𑑂𑐣𑐶𑐩𑑂",
+      "status": "match"
+    },
+    {
+      "format": "newa",
+      "source": "धर्मः",
+      "reference": "𑐢𑐬𑑂𑐩𑑅",
+      "oracle": "𑐢𑐬𑑂𑐩𑑅",
+      "status": "match"
+    },
+    {
+      "format": "newa",
+      "source": "कृष्ण",
+      "reference": "𑐎𑐺𑐲𑑂𑐞",
+      "oracle": "𑐎𑐺𑐲𑑂𑐞",
+      "status": "match"
+    },
+    {
+      "format": "newa",
+      "source": "विद्या",
+      "reference": null,
+      "oracle": "𑐰𑐶𑐡𑑂𑐫𑐵",
+      "status": "blocked"
+    },
+    {
+      "format": "newa",
+      "source": "संस्कृतम्",
+      "reference": "𑐳𑑄𑐳𑑂𑐎𑐺𑐟𑐩𑑂",
+      "oracle": "𑐳𑑄𑐳𑑂𑐎𑐺𑐟𑐩𑑂",
+      "status": "match"
+    },
+    {
+      "format": "tirhuta",
+      "source": "राम",
+      "reference": "𑒩𑒰𑒧",
+      "oracle": "𑒩𑒰𑒧",
+      "status": "match"
+    },
+    {
+      "format": "tirhuta",
+      "source": "अग्निम्",
+      "reference": "𑒁𑒑𑓂𑒢𑒱𑒧𑓂",
+      "oracle": "𑒁𑒑𑓂𑒢𑒱𑒧𑓂",
+      "status": "match"
+    },
+    {
+      "format": "tirhuta",
+      "source": "धर्मः",
+      "reference": "𑒡𑒩𑓂𑒧𑓁",
+      "oracle": "𑒡𑒩𑓂𑒧𑓁",
+      "status": "match"
+    },
+    {
+      "format": "tirhuta",
+      "source": "कृष्ण",
+      "reference": "𑒏𑒵𑒭𑓂𑒝",
+      "oracle": "𑒏𑒵𑒭𑓂𑒝",
+      "status": "match"
+    },
+    {
+      "format": "tirhuta",
+      "source": "विद्या",
+      "reference": "𑒫𑒱𑒠𑓂𑒨𑒰",
+      "oracle": "𑒫𑒱𑒠𑓂𑒨𑒰",
+      "status": "match"
+    },
+    {
+      "format": "tirhuta",
+      "source": "संस्कृतम्",
+      "reference": "𑒮𑓀𑒮𑓂𑒏𑒵𑒞𑒧𑓂",
+      "oracle": "𑒮𑓀𑒮𑓂𑒏𑒵𑒞𑒧𑓂",
+      "status": "match"
+    }
+  ],
+  "counts": {
+    "match": 129,
+    "different": 0,
+    "blocked": 9
+  }
+}

@@ -12,7 +12,7 @@ ASCII-independent six-bit Sanskrit phonetic encoding, with Vedic pronunciation a
 - [v0.2 validation and phonetic audit](docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md)
 - [v0.1 historical draft](docs/VARNA_Binary_Encoding_v0.1.md)
 
-The current specification and reference supplement are updated; earlier review documents remain historical. The latest candidate takes precedence over the older proposals. The evidence register distinguishes verified passages from pending sources; The reference suite passes 20/20 Yama classes, 100/100 stop/nasal combinations and 22/22 error statuses; wider conformance remains pending.
+The current specification, reference supplement and adapter report are updated; earlier review documents remain historical. The latest candidate takes precedence over the older proposals. The evidence register distinguishes verified passages from pending sources; The reference suite passes 20/20 Yama classes, 100/100 stop/nasal combinations and 22/22 error statuses; wider conformance remains pending.
 
 ## Reference codec
 
@@ -21,8 +21,15 @@ The current specification and reference supplement are updated; earlier review d
 
 Run `python -m unittest tests.test_codec -v` or `python -m reference --help` with Python 3.10+.
 
+## Script and transliteration adapters
+
+- [Adapter specification and test report](docs/VARNA_v0.2_Adapter_Specification.md)
+- [Adapter implementation](reference/adapters.py) · [tests](tests/test_adapters.py)
+- 25 formats, 625 common-format ordered pairs, 361 explicit Vedic-bar pairs, 125 exact source-byte recovery cases. Unsupported target features or unresolved script distinctions fail closed; retain the original Archive sidecar.
+- Run `python -m unittest tests.test_codec tests.test_adapters -v` or `python -m reference.adapters --help`.
+
 ## Static site
 
 `index.html` is a standalone static file with embedded CSS and JavaScript. No server, external libraries, or build is needed to read it. The layout follows the project's ResearchPapers navigation style. To regenerate from the Markdown sources, install Pandoc and run `python3 build_site.py`. GitHub Pages can publish the root of the `varna-v0.2` branch.
 
-Khagola's astronomical wire format is unchanged. Proposed Apache-2.0 licensing is still pending confirmation; no license grant or codec release is implied by the documentation publication.
+Khagola's astronomical wire format is unchanged. The owner has directed that licensing remain unconfirmed. No LICENSE file, license grant, or frozen codec release is implied by documentation publication.

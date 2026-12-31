@@ -1,0 +1,12 @@
+[
+ {"id":"TV-V2-01","tlv":"03 10 02 00 20 02 01 00 03 01 01 01 03 01 02 04 01 02","tokens":[25],"profile":0,"status":0},
+ {"id":"TV-V2-02-original","tlv":"05 0F 03 01 01 02 04 04 01 00 00 05 0B 02 03 F0 00","tokens":[0],"profile":0,"status":18,"level":9},
+ {"id":"TV-V2-02-bit6","tlv":"05 14 03 01 01 02 04 04 01 00 00 0A 0B 02 03 F0 01 01 40 00 01 00","tokens":[0],"profile":0,"status":18,"level":9},
+ {"id":"TV-V2-03","tlv":"07 08 04 03 02 00 01 01 00 02","tokens":[25],"profile":0,"status":14,"level":11},
+ {"id":"TV-V2-04-old","tlv":"0B 07 02 2E 13 01 02 01 00","tokens":[46,19],"profile":2,"status":10,"level":10},
+ {"id":"TV-V2-05-old","tlv":"0B 07 02 2E 13 01 03 01 00","tokens":[46,19],"profile":3,"status":10,"level":10},
+ {"id":"TV-V2-06-old","tlv":"0B 07 01 00 13 02 04 02 00","tokens":[0,19],"profile":4,"status":11,"level":9},
+ {"id":"TV-V2-04-RC1","tlv":"0B 07 02 01 2E 01 02 02 00","tokens":[46,19],"profile":2,"status":11,"level":9},
+ {"id":"TV-V2-05-RC1","tlv":"0B 07 02 01 2E 01 03 02 00","tokens":[46,19],"profile":3,"status":14,"level":11},
+ {"id":"TV-V2-06-RC1","tlv":"0B 07 01 01 00 01 04 01 01","tokens":[0,19],"profile":4,"status":0}
+]

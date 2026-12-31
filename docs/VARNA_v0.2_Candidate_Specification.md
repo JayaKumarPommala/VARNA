@@ -1,6 +1,6 @@
 # VARṆA v0.2 — Candidate specification and Yama/Nāsikya audit
 
-**Status:** updated research candidate with an executable RC1 numeric codec; not a frozen standard or comprehensive script adapter. Intended Apache-2.0 release; license not yet confirmed. Native IDs 0–63 unchanged from v0.2; v0.1 remains wire-incompatible. ASCII, Unicode and SLP1 are optional adapters, never core dependencies. Khagola's astronomical wire and rules are unchanged.
+**Status:** updated research candidate with an executable RC1 numeric codec; not a frozen standard; a provisional 25-format adapter subset is now executable. Intended Apache-2.0 release; license not yet confirmed. Native IDs 0–63 unchanged from v0.2; v0.1 remains wire-incompatible. ASCII, Unicode and SLP1 are optional adapters, never core dependencies. Khagola's astronomical wire and rules are unchanged.
 
 ## 1. Architecture and unchanged inventory
 
@@ -185,3 +185,6 @@ Historical pre-codec checks: five packing assertions, twenty unique source-stop 
 
 
 **Executable RC1:** see the [reference codec and regression supplement](VARNA_v0.2_Reference_Codec.md) for the tested wire subset, limits, status registry, and remaining gates.
+
+
+**Adapter RC1:** see [Script and transliteration adapters](VARNA_v0.2_Adapter_Specification.md) for the exact source recovery/strict projection distinction, explicit accent conventions, executed 25-format matrix, TV-V2-01–06 cross-check, and remaining release gates.
