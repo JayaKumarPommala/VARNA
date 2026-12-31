@@ -68,3 +68,7 @@ Reproduce from the pinned copy of the corpus (new database path required):
 The audit rebuilt a fresh persistent index, decoded and recovered all 8,328 original records byte-for-byte, reconciled all 1,313,523 positions, tested exact lookup of all 39 raw forms totaling 18,709 positions, verified zero overlap between marker/guard and native-token postings, and passed SQLite integrity and foreign-key checks. Synthetic tests verify that a potential duration digit is not treated as a citation, same-glyph roles are distinguishable, matching never crosses a classified barrier, and no false inherent-a match survives an unsupported explicit short-vowel sign. The per-position ledger is hash-verified and counted independently.
 
 [Regression results](../integration/corpus-audit/regression.json): all 38 Python methods passed with both pinned upstream engines enabled, 12,993 Python–C++ differential checks produced zero mismatches, and 648 Khagola kernel comparisons passed. All 64 IDs, nine raw Pāṇinian masks, reference adapter, Python codec, C++ codec/C ABI, and Khagola wire remain unchanged. No new TLV or slot-63 allocations. The four scholarly release gates remain open. No license grant is introduced by this audit.
+
+## Follow-up audit
+
+[Praṇava and Vedic nasal notation](VARNA_v0.2_Notation_Audit.md) examines all 1,218 ॐ and ꣳ positions and adds a separate notation-identity/context search without asserting a new phonetic expansion.

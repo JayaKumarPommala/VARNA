@@ -62,3 +62,7 @@ Run `python -m unittest tests.test_codec -v` or `python -m reference --help` wit
 `index.html` is a standalone static file with embedded CSS and JavaScript. No server, external libraries, or build is needed to read it. The layout follows the project's ResearchPapers navigation style. To regenerate from the Markdown sources, install Pandoc and run `python3 build_site.py`. GitHub Pages can publish the root of the `varna-v0.2` branch.
 
 Khagola's astronomical wire format is unchanged. The owner has directed that licensing remain unconfirmed. No LICENSE file, license grant, or frozen codec release is implied by documentation publication.
+
+## RC2 praṇava and nasal-sign audit
+
+- [1,218-position notation audit](docs/VARNA_v0.2_Notation_Audit.md) · [results](integration/notation-audit/results.json) · [ledger](integration/notation-audit/positions.csv). Separate search for ॐ and ꣳ contexts; no new inferred phonemes.

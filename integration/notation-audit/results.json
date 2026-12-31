@@ -1,0 +1,36 @@
+{
+  "baseline": "03a45f0e290acef705a1d28a4ec2bd412dabf2e9",
+  "position_count": 1218,
+  "contexts": {
+    "OM": {
+      "attached": 38,
+      "isolated": 824
+    },
+    "NASAL": {
+      "la": 10,
+      "ra": 23,
+      "spirant": 323
+    }
+  },
+  "nasal_next_letter": {
+    "स": 217,
+    "र": 23,
+    "ह": 36,
+    "श": 66,
+    "ल": 10,
+    "ष": 4
+  },
+  "works": {
+    "OM": 106,
+    "NASAL": 18
+  },
+  "native_postings": 1294776,
+  "original_unresolved": 1899,
+  "effective_unresolved": 1937,
+  "other_original_unresolved": 681,
+  "new_native_phonemes": 0,
+  "source_frames_unchanged": 8328,
+  "existing_index_tables_unchanged": true,
+  "integrity": "ok",
+  "ledger_sha256": "33cedb07acd4a43347c88f7592f7f31ac18691599e4ba00e0eff00295e5c4526"
+}
