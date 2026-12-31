@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VARṆA v0.2 — Sanskrit six-bit phonetic encoding, candidate specification, Sanskrit sources, and validation."><title>VARṆA | Sanskrit Phonetic Encoding</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f8f6ef;--white:#fffdf8;--rail:#edf0e7;--ink:#213c34;--muted:#53665b;--line:#d5ddcf;--gold:#b38a52;--copper:#875724;--gap:clamp(18px,3vw,42px)}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit;color:inherit}a{color:#23654e;text-underline-offset:3px}a:hover{color:var(--copper)}button{border:1px solid #bac8bb;background:var(--white);padding:6px 12px;border-radius:6px;cursor:pointer}button:hover{background:#e3eadf}:focus-visible{outline:3px solid var(--gold);outline-offset:2px} [hidden]{display:none!important}.skip{position:fixed;top:-80px;left:12px;background:white;padding:8px;z-index:100}.skip:focus{top:12px}.layout{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}.rail{background:var(--rail);border-right:1px solid var(--line);height:100dvh;position:sticky;top:0;overflow:auto;padding:20px 16px;z-index:20}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:22px}.brandmark{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:var(--ink);color:#f5dcad;font-size:28px}.brand b{display:block;font:24px Georgia,serif}.brand small{display:block;font-size:12px;color:var(--muted)}.search-label{font-size:12px;font-weight:650;color:var(--muted)}#search{width:100%;border:1px solid #b9c7b9;border-radius:7px;padding:9px;margin:7px 0 15px;background:var(--white)}.group-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;text-align:left;font-weight:700;padding:8px 5px;font-size:13px}.group-toggle:after{content:'▾'}.group-toggle[aria-expanded=false]:after{content:'▸'}.links{margin:0 0 8px 7px;padding-left:8px;border-left:1px solid #b9c9b9}.links a{display:block;text-decoration:none;color:var(--ink);padding:8px 9px;border-radius:6px;font-size:14px;line-height:1.4}.links a:hover{background:#dfe7d7}.links a[aria-current=page]{background:var(--ink);color:white}.rail footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:20px}.maincol{min-width:0}.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px var(--gap);background:#faf8f3f5;border-bottom:1px solid var(--line);font-size:13px}.actions{display:flex;gap:6px;flex-shrink:0}.actions button{font-size:12px}#crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.progress{position:absolute;bottom:0;left:0;height:3px;background:var(--gold);width:0}main{max-width:1380px;margin:auto;padding:var(--gap);overflow-wrap:anywhere;min-width:0}.page{scroll-margin-top:85px}.page+.page{margin-top:3rem}.ready .page{margin-top:0}h1,h2,h3{font-family:Georgia,"Noto Serif",serif;font-weight:400;line-height:1.2;letter-spacing:-.02em}h1{font-size:clamp(2rem,3.5vw,3.5rem);margin:.25em 0 .6em}h2{font-size:clamp(1.55rem,2.2vw,2.15rem);margin:1.3em 0 .55em}h3{font-size:1.35rem;margin:1.4em 0 .4em}p{margin:.5em 0 1em;max-width:95ch}li{margin-bottom:.6em}small,.source{color:var(--muted);font-size:13px}.source{text-align:right;margin:0 0 12px}.hero{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:5px solid var(--gold);background:var(--ink);color:#fffcf3;border-radius:14px;padding:clamp(24px,4vw,48px);overflow:hidden}.hero-copy{max-width:75%}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#e7ce99}.hero h1{font-size:clamp(3rem,5vw,5rem);margin:.3em 0}.hero h1 span{font-size:.55em;color:#e9cf98;white-space:nowrap}.hero p{color:#e0e9e0;font-size:1.02em}.wordmark{font:clamp(7rem,14vw,12rem) Georgia,serif;color:#e9cf98;opacity:.9;line-height:1}.callout{background:#e8edde;border:1px solid #d3ddc9;border-radius:9px;padding:15px 20px;margin:18px 0;display:flex;gap:12px;align-items:baseline}.callout strong{flex-shrink:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.metric,.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0;box-shadow:0 2px 8px #263a310c}.metric{text-decoration:none;color:var(--ink)}.metric b{display:block;font:32px Georgia,serif;color:#315743}.metric span{font-size:13px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.card{text-decoration:none;color:var(--ink)}a.card:hover,.metric:hover{border-color:#779080}.card h3{margin:0 0 .5em}.card p{font-size:.95em;color:var(--muted)}.card span,.doc-actions a{font-size:14px;font-weight:650;color:#23654e}.doc-actions{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}.layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}.layers>div{border-left:4px solid var(--gold);background:var(--white);padding:16px;border-radius:6px}.layers small{display:block}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:18px 0;background:var(--white)}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5}th,td{text-align:left;vertical-align:top;padding:12px 14px}th{background:#e8eee3;font-weight:650}td{border-top:1px solid #e1e4d9}tr:nth-child(even) td{background:#faf9f2}code{font: .88em ui-monospace,Consolas,monospace;color:#244b3d;background:#e8eee3;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}pre{background:#e8eee3;padding:12px;overflow:auto}pre code{background:none}blockquote{background:var(--white);border-left:4px solid var(--gold);padding:10px 20px;margin:16px 0}#mobile{display:none}#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:8px 14px;background:var(--ink);color:white;border-radius:6px;z-index:40}#notice:empty{display:none}.noresult{font-size:14px;color:var(--muted)}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.callout{display:block}.callout strong{display:block}}
+@media(max-width:850px){.layout{display:block}.rail{height:auto;max-height:80dvh;border-right:0;border-bottom:1px solid var(--line);padding:10px 16px}.brandrow{display:flex;justify-content:space-between;align-items:center}.brand{margin:0}.brandmark{width:39px;height:39px;font-size:24px}.brand b{font-size:21px}.ready #mobile{display:block}.ready .rail:not(.open) nav,.ready .rail:not(.open) footer{display:none}.top{top:60px}.page{scroll-margin-top:115px}nav{margin-top:10px}}
+@media(max-width:600px){:root{--gap:15px}.cards,.layers{grid-template-columns:1fr}.hero{padding:22px}.hero-copy{max-width:100%}.hero h1{font-size:2.6rem}.wordmark{display:none}.metrics{gap:8px}.metric{padding:15px}.metric b{font-size:27px}.top{gap:5px}.actions button{padding:5px 7px}.tablewrap{max-width:100%;overflow-x:auto}table{min-width:420px}.source{text-align:left}}
+@media print{.rail,.top,.skip,#notice{display:none!important}.layout{display:block}main{padding:0}.page[hidden]{display:block!important}.hero{color:#111;background:white}.hero *{color:#111!important}.wordmark{display:none}a{color:#111}.page+.page{page-break-before:always}.tablewrap{overflow:visible}table{min-width:0}body{background:white;font-size:11pt}tr,.card{break-inside:avoid}}
+</style></head><body><a class="skip" href="#reading">Skip to content</a><div class="layout"><aside class="rail" id="rail"><div class="brandrow"><a class="brand" href="#overview"><span class="brandmark" lang="sa">व</span><span><b>VARṆA</b><small>Phonetic encoding · v0.2</small></span></a><button id="mobile" aria-expanded="false" aria-controls="nav">☰ Menu</button></div><nav id="nav" aria-label="Documentation"><label class="search-label" for="search">Find a topic or Sanskrit term</label><input id="search" type="search" placeholder="e.g. Yama, नासिक्य, TLV"><div id="groups"><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Start here</button><div class="links"><a href="#overview" data-section="overview">Overview</a><a href="#documents" data-section="documents">All documents</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Current candidate</button><div class="links"><a href="#core" data-section="core">6-bit core &amp; grammar</a><a href="#evidence" data-section="evidence">Original Sanskrit evidence</a><a href="#nasal" data-section="nasal">Yama &amp; Nāsikya</a><a href="#framing" data-section="framing">Container &amp; extensions</a><a href="#validation" data-section="validation">Validation &amp; vectors</a><a href="#release" data-section="release">Release gates</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Research history</button><div class="links"><a href="#review" data-section="review">Design review</a><a href="#audit" data-section="audit">Validation &amp; phonetic audit</a><a href="#v01" data-section="v01">Historical draft v0.1</a></div></div></div><p class="noresult" id="noresult" hidden>No matching topic. <button id="clear">Clear search</button></p></nav><footer><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">GitHub · source branch ↗</a><br>Research candidate · not a released codec</footer></aside><div class="maincol"><header class="top"><div id="crumb">VARṆA / Overview</div><div class="actions"><button id="copy">Copy link</button><button id="print">Print all</button></div><div class="progress" id="progress"></div></header><main id="reading" tabindex="-1"><section id="overview" class="page" data-title="Overview" tabindex="-1"><div class="hero"><div class="hero-copy"><div class="eyebrow">Sanskrit phonetic encoding · Research candidate 0.2</div><h1>VARṆA <span lang="sa">वर्ण</span></h1><p>One compact binary representation for Sanskrit, with a separate Vedic recitation layer. Preserve the phonetic text, school-specific distinctions and original source without making any script or ASCII encoding the computational core.</p></div><div class="wordmark" aria-hidden="true">व</div></div>
+<div class="callout"><strong>Candidate, not a frozen standard.</strong><span>v0.2 is wire-incompatible with v0.1. The reference codec, full conformance suite and exhaustive source audit remain outstanding.</span></div>
+<div class="metrics"><a class="metric" href="#core"><b>6</b><span>Bits per native segment</span></a><a class="metric" href="#core"><b>64</b><span>Native IDs unchanged</span></a><a class="metric" href="#nasal"><b>20</b><span>Ordinary Yama realizations</span></a><a class="metric" href="#validation"><b>20/20</b><span>Targeted local checks, not full conformance</span></a></div>
+<h2>Explore the specification</h2><div class="cards">
+<a class="card" href="#core"><h3>Canonical alphabet</h3><p>Vargas, vowels, Māheśvara positions and pratyāhāra masks.</p><span>Read the core →</span></a>
+<a class="card" href="#evidence"><h3>Original Sanskrit</h3><p>Śikṣā and Prātiśākhya evidence, with commentary and limits recorded separately.</p><span>Read the evidence →</span></a>
+<a class="card" href="#nasal"><h3>Yama and Nāsikya</h3><p>Four Yama classes, five places, and śākhā-scoped realizations.</p><span>Explore the model →</span></a>
+<a class="card" href="#framing"><h3>Wire format</h3><p>6-bit packing, CRC-32C framing, rational durations and mandatory TLVs.</p><span>Read the layout →</span></a>
+<a class="card" href="#validation"><h3>Conformance</h3><p>Validation precedence, test vectors, and explicit distinctions between proposed and executed checks.</p><span>Inspect vectors →</span></a>
+<a class="card" href="#documents"><h3>Document archive</h3><p>All four VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
+<h2>Separation of concerns</h2><div class="layers"><div><strong>Canonical core</strong><small>Native six-bit segment stream</small></div><div><strong>Grammar</strong><small>Pāṇinian rules and masks</small></div><div><strong>Vedic realization</strong><small>Svara, Yama, Nāsikya, timing</small></div><div><strong>Source fidelity</strong><small>Śākhā, edition and archived bytes</small></div></div><p>ITRANS, SLP1, IAST and Unicode are interoperability adapters, not core dependencies. Khagola's astronomical wire format stays unchanged.</p></section>
+<section id="core" class="page" data-title="6-bit core &amp; grammar" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Download original Markdown ↓</a></p><h1 id="varṇa-v02--candidate-specification-and-yamanāsikya-audit">VARṆA v0.2 — Candidate specification and Yama/Nāsikya audit</h1>
+<p><strong>Status:</strong> updated research candidate, not a frozen standard or an implemented codec. Intended Apache-2.0 release; not yet published. Native IDs 0–63 unchanged from v0.2; v0.1 remains wire-incompatible. ASCII, Unicode and SLP1 are optional adapters, never core dependencies. Khagola's astronomical wire and rules are unchanged.</p>
+<h2 id="1-architecture-and-unchanged-inventory">1. Architecture and unchanged inventory</h2>
+<table>
+<thead>
+<tr class="header">
+<th>IDs</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–24</td>
+<td>ka kha ga gha ṅa; ca cha ja jha ña; ṭa ṭha ḍa ḍha ṇa; ta tha da dha na; pa pha ba bha ma</td>
+</tr>
+<tr class="even">
+<td>25–38</td>
+<td>a ā i ī u ū ṛ ṝ ḷ ḹ e ai o au (34 structural symmetry, not an assertion of attestation)</td>
+</tr>
+<tr class="odd">
+<td>39–46</td>
+<td>ya ra la va śa ṣa sa ha</td>
+</tr>
+<tr class="even">
+<td>47–52</td>
+<td>anusvāra, visarga, jihvāmūlīya, upadhmānīya, retroflex lateral, aspirated retroflex lateral</td>
+</tr>
+<tr class="odd">
+<td>53–57</td>
+<td>standalone EOS; grammatical pada boundary; avagraha; verse/sūtra boundary; opaque source reference</td>
+</tr>
+<tr class="even">
+<td>58–62</td>
+<td>reserved; reject</td>
+</tr>
+<tr class="odd">
+<td>63</td>
+<td>extended segment escape, with required feature reference</td>
+</tr>
+</tbody>
+</table>
+<p>Separate (a) canonical segment stream, (b) grammatical interpretation, (c) explicitly asserted surface recitation events, (d) source script/edition and raw archive bytes. A recitation rule is not a silent normalization rule. No claim of recovering absent source details. Archive reconstructs original bytes, while semantic rendering is a distinct operation. No forced global conversion between traditions.</p>
+<h3 id="grammatical-order-retained">Grammatical order retained</h3>
+<p>Māheśvara positions by sūtra: 25,27,29 (ṇ); 31,33 (k); 35,37 (ṅ); 36,38 (c); 46,39,42,40 (ṭ); 41 (ṇ); 9,24,4,14,19 (m); 8,23 (ñ); 3,13,18 (ṣ); 7,22,2,12,17 (ś); 1,21,6,11,16,5,10,15 (v); 0,20 (y); 43,44,45 (r); 46 (l). The 43 positional entries, 14 marker occurrences and 42 distinct raw sounds are distinct tables, including both ha and both marker ṇ occurrences.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Raw upadeśa class</th>
+<th>Mask (hex)</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ac</td>
+<td>0000007AAA000000</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td>hal</td>
+<td>00007F8001FFFFFF</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr class="odd">
+<td>al</td>
+<td>00007FFAABFFFFFF</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="even">
+<td>haś</td>
+<td>0000478001CE739C</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td>khar</td>
+<td>0000380000318C63</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td>śal</td>
+<td>0000780000000000</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>yaṇ</td>
+<td>0000078000000000</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>jaś</td>
+<td>0000000000421084</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td>jhaṣ</td>
+<td>0000000000842108</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>Contextual savarṇa expansion (Aṣṭādhyāyī 1.1.69) is separate. Traditional derived bāhya-prayatna classes are 5, 8, 14, 6, without new per-token bits. Pluta folds to the hrasva pair ID in every mode; original spelling retained separately. Anusvāra and anunāsika never merge; parasavarṇa is a grammar operation.</p>
+</section>
+<section id="evidence" class="page" data-title="Original Sanskrit evidence" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Download original Markdown ↓</a></p><h2 id="2-original-sanskrit-evidence-register">2. Original Sanskrit evidence register</h2>
+<p>Direct digital reading is not a printed-critical-edition collation. Sanskrit snippets are locator keys; edition spelling and commentary provenance matter. No assertion of exhaustive coverage. References below are reproducible URLs and edition locators.</p>
+<h3 id="vājasaneyi-prātiśākhya--kātyāyana-uvaṭa-anantabhaṭṭa">Vājasaneyi Prātiśākhya — Kātyāyana, Uvaṭa, Anantabhaṭṭa</h3>
+<p>Source: <a href="https://vishvasa.github.io/sanskrit/shixA/granthAH/yajur-vedaH/shuklaH/vAjasaneyiprAtishAkyam/">https://vishvasa.github.io/sanskrit/shixA/granthAH/yajur-vedaH/shuklaH/vAjasaneyiprAtishAkyam/</a></p>
+<ul>
+<li>IV.163: <strong>अन्तः पदेऽपञ्चमः पञ्चमेषु विच्छेदम्</strong>. Within a word, a non-fifth stop before a fifth has the viccheda realization. Uvaṭa and Anantabhaṭṭa explain it as the yama of the second member of a doubled stop, with rukma and yajña examples. Anantabhaṭṭa explicitly excludes the example tmanyā where doubling does not occur. IV.164 treats yama after a spirant before a fifth-column stop as a fault, and Anantabhaṭṭa gives praśna. Not a blanket nasality rule.</li>
+<li>VIII.23: <strong>हूँ इति नासिक्यः</strong>. Uvaṭa identifies it as known in the Ṛg tradition.</li>
+<li>VIII.24: <strong>कुँ खुँ गुँ घुँ इति यमाः</strong>. Uvaṭa says these are twenty varṇas (विंशतिसंख्याका), referring to the fourth chapter. Four ordinal families and five places account for twenty combinations. This is a representational reconciliation, not independent acoustic measurement.</li>
+<li>VIII.35: <strong>न सन्ति माध्यन्दिनानाम्</strong>: explicitly excludes nāsikya, the retroflex laterals and certain other sounds from the Mādhyandina inventory. Anantabhaṭṭa explains that this restriction does not apply to Kāṇva and others; this is not positive proof of identical usage in all those schools. Modern recordings not evaluated.</li>
+<li>Consequence: profile-specific trigger/doubling constraints and negative inventory assertions are essential; distinguish normative absence from unattested.</li>
+</ul>
+<h3 id="ṛkprātiśākhya--śaunaka">Ṛkprātiśākhya — Śaunaka</h3>
+<p>Source: <a href="https://vishvasa.github.io/sanskrit/shixA/granthAH/Rg-vedaH/prAtishAkhyam/">https://vishvasa.github.io/sanskrit/shixA/granthAH/Rg-vedaH/prAtishAkhyam/</a></p>
+<ul>
+<li>I.10: <strong>नासिक्यान् नासिक्ययमानुस्वारान्</strong> groups nasal sounds, while distinguishing named members. I.11–12 describe intervocalic ḍ/ḍh lateralization (examples इळा, साळ्हा).</li>
+<li>VI.8: oral stops before nasal stops take their corresponding yamas. VI.9–10 qualify the relationship to the original sound, audible realization and variants. Digital text has transcription irregularities; do not equate the grammatical substitution terminology with measured acoustic replacement. Its context is consonant doubling and cluster rules.</li>
+<li>Uvaṭa's narrow nose-only definition is quoted in the secondary Abhyankar grammar dictionary (<a href="https://sa.wikisource.org/wiki/संस्कृतव्याकरणकोशः">https://sa.wikisource.org/wiki/संस्कृतव्याकरणकोशः</a>); printed commentary not independently collated here. Neither that secondary citation nor Vāj VIII.23 establishes a universal Ṛg post-h trigger.</li>
+<li>Consequence: model a realization targeting an existing or derived stop position; preserve source authority. Do not freeze a universal Ṛg insertion policy.</li>
+</ul>
+<h3 id="taittirīya-prātiśākhya">Taittirīya Prātiśākhya</h3>
+<p>Source: <a href="https://sanskritweb.net/yajurveda/tp-comb.pdf">https://sanskritweb.net/yajurveda/tp-comb.pdf</a> (Whitney edition, p.54 in combined digital witness).</p>
+<ul>
+<li>XXI.12: <strong>स्पर्शादनुत्तमादुत्तमपरादानुत्व्यां नासिक्याः</strong> (digital spelling as displayed).</li>
+<li>XXI.13: <strong>तान्यमानेकै</strong>: some authorities call these yamas.</li>
+<li>XXI.14: <strong>हकारानणमपरान्नासिक्यम्</strong>: distinct post-h nāsikya before n, ṇ, m. Do not widen to all five nasals or semivowels.</li>
+<li>XXI.15–16 concern svarabhakti and krama; not evidence for a generalized yama mapping.</li>
+<li>Consequence: represent inserted transition carrying source-stop class, plus distinct post-h nasal event. Tribhāṣyaratna commentary still requires direct collation.</li>
+</ul>
+<h3 id="śaunakīyā-caturādhyāyikā--atharvaveda">Śaunakīyā Caturādhyāyikā — Atharvaveda</h3>
+<p>Source: <a href="https://vishvasa.github.io/sanskrit/shixA/granthAH/atharva-vedaH/shaunakIya-chaturadhyAyikA/">https://vishvasa.github.io/sanskrit/shixA/granthAH/atharva-vedaH/shaunakIya-chaturadhyAyikA/</a></p>
+<ul>
+<li>I.4.8 = Whitney I.99: <strong>समानपदेऽनुत्तमात्स्पर्शादुत्तमे यमैर्यथासंख्यम्</strong>: corresponding yama after oral stop before nasal within the same word.</li>
+<li>I.4.9: separately describes post-h nāsikya. I.4.10–11 discuss svarabhakti.</li>
+<li>The edited text/commentary and editorial notes discuss four ordinal classes vs twenty, and the absence of explicit yama notation in manuscripts; manuscript notation is not a measure of recitation presence. Do not universalize the inferred acoustic account.</li>
+<li>Consequence: insert when this profile applies and the same-word condition is confirmed; no silent cross-pada insertion.</li>
+</ul>
+<h3 id="śikṣā-witnesses-direct-selected-passages">Śikṣā witnesses (direct selected passages)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Text</th>
+<th>Locator</th>
+<th>Evidence and encoding implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pāṇinīya</td>
+<td>3–5, 9–11, 16, 26–28</td>
+<td>Four yamas; separate phonetic dimensions; v.16 h articulation in clusters, not a universal separate nāsikya unit. Raṅga 2 mātrās as ordered 1, 1/2, 1/2 regional components; v.27 uses nāsikya in that context.</td>
+</tr>
+<tr class="even">
+<td>Śaunaka</td>
+<td>5–8</td>
+<td>Four nasalized yamas; broad nāsikya term includes fifth stops and anusvāra; duḥspṛṣṭa of intervocalic ḍ/ḍh.</td>
+</tr>
+<tr class="odd">
+<td>Śaiśirīya</td>
+<td>opening inventory; subsequent yama/raṅga discussion</td>
+<td>Four classes; nāsikya used also for raṅga; preserve semantic scope rather than mapping every mention to one token.</td>
+</tr>
+<tr class="even">
+<td>Yājñavalkya</td>
+<td>202–204</td>
+<td>Yama and nāsikya distinct cluster classes; a particular semivowel/yama discussion calls yama aśarīra; not a general independent phoneme assertion. Examples for nāsikya include brahma and gṛhṇāmi.</td>
+</tr>
+<tr class="odd">
+<td>Cārāyaṇīya</td>
+<td>32–37</td>
+<td>Stop/nasal clusters, same-word example, four per group; v.34 additionally describes sibilant-related cases, requiring a distinct registry rule rather than blanket exclusion or unconditional generalization.</td>
+</tr>
+<tr class="even">
+<td>Gautamīya (Sāmaveda)</td>
+<td>I.2; II.1–2</td>
+<td>Four classes, prior oral stop followed immediately by nasal; actual chant examples agni, yajña, and unmarked/no-yama clusters. II.1 describes doubled-stop-plus-yama sequences, requiring general surface-event mapping.</td>
+</tr>
+</tbody>
+</table>
+<p>Original locator phrases: Śaunaka 7, <strong>चत्वारश्च यमाः प्रोक्ता अव्यक्तास्सानुनासिकाः</strong>; Śaiśirīya opening, <strong>नासिक्यं रङ्गमुच्यते</strong>; Yājñavalkya 204, <strong>ज्वालापिण्डान्सनासिक्यान्</strong>; Cārāyaṇīya 35, <strong>वर्गवर्गचतुर्भिः स्युःपरस्मिन्पञ्चमे यमाः</strong>; Gautamīya I.2, <strong>अथानन्त्याश्चत्वारस्ते सयमाः</strong>; Pāṇinīya 28, <strong>हृदये चैकमात्रस्तु अर्धमात्रस्तु मूर्धनि / नासिकायां त्वथार्धं च रङ्गस्यैव द्विमात्रता</strong>.</p>
+<p>Sources:</p>
+<ul>
+<li><a href="https://vedicreserve.miu.edu/shiksha/paniniya_shiksha.html">https://vedicreserve.miu.edu/shiksha/paniniya_shiksha.html</a></li>
+<li><a href="https://vishvasa.github.io/sanskrit/shixA/granthAH/Rg-vedaH/shaunaka_shiksha/">https://vishvasa.github.io/sanskrit/shixA/granthAH/Rg-vedaH/shaunaka_shiksha/</a></li>
+<li><a href="https://vishvasa.github.io/sanskrit/shixA/granthAH/Rg-vedaH/shaishiriya_shiksha/">https://vishvasa.github.io/sanskrit/shixA/granthAH/Rg-vedaH/shaishiriya_shiksha/</a></li>
+<li><a href="https://vedicreserve.miu.edu/shiksha/yagyavalkya_shiksha.html">https://vedicreserve.miu.edu/shiksha/yagyavalkya_shiksha.html</a></li>
+<li><a href="https://vedicreserve.miu.edu/shiksha/carayaniya_shiksha.html">https://vedicreserve.miu.edu/shiksha/carayaniya_shiksha.html</a></li>
+<li><a href="https://vedicreserve.miu.edu/shiksha/gautami_shiksha.html">https://vedicreserve.miu.edu/shiksha/gautami_shiksha.html</a></li>
+</ul>
+<h3 id="coverage-and-remaining-checks">Coverage and remaining checks</h3>
+<p>Ṛk, Vājasaneyi, Taittirīya and Śaunakīyā relevant primary passages inspected; all five Vedic groups represented only if the Sāmavedic Gautamīya Śikṣā is counted. Ṛktantra and Puṣpasūtra remain unverified directly at the relevant phonetic passage level, not proven silent. Printed Uvaṭa (Ṛk) and Tribhāṣyaratna (Taittirīya) remain open. Vāj commentaries directly inspected digitally. CA edition commentary/notes inspected selectively, not manuscript collation.</p>
+<p>The MIU catalogue lists 36 Śikṣā entries including variants; six named texts above have selected directly checked passages, not full-text negative searches. Remaining catalogue entries/schools are not certified absent or complete. Corpus catalogues: <a href="https://vedicreserve.miu.edu/shiksha/shiksha.html">https://vedicreserve.miu.edu/shiksha/shiksha.html</a> and <a href="https://vedicheritage.gov.in/vedangas/shiksha/">https://vedicheritage.gov.in/vedangas/shiksha/</a>. Remaining catalogue witnesses include Śāmāna, Svaravyañjana, Vāsiṣṭha, Lakṣmīkānta, Kauhalīya, Śambhu, Pārāśarīya, Varṇaratnapradīpikā, Kātyāyana, Laghu-Mādhyandinīya, Keśavī, Amoghanandinī, Kauśikī, Māṇḍavya, Māṇḍukī, Nāradīyā, Lomaśīya, Ātreya, Pāri, Vyāsa, Bhāradvāja, Kauṇḍinya variants, Āraṇya, Laugākṣi, Āpiśali, Kālanirṇaya, Siddhānta, Vararuci, Śyāmāyanīya. This is a queue, not an inventory of all extant manuscripts. Other Śikṣā collections may expand it. Duḥspṛṣṭa is not assigned a new independent extension; the contextual descriptions above do not settle every school.</p>
+</section>
+<section id="nasal" class="page" data-title="Yama &amp; Nāsikya" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Download original Markdown ↓</a></p><h2 id="3-provisional-exact-phonetic-data-model">3. Provisional exact phonetic data model</h2>
+<p>Encode what the authority asserts, including relation and anchor; do not invent a global IPA transcription, duration, pitch or universal voicing for a nasal release.</p>
+<p>For ordinary oral stop Yama, use native source-stop ID s in 0–24 excluding s mod 5 = 4. Derived class c = 1 + s mod 5; place v = floor(s/5). Twenty possibilities, four ordinal classes:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Varga</th>
+<th style="text-align: right;">Class 1</th>
+<th style="text-align: right;">Class 2</th>
+<th style="text-align: right;">Class 3</th>
+<th style="text-align: right;">Class 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ka</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>ca</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td>ṭa</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td>ta</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td>pa</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
+</tr>
+</tbody>
+</table>
+<p>This parameter records the source class/position, not a universal acoustic equivalence. Nasal stop follows in the confirmed ordinary trigger; it need not share the same place. Cārāyaṇīya non-stop cases are pending audit and must not be forced into this 20-element table. Nāsikya in the narrow post-h sense is different from the general nāsikya class and raṅga. Distinct ID 47, ordinary nasal stop IDs, nasalization bit, raṅga TLV 3 all remain unchanged.</p>
+<h3 id="candidate-tlv-11--surface-nasal-realization-mandatory">Candidate TLV 11 — surface nasal realization (mandatory)</h3>
+<p>Type 11 is a provisional addition to the extension namespace, not a new primary ID. Type 9 stays unassigned for the existing negative test. Canonical payload in order:</p>
+<ol type="1">
+<li>Kind byte: 1 ordinary stop Yama, 2 narrow post-h Nāsikya. Other values reserved.</li>
+<li>Relation byte: 0 annotation of keyed base position; 1 insert after keyed position before following token; 2 replace keyed surface occurrence; 3 retain base occurrence and replace a derived duplicate (surface doubling interpretation). Relation 3 is a representation of explicit textual analysis; not an acoustic assertion.</li>
+<li>Origin byte: ordinary Yama oral-stop native ID; narrow Nāsikya must be 46.</li>
+<li>Next nasal index delta (positive ULEB128 from the anchor i), ordinarily 1. Any intervening boundary or token requires a named profile rule and evidence. Native target must be one of 4,9,14,19,24 for ordinary Yama, and 14,19,24 for Taittirīya narrow Nāsikya.</li>
+<li>Authority profile ID (ULEB128 nonzero) and rule/edition reference ID (ULEB128 nonzero) resolved through a versioned profile registry.</li>
+<li>Provenance byte: 0 explicitly transcribed source mark, 1 derived from named source rule at caller request, 2 observed/annotated pronunciation. No implied duration or quality; attach separate TLV 3 if applicable and supported. Reserve future kinds for broader/non-stop uses.</li>
+</ol>
+<p>One record describes one asserted surface event at a base index; multiple events require distinct relation and registry rule entries, canonical order by complete payload bytes, no duplicates. Confirm origin equals anchor base ID or a documented derivative of it under the named rule; absent justification reject 11. Validate profile, same-pada/doubling, school constraints (including Vāj VIII.35). Unknown or partial profile cannot create a derived event. Separate notation absence/ambiguity from explicit negative evidence. Preserve competing readings with TLV 5.</p>
+<h3 id="escape-63">Escape 63</h3>
+<p>The canonical base remains unchanged for grammar. When exporting a <em>materialized surface stream</em> as a separate view/container, reserve provisional extended-segment registry identifiers 1 = YAMA, 2 = NASIKYA (independent namespace from TLV types). Each 63 requires the bit-6 extended segment reference plus a TLV 11 recording origin and relation to the original base; the surface view also requires a verified mapping to base indices. Do not interpret a surface stream as input lexical text. Surface mapping binary format is a release gate; do not claim materialized-view interoperability yet. Canonical base + TLV 11 is the preferred model. Do not duplicate an event in both an implicit derivation and an explicit surface stream as two different sounds.</p>
+<h3 id="worked-semantic-cases">Worked semantic cases</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Base sequence (IDs)</th>
+<th>Evidence/profile</th>
+<th>Surface event</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>agni = 25,2,19,27</td>
+<td>TP XXI.12–13</td>
+<td>after ga (2), Yama class 3, ka-varga; before na</td>
+</tr>
+<tr class="even">
+<td>agni</td>
+<td>Gautamīya II.1</td>
+<td>preserve documented doubled ga plus Yama sequence separately from the Taittiriya analysis</td>
+</tr>
+<tr class="odd">
+<td>brahma = 22,40,25,46,24,25</td>
+<td>TP XXI.14</td>
+<td>after ha (46) before ma (24), narrow nāsikya</td>
+</tr>
+<tr class="even">
+<td>same brahma</td>
+<td>Vāj VIII.35 Mādhyandina</td>
+<td>do not infer narrow nāsikya</td>
+</tr>
+<tr class="odd">
+<td>rukma = 40,29,0,24,25</td>
+<td>Vāj IV.163 commentary</td>
+<td>explicit analysis of second/doubled ka as Yama class 1; not same as unconditional insertion</td>
+</tr>
+<tr class="even">
+<td>agni, unknown profile</td>
+<td>no mark</td>
+<td>do not assert Yama absence or presence from text alone</td>
+</tr>
+</tbody>
+</table>
+<p>No universal mapping of historical school names to acoustic values. The exact encoding is a faithful symbolic relation, not sampled audio.</p>
+</section>
+<section id="framing" class="page" data-title="Container &amp; extensions" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Download original Markdown ↓</a></p><h2 id="4-framing-and-existing-tlvs">4. Framing and existing TLVs</h2>
+<p>52 bytes, little-endian: magic 0–3 (provisional D6 56 4E 01 retained from prior draft); version 4–5 = 00 02; mode/flags 6–7; N 8–15; base offset 16–23; feature offset 24–31; profile offset 32–39; source offset 40–47; CRC-32C 48–51 over bytes 0–47. Candidate flags require exact allocation before freeze. CRC test 123456789 -&gt; E3069283. Pack six-bit IDs MSB first; B(N)=3 floor(N/4)+(N mod 4); pad N mod4 0,1,2,3 maps to 0,2,4,6 zero bits. Framed count authoritative; EOS 53 only standalone unframed, never in framed N. Section order contiguous, bounded, no unexplained gaps and exact parser consumption. Compute has no source payload; Archive has raw source and digest; Interchange has explicit profile. SHA-256 integrity not authenticity.</p>
+<p>Grouped features: one record per increasing index, canonical uint64 ULEB128 delta (first index, subsequent index-prev-1); uint32 section record count. Fixed mask bits 0–6 retain svara, whole pluta, nasalization, kampa, svarabhakti, pitch, extended ID; conflicting legacy/simple and extended representations must not assert differing values. Separate unspecified, undecoded and unmarked accent; ekaśruti and pracaya are independent recitation state, not svarita subtype. Bit 15 indicates a length-delimited extension block, not a bare appended mask: candidate block length ULEB128 then complete TLVs; exact consumption. Bits 7–14 reserved until defined. Standalone record framing, profile registry, base-feature conflicts and opaque maps require final codec schema. Unknown optional even TLVs may be skipped for interpretation but their raw bytes are retained for lossless rewriting. Unknown odd type -&gt; 21. Type zero reserved. ULEB128 max ten bytes; tenth final byte &lt;=1. Reject overlong or truncated values.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Payload candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3 mandatory rational timing</td>
+<td>kind (1 svarabhakti, 2 raṅga); relation (0 inherent,1 inserted between i/i+1,2 leading); timbre/nasal byte; p,q ULEB128 positive &lt;=2^32−1, coprime; authority scope 0 inherited/1 override; component count C then region byte (1 heart/uras,2 throat,3 head,4 nasal) and p_k,q_k. Exact sum equals p/q. If C=0 no component assertion. Raṅga requires nasal flag or explicit scoped ambiguity.</td>
+</tr>
+<tr class="even">
+<td>5 mandatory ambiguity</td>
+<td>cause 1 script,2 accent,3 cross-profile analysis,4 damage,5 grammar; span L&gt;=1 &lt;=N-i; policy 0 retained,1 blocking; M candidate count; length-delimited candidates, sorted by complete payload, no duplicates. Candidate contains authority ID (0 unresolved/not school-specific), token count, packed tokens, <strong>mandatory</strong> nested feature count even when zero, feature records. Each nested 63 needs its own reference; bounded depth/resource. Permit M=0 for any genuinely non-enumerable ambiguity with explicit no-candidates state (proposed correction); do not fabricate two choices. M=1 invalid. A candidate with alternative grammar but identical tokens requires analysis metadata to distinguish it. A base placeholder for unresolved symbols is still a separate release gate; Archive can use 57 with source map, pure Compute cannot.</td>
+</tr>
+<tr class="odd">
+<td>7 mandatory pitch contour</td>
+<td>profile ID, K&gt;=1, K pairs signed step and movement byte; validate step range and movement semantics against exact profile version. Distinguish lexical accents, contour, notation and tonal families. No universal semitone or pitch-frequency interpretation.</td>
+</tr>
+<tr class="even">
+<td>11 mandatory surface nasal</td>
+<td>Section 3</td>
+</tr>
+</tbody>
+</table>
+<p>For rational sums use exact arithmetic with bounded resources (22 if exceeded); only encoded-value bound violations are 17. Aṇu fractions and regional labels are profile-scoped. Nāradīyā source <a href="https://vedicreserve.miu.edu/shiksha/naradiya_shiksha.html">https://vedicreserve.miu.edu/shiksha/naradiya_shiksha.html</a> supports separating tonal contexts; the supplied 1–8 pitch-profile names/ranges are candidate placeholders, not audited school mappings. Do not assign ārcika to all Ṛg recitation, or assume one Śatapatha or Kṛṣṇa Yajurveda system. Sāmavedic numerical notation and named scale order require separate verification. TLV 7 provided 0-based Kauthuma vector is structural only until the registry explicitly defines those steps and movement meanings.</p>
+</section>
+<section id="validation" class="page" data-title="Validation &amp; vectors" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Download original Markdown ↓</a></p><h2 id="5-validation-precedence-and-vectors">5. Validation precedence and vectors</h2>
+<p>Use the prior audit status registry 0–22; stages consolidated: (1) header length/signature/version; (2) CRC; (3) mode/flags; (4) header arithmetic/resources; (5) bounds/offsets; (6) pad/EOS; (7) reserved primary; (8) bounded feature framing/indices; (9) required metadata/mandatory extensions/attachments; (10) reserved/canonical fields; (11) profiles/archive integrity; (12) requested unique analysis and target representability. Within each stage use stable field order, then byte offset. Nested integer overflow/truncation is checked at point of safe parse, not magically before framing; resource caps at point of allocation. No end-to-end precedence claim without decoder.</p>
+<p>Statuses: 0 OK; 1 BAD_SIGNATURE; 2 UNSUPPORTED_VERSION; 3 HEADER_CHECKSUM; 4 INVALID_MODE; 5 SECTION_BOUNDS; 6 NONZERO_PADDING; 7 TERMINATOR_RULE; 8 RESERVED_SEGMENT; 9 FEATURE_ORDER; 10 RESERVED_FEATURE; 11 ILLEGAL_ATTACHMENT; 12 NONCANONICAL_PLUTA; 13 ARCHIVE_MISMATCH; 14 MISSING_PROFILE; 15 LOSSY_TARGET; 16 TRUNCATED; 17 OVERFLOW; 18 MISSING_REQUIRED_FEATURE; 19 AMBIGUOUS_ANALYSIS; 20 NONCANONICAL_RECORD; 21 UNSUPPORTED_EXTENSION; 22 RESOURCE_LIMIT (ERR_ prefix for nonzero status).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Vector</th>
+<th>Hex</th>
+<th>Expected unit-level result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kama (4 IDs)</td>
+<td>01 96 19</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>kam (3 IDs)</td>
+<td>01 96 00</td>
+<td>N prevents phantom ka</td>
+</tr>
+<tr class="odd">
+<td>synthetic sáṁyāḥ</td>
+<td>B5 9B E7 6B 00</td>
+<td>four pad bits, no phantom whole token</td>
+</tr>
+<tr class="even">
+<td>type 3 raṅga</td>
+<td>03 10 02 00 20 02 01 00 03 01 01 01 03 01 02 04 01 02</td>
+<td>0; 2/1 exact</td>
+</tr>
+<tr class="odd">
+<td>type 3 unreduced 2/4</td>
+<td>03 07 01 01 04 02 04 00 00</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>type 3 component mismatch</td>
+<td>03 10 02 00 20 02 01 00 03 01 01 01 03 01 04 04 01 04</td>
+<td>20</td>
+</tr>
+<tr class="odd">
+<td>type 3 missing nasal assertion</td>
+<td>03 07 02 00 00 02 01 00 00</td>
+<td>18 absent scoped ambiguity</td>
+</tr>
+<tr class="even">
+<td>original type 5</td>
+<td>05 0F 03 01 01 02 04 04 01 00 00 05 0B 02 03 F0 00</td>
+<td><strong>18, not 19</strong>: candidate 2 contains 63 without extension metadata</td>
+</tr>
+<tr class="odd">
+<td>corrected synthetic type 5, two stop readings</td>
+<td>05 0E 01 01 01 02 04 00 01 00 00 04 00 01 08 00</td>
+<td>structurally valid; 19 if evaluated as blocking in otherwise valid unique-analysis request</td>
+</tr>
+<tr class="even">
+<td>original type 7</td>
+<td>07 08 04 03 02 00 01 01 00 02</td>
+<td>framing valid; 0 only if fully validated registry permits these points</td>
+</tr>
+<tr class="odd">
+<td>TLV11 Yama, synthetic profile/rule IDs 1/1</td>
+<td>0B 07 01 01 02 01 01 01 01</td>
+<td>valid framing for ga before na, not a production profile ID</td>
+</tr>
+<tr class="even">
+<td>TLV11 narrow Nāsikya synthetic profile/rule 1/2</td>
+<td>0B 07 02 01 2E 01 01 02 01</td>
+<td>valid framing for ha before ma</td>
+</tr>
+<tr class="odd">
+<td>unknown mandatory 9</td>
+<td>09 00</td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>unknown optional 8</td>
+<td>08 00</td>
+<td>skip semantic interpretation, retain bytes</td>
+</tr>
+</tbody>
+</table>
+<p>The supplied type 5 example also incorrectly suggests a Taittirīya/Śaunaka difference merely from these two insertion rules; neither hypothetical vector is textual evidence. The corrected ambiguity vector is a TLV unit test, not a complete valid ambiguous-source container. The user-provided 22 negative scenarios remain planned, not executed full-container vectors. Do not mix source/target representability errors with invalid data or claim unsupported version 0.1 is compatible.</p>
+</section>
+<section id="release" class="page" data-title="Release gates" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Download original Markdown ↓</a></p><h2 id="6-release-decision">6. Release decision</h2>
+<p>Native IDs are frozen for this research candidate. Proposed nasal event TLV schema and ext-ID namespace remain provisional, pending all remaining witnesses, edition/profile registry, full surface mapping/opaque source schema, exact flag allocation, reference codec, fuzz tests and end-to-end round-trip checks. No musical or acoustic waveform reconstruction asserted. No repository push, public license grant, or Khagola edits made.</p>
+<p>Executed local checks: five packing assertions, twenty unique source-stop pairs, eleven TLV length assertions, two exact rational sums, one old ambiguity missing-metadata inspection (20 assertions/groups total). All passed. This is a targeted arithmetic/framing check, not a reference decoder.</p>
+</section>
+<section id="review" class="page" data-title="Design review" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Design_Review.md" download>Download original Markdown ↓</a></p><h1 id="varṇa-v02--proposed-design-corrections">VARṆA v0.2 — Proposed design corrections</h1>
+<p>Status: review/addendum to v0.1 and supplied 52-byte-header proposal. Not frozen, implemented, or published. Existing v0.1 remains unchanged. The proposed changes to IDs 47–56 and header syntax are wire-incompatible with v0.1; do not label them as the same wire version.</p>
+<h2 id="1-pāṇinian-grammatical-layer">1. Pāṇinian grammatical layer</h2>
+<p>42 distinct base sounds, 43 positional entries (ha twice), and 14 final it marker occurrences. Six bits suffice for flat fixed-width unique identifiers (32 &lt; 42 &lt;= 64). This is a modern encoding capacity argument, not a claim that Pāṇini proposed binary coding. Five bits can encode any individual 13-member class if scoped to that class, but cannot encode all distinct base sounds in one flat namespace. Keep a distinct positional table, the sūtra marker occurrence/boundary table, and canonical identifiers. Both ha entries map to 46. Repeated ṇ markers retain independent boundary identities (sūtras 1 and 6); resolve alternatives via grammatical conventions rather than first-match guessing. Positional table, native IDs in original Māheśvara order by sūtra: 1: 25,27,29 (ṇ); 2:31,33 (k); 3:35,37 (ṅ); 4:36,38 (c); 5:46,39,42,40 (ṭ); 6:41 (ṇ); 7:9,24,4,14,19 (m); 8:8,23 (ñ); 9:3,13,18 (ṣ); 10:7,22,2,12,17 (ś); 11:1,21,6,11,16,5,10,15 (v); 12:0,20 (y); 13:43,44,45 (r); 14:46 (l). Membership mask sets bit native ID, one unsigned 64-bit word: | Class | Raw positional range inclusive | Cardinality unique | Mask hex | |---|---|---:|---| | ac | 0–8 | 9 | 0000007AAA000000 | | hal | 9–42 | 33 | 00007F8001FFFFFF | | al | 0–42 | 42 | 00007FFAABFFFFFF | | haś | 9–28 | 20 | 0000478001CE739C | | khar | 29–41 | 13 | 0000380000318C63 | | śal | 39–42 | 4 | 0000780000000000 | | yaṇ | 10–13 | 4 | 0000078000000000 | | jaś | 24–28 | 5 | 0000000000421084 | | jhaṣ | 19–23 | 5 | 0000000000842108 | These are raw upadeśa masks; context-sensitive savarṇa expansion (1.1.69) is a separate operation and does not blanket-expand all occurrences. 34 consonant positions are 33 distinct consonants. Under the supplied 18/12-form assumptions, 4<em>18+5</em>12+33=165 distinct forms, not 166. That arithmetic is illustrative, not a complete Vedic segment inventory. Bāhya-prayatna classes in the traditional grammatical exposition: khar/haś and alpaprāṇa/mahāprāṇa yield 5,8,14,6 members, total 33. Store derived classification in masks / lookup tables; do not add two redundant bits per token. Attribute explanatory classification separately from Pāṇini's own numbered sūtras. References: Aṣṭādhyāyī 1.1.8–9, 1.1.69, 1.1.71, 1.2.27–31, 1.2.33–39, 8.4.58. <a href="https://sanskritdocuments.org/doc_z_misc_major_works/aShTAdhyAyI.html">https://sanskritdocuments.org/doc_z_misc_major_works/aShTAdhyAyI.html</a> ; <a href="https://brijs.github.io/ashtadhyayi-explorer/sutra/1.1.71/">https://brijs.github.io/ashtadhyayi-explorer/sutra/1.1.71/</a> ; <a href="https://sanskritvidya.com/panini/1/1/69">https://sanskritvidya.com/panini/1/1/69</a> ; traditional classification overview <a href="https://prameya.org/reading-panini-part-2/">https://prameya.org/reading-panini-part-2/</a> .</p>
+<h2 id="2-candidate-v02-native-slot-changes">2. Candidate v0.2 native slot changes</h2>
+<p>Keep 0–46 as v0.1: 25 stops, 14 vowel slots (34 explicitly structural/extended long vocalic ḷ; not asserted classical), y/r/l/v, ś/ṣ/s/h. Proposed 47 anusvāra, 48 visarga, 49 jihvāmūlīya, 50 upadhmānīya, 51 retroflex lateral, 52 aspirated retroflex lateral, 53 standalone stream terminator, 54 word/pada boundary, 55 avagraha, 56 verse/sūtra boundary, 57 opaque source reference, 58–62 reserved (reject, not silently encode zero), 63 extended segment. Keep different daṇḍa types and boundary semantics in annotations. Do not silently map grammatical pada to metrical pāda. Additional yama and nāsikya require audited extension registry; not yet assign new IDs. Do not freeze inventory before Śikṣā, Prātiśākhya and edition-profile audit.</p>
+<h2 id="3-normalization-and-features">3. Normalization and features</h2>
+<p>Canonical pluta paired vowels use hrasva-base ID plus duration, regardless of archival or compute mode. Archive records original spelling separately; otherwise equivalent phonetic streams diverge. E/o/ai/au unpaired in this table. Anusvāra separate ID 47; nasalization feature distinct. Encoder does not perform parasavarṇa or grammatical transformations. The svara class byte retains 0 unspecified, 1 udātta, 2 anudātta, 3 svarita; subtype 0 general, 1 independent, 2 dependent, 3 reserved. Ekaśruti/recitation state and pracaya do not reuse either unspecified or svarita subtype: reserve a distinct feature field. Source absence, undecoded accent and explicit no marking are distinguishable at the profile/annotation layer. The glyph in sáṁyā̐ḥ does not alone prove an independent svarita on ā; test annotations must be supplied explicitly. Retain grouped feature records (one per index), but require length-delimited future extension payloads or reject unknown bits safely; bit 15 cannot simply add a mask without lengths/definitions. Keep fractional/submora duration, stricture, sharpness, explicit nasality absence, pitch contour/profile, and opaque-source mapping expressible by extension records. A one-byte whole-mora field alone cannot meet full Vedic coverage. Define pitch contour unit or school-relative registry; no universal pitch scale assumption. Index deltas: canonical ULEB128 up to 10 bytes for uint64 positions; a 5-byte restriction must instead explicitly cap supported indices. Count uint32 bounds feature record count, not necessarily token count. Require extension ID feature iff slot 63; opaque slot 57 requires associated source mapping; validate declared underlying segment category for extended phonemes.</p>
+<h2 id="4-headercontainer">4. Header/container</h2>
+<p>The 52-byte arithmetic is correct: 4 magic + 2 version + 2 mode/flags + five 8-byte integers + 4 checksum. Candidate wire version 0.2, separate from old draft. Specify magic, exact flag allocation, reserved bits, and checksum algorithm (proposed CRC-32C, checksum over bytes 0..47, 32-bit LE). Section offsets alone do not establish lengths or overlap checks: require strict increasing section order and contiguous payloads with section bounds from next present offset or EOF; first packed section starts at header boundary, no unexplained gaps. Base length = ceil(6N/8), checked with overflow-safe arithmetic. Future header expansion requires explicit header length or a new wire version. Profile/feature sections must consume exactly their bounded range. Framed container: count N is authoritative; reject EOS within N. Unframed standalone token stream: append EOS 53 before byte padding, exactly one EOS; reading a stream without count still requires byte boundary and feature framing. The EOS does not count toward grammatical token indices. No need to place both termination mechanisms in the framed primary stream. For archive, preserve raw source bytes and source descriptor; digest (proposed SHA-256) verifies integrity, not authenticity. Exact source retrieval is distinct from rendering the canonical phonetic stream. A deterministic delta format can be added later only after exact reconstruction, compression and corruption tests. Do not imply that raw-source archive can reconstruct lost accent information or that all target scripts can express it. Compute, Archive, and Interchange policies must explicitly distinguish ambiguous analysis, malformed data, and unrepresentable output. If target cannot represent a feature, require supplemental metadata or explicit lossy opt-in. Do not infer accents or voicing omitted in source script.</p>
+<h2 id="5-independently-recomputed-test-vectors">5. Independently recomputed test vectors</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tokens</th>
+<th style="text-align: right;">Pad bits</th>
+<th>Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,25,24,25</td>
+<td style="text-align: right;">0</td>
+<td>01 96 19</td>
+</tr>
+<tr class="even">
+<td>45,25,47,39,26,48</td>
+<td style="text-align: right;">4</td>
+<td>B5 9B E7 6B 00</td>
+</tr>
+<tr class="odd">
+<td>45,25,47,39,26,48,53</td>
+<td style="text-align: right;">6</td>
+<td>B5 9B E7 6B 0D 40</td>
+</tr>
+<tr class="even">
+<td>0,25,24</td>
+<td style="text-align: right;">6</td>
+<td>01 96 00</td>
+</tr>
+</tbody>
+</table>
+<p>Grouped feature vector for explicitly assigned udātta at index 1 and independent svarita plus nasalization at index 4: 02 00 00 00 01 01 00 01 02 05 00 07 (12 bytes). It is a synthetic semantic assertion, not inferred from the printed word. Padding N modulo 4: 0→0, 1→2, 2→4, 3→6. The N=3 vector really can yield a phantom ka from six padding zeros if count ignored; the N=6 vector has only four padding bits and does not furnish a full seventh token. Validate any nonzero padding. Nine class masks and packing vectors above were recomputed by script. Full malformed-container tests (including CRC-32C, profiles, delta reconstruction, unknown feature handling and the supplied 12 status vectors) remain unexecuted because reference decoder is not implemented. Keep deterministic status codes but add explicit overflow/truncation, missing required feature, and ambiguous analysis errors. Set validation precedence before freeze.</p>
+<h2 id="6-next-steps">6. Next steps</h2>
+<p>Complete audit of extended phonemes, exact śākhā profile registry, length-delimited extension and source map definitions, status-code precedence and binary/reference decoder before freezing. No ASCII dependence; no changes to Khagola astronomical wire or rules. Proposed license Apache-2.0, publication pending.</p>
+</section>
+<section id="audit" class="page" data-title="Validation &amp; phonetic audit" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Download original Markdown ↓</a></p><h1 id="varṇa-v02--validation-precedence-and-source-separated-phonetic-audit">VARṆA v0.2 — Validation precedence and source-separated phonetic audit</h1>
+<p>Status: proposed supplementary requirements and initial textual evidence. Existing candidate native IDs, raw masks, and 52-byte container rules are unchanged. No claim of final conformance or full corpus audit.</p>
+<h2 id="a-deterministic-validation">A. Deterministic validation</h2>
+<p>Result contains status (stable integer), byte offset if meaningful, token index if known, section ID and diagnostic detail. Return the first failure by stage, then by ascending section offset, then by ascending record/token index, then by ascending field order. Do not recover silently in strict mode. A distinct diagnostic/archival input adapter may preserve undecoded source with explicit opaque mappings. A CRC is integrity, not authenticity.</p>
+<h3 id="precedence-table-proposed">Precedence table (proposed)</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Stage</th>
+<th>Check</th>
+<th>First applicable status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Complete 52-byte minimum header for supported candidate; no reads beyond supplied span</td>
+<td>16 ERR_TRUNCATED</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td>Magic</td>
+<td>1 ERR_BAD_SIGNATURE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td>Version support</td>
+<td>2 ERR_UNSUPPORTED_VERSION</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td>CRC-32C bytes 0–47 vs stored LE uint32</td>
+<td>3 ERR_HEADER_CHECKSUM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td>Mode, reserved flags, presence/offset consistency; archive source required; compute no source</td>
+<td>4 ERR_INVALID_MODE</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td>Checked size/count arithmetic and index arithmetic</td>
+<td>17 ERR_OVERFLOW</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td>Resource limits before allocation or large scan</td>
+<td>22 ERR_RESOURCE_LIMIT</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td>Sections bounded, aligned with required ordering, nonoverlap, exact coverage; lengths verified against next offset or EOF</td>
+<td>5 ERR_SECTION_BOUNDS; 16 for a bounded section record truncated mid-field</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td>Primary padding bits all zero</td>
+<td>6 ERR_NONZERO_PADDING</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td>EOS absent inside framed primary; standalone token framing requires one final EOS and valid padding</td>
+<td>7 ERR_TERMINATOR_RULE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td>Reserved IDs 58–62 illegal; opaque ID in pure compute forbidden</td>
+<td>8 ERR_RESERVED_SEGMENT</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td>Feature framing, canonical ULEB128, record count and limits; length-delimited fields consumed exactly</td>
+<td>16 ERR_TRUNCATED / 20 ERR_NONCANONICAL_RECORD / 17 ERR_OVERFLOW / 22 ERR_RESOURCE_LIMIT</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td>Feature indices strictly increasing, in [0,N), no duplicate records</td>
+<td>9 ERR_FEATURE_ORDER</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td>Reserved masks/codes and unknown mandatory extensions</td>
+<td>10 ERR_RESERVED_FEATURE / 21 ERR_UNSUPPORTED_EXTENSION</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td>Required feature/mapping present on 63/57; validate 63 iff extension ID tag</td>
+<td>18 ERR_MISSING_REQUIRED_FEATURE / 11 ERR_ILLEGAL_ATTACHMENT</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td>Legal segment-feature attachment and compatibility, known extension category</td>
+<td>11 ERR_ILLEGAL_ATTACHMENT</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td>Canonical pluta representation in every operating mode</td>
+<td>12 ERR_NONCANONICAL_PLUTA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td>Required profile known and valid before interpreting school-specific data</td>
+<td>14 ERR_MISSING_PROFILE / 21 ERR_UNSUPPORTED_EXTENSION</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td>Archive source length, mapping and SHA-256 integrity if present/required by profile</td>
+<td>13 ERR_ARCHIVE_MISMATCH</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td>Analysis ambiguity when a requested operation requires a unique reading</td>
+<td>19 ERR_AMBIGUOUS_ANALYSIS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td>Target format cannot represent present feature under strict policy</td>
+<td>15 ERR_LOSSY_TARGET</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td>Success</td>
+<td>0 OK</td>
+</tr>
+</tbody>
+</table>
+<p>Within parsing stages 8, 12, 14 and 15, field order breaks ties; arithmetic overflow is reported before using the affected value and resource checks before allocation. Stage 6 validates arithmetic available from header; later parse arithmetic reuses status 17 immediately. A decoder may report multiple diagnostics separately but primary code is first applicable. Transport errors are not phonetic ambiguity. A structurally valid archive with explicitly represented ambiguity may return OK when only retrieving original bytes.</p>
+<h3 id="status-registry">Status registry</h3>
+<p>0 OK; 1 ERR_BAD_SIGNATURE; 2 ERR_UNSUPPORTED_VERSION; 3 ERR_HEADER_CHECKSUM; 4 ERR_INVALID_MODE; 5 ERR_SECTION_BOUNDS; 6 ERR_NONZERO_PADDING; 7 ERR_TERMINATOR_RULE; 8 ERR_RESERVED_SEGMENT; 9 ERR_FEATURE_ORDER; 10 ERR_RESERVED_FEATURE; 11 ERR_ILLEGAL_ATTACHMENT; 12 ERR_NONCANONICAL_PLUTA; 13 ERR_ARCHIVE_MISMATCH; 14 ERR_MISSING_PROFILE; 15 ERR_LOSSY_TARGET; 16 ERR_TRUNCATED; 17 ERR_OVERFLOW; 18 ERR_MISSING_REQUIRED_FEATURE; 19 ERR_AMBIGUOUS_ANALYSIS; 20 ERR_NONCANONICAL_RECORD; 21 ERR_UNSUPPORTED_EXTENSION; 22 ERR_RESOURCE_LIMIT.</p>
+<p>IDs 0–15 retain previous proposed meanings. IDs 16–22 are additions, not changes to primary token codes. Error codes are API status values, not 6-bit phonemes. Unknown optional extensions can be preserved in archive when framing permits; compute must not silently claim interpretation of unavailable mandatory semantics.</p>
+<h3 id="boundary-and-test-design">Boundary and test design</h3>
+<ul>
+<li>CRC-32C reflected polynomial 0x82F63B78; init/final XOR 0xFFFFFFFF; known check sequence bytes 31 32 33 34 35 36 37 38 39 -&gt; E3069283; LE stored bytes 83 92 06 E3.</li>
+<li>Packed length without overflow-prone 6<em>N: 3</em>(N//4) + (0,1,2,3)[N%4] for uint64 N; confirm length &lt;= section size before reading. Check offset+length via length &lt;= file_size-offset, after offset &lt;= file_size.</li>
+<li>Canonical uint64 ULEB128 uses at most 10 bytes, final tenth byte &lt;= 1 with continuation clear; reject overlong encodings and incomplete sequences.</li>
+<li>Multi-fault cases: header truncated + bad magic -&gt; 16; bad CRC + invalid mode -&gt; 3; nonzero pad + reserved primary token -&gt; 6; unexpected EOS + reserved ID -&gt; 7; missing extension metadata -&gt; 18; valid extension metadata on ordinary base token -&gt; 11; long paired vowel + pluta -&gt; 12 in both modes; strict export of nasalization to incapable target -&gt; 15.</li>
+<li>Full decoder test execution pending; these expected results constitute planned conformance cases, not executed end-to-end.</li>
+</ul>
+<h2 id="b-four-source-phonetic-audit-matrix">B. Four-source phonetic audit matrix</h2>
+<p>Use separate provenance layers; do not merge traditional inventory counts or assume that all traditions have identical phonetics. Every item must have exact Sanskrit passage, work/edition, location, variant readings, scope, category, example, operational distinction, current native mapping, extension proposal, evidence state and test ID. Distinguish text from commentaries and later editions.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Initial witnesses</th>
+<th>Targets</th>
+<th>Initial evidence status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pāṇini</td>
+<td>Māheśvara Sūtras; Aṣṭādhyāyī 1.1.8–10, 1.1.69, 1.1.71, 1.2.27–31, 1.2.33–39, 8.4.58</td>
+<td>Raw pratyāhāra ranges, savarṇa, accent, duration, nasality, grammatical transformations</td>
+<td>43 positions / 42 unique raw sounds and nine masks verified previously; rule-context audit pending</td>
+</tr>
+<tr class="even">
+<td>Patañjali</td>
+<td>Mahābhāṣya, Pratyāhārāhnika; discussion on ayogavāha and related vārttikas</td>
+<td>Sounds not taught in the basic sequence, grammatical class-inclusion rules, actual examples, commentator vs vārttika attribution</td>
+<td>Direct passage located (ayogavāha heard though not taught); full analysis pending</td>
+</tr>
+<tr class="odd">
+<td>Śikṣā</td>
+<td>Pāṇinīya 3–5, 9–11, 16–18, 26–28, 38–40, 43–48; Āpiśali, Śaunaka, Śaiśirīya, Yājñavalkya, Vāsiṣṭhī, Bhāradvāja, Vyāsa, Nāradiyā, Gautamī, Māṇḍūkī; remaining catalogued witnesses</td>
+<td>Total inventories, vowel qualities/durations, yama, ayogavāha, articulatory features, raṅga, pitch and recitation; differing editions</td>
+<td>Pāṇinīya 3–5 and select later verses inspected in two digital witnesses; others queued</td>
+</tr>
+<tr class="even">
+<td>Prātiśākhyas</td>
+<td>Ṛk with Uvaṭa, Taittirīya with Tribhāṣyaratna, Vājasaneyi with Uvaṭa/Anantabhaṭṭa, Śaunakīyā Caturādhyāyikā, Sāmavedic Ṛktantra and Puṣpasūtra</td>
+<td>School-specific phonetics, independent/dependent svarita, pracaya, kampa, pitch contours, svarabhakti, accent orthography and saṃhitā/padapāṭha boundaries</td>
+<td>Editions identified; Taittirīya opening inventory located; full passage-by-passage audit pending</td>
+</tr>
+</tbody>
+</table>
+<h3 id="initial-textual-clues-and-design-effect">Initial textual clues and design effect</h3>
+<ul>
+<li>Pāṇinīya Śikṣā 3–5: explicit 63/64 inventory, categories 21 vowels, 25 stops, eight yādi sounds, four yamas. The four ayogavāha-like entries and additional categories require variant-sensitive accounting. One digital witness reads śambhumate, another sambhavato in verse 3. Neither count is automatically 64 binary tokens: some distinctions are durations or features. Do not allocate yama IDs yet.</li>
+<li>Pāṇinīya Śikṣā 9–11: classification by svara, kāla, sthāna, prayatna and anupradāna; separate features/derived classification are appropriate.</li>
+<li>Pāṇinīya Śikṣā 26–28: raṅga and fractional-mora descriptions warrant explicit duration/recitation feature audit; do not infer a universal acoustical model.</li>
+<li>Pāṇinīya Śikṣā 43–48: recitation distinctions include pracaya; retain independent recitation-state representation.</li>
+<li>Mahābhāṣya, Pratyāhārāhnika: separate ayogavāha discussion is evidence that raw pratyāhāra positions alone do not exhaust grammatical sound treatment. Do not assign extra sound IDs based on one discussion without cross-tradition audit.</li>
+<li>Nāradīyā Śikṣā opening distinguishes ārcika, gāthika and sāmika contexts; a universal signed numeric pitch scale cannot be presumed.</li>
+<li>Taittirīya-Prātiśākhya opening 1.2–3 distinguishes simple vowels and short/long homogeneous pairs. Compare inventory and exception contexts with other schools, rather than forcing one map.</li>
+</ul>
+<h3 id="classification-gate-for-each-proposed-sound">Classification gate for each proposed sound</h3>
+<p>A independent phonetic segment; B contextual realization/feature; C duration/contour; D structural boundary/annotation; E orthographic source representation; F unresolved or ambiguous. Assign extension ID only after supporting evidence, context, equivalent-representation policy, assigned registry ID and golden vectors are approved. Original spelling and graphemes are preserved separately in archive mode. Preserve independently each school's evidence.</p>
+<h3 id="source-registry-initial">Source registry (initial)</h3>
+<ul>
+<li>Aṣṭādhyāyī: <a href="https://sanskritdocuments.org/doc_z_misc_major_works/aShTAdhyAyI.html">https://sanskritdocuments.org/doc_z_misc_major_works/aShTAdhyAyI.html</a></li>
+<li>Mahābhāṣya, Pratyāhārāhnika: <a href="https://sa.wikisource.org/wiki/महाभाष्यम्/प्रत्याहाराह्निकम्">https://sa.wikisource.org/wiki/महाभाष्यम्/प्रत्याहाराह्निकम्</a></li>
+<li>Pāṇinīya Śikṣā, two digital witnesses: <a href="https://sanskritdocuments.org/doc_z_misc_major_works/pANinIyashikShA.html">https://sanskritdocuments.org/doc_z_misc_major_works/pANinIyashikShA.html</a> ; <a href="https://vedicreserve.miu.edu/shiksha/paniniya_shiksha.html">https://vedicreserve.miu.edu/shiksha/paniniya_shiksha.html</a></li>
+<li>Nāradīyā Śikṣā: <a href="https://vedicreserve.miu.edu/shiksha/naradiya_shiksha.html">https://vedicreserve.miu.edu/shiksha/naradiya_shiksha.html</a></li>
+<li>Śikṣā witness catalogs: <a href="https://vedicheritage.gov.in/vedangas/shiksha/">https://vedicheritage.gov.in/vedangas/shiksha/</a> ; <a href="https://vedicreserve.miu.edu/shiksha/shiksha.html">https://vedicreserve.miu.edu/shiksha/shiksha.html</a></li>
+<li>Ṛgveda-Prātiśākhya catalog: <a href="https://sanskritlibrary.org/catalogsText/fgveda_prAtiSAKya.html">https://sanskritlibrary.org/catalogsText/fgveda_prAtiSAKya.html</a> ; Uvaṭa edition scan <a href="https://www.ebharatisampat.in/pdfs/28142-Rikpratishakyam.pdf">https://www.ebharatisampat.in/pdfs/28142-Rikpratishakyam.pdf</a></li>
+<li>Taittirīya original text / Whitney edition: <a href="https://sanskritweb.net/yajurveda/tp-comb.pdf">https://sanskritweb.net/yajurveda/tp-comb.pdf</a> ; <a href="https://sanskritlibrary.org/catalogsText/taittriya_prAtiSAKya.html">https://sanskritlibrary.org/catalogsText/taittriya_prAtiSAKya.html</a></li>
+<li>Vājasaneyi edition: <a href="https://vishvasa.github.io/sanskrit/shixA/granthAH/yajur-vedaH/shuklaH/vAjasaneyiprAtishAkyam/">https://vishvasa.github.io/sanskrit/shixA/granthAH/yajur-vedaH/shuklaH/vAjasaneyiprAtishAkyam/</a></li>
+<li>Śaunakīyā Caturādhyāyikā, Whitney 1862 edition record: <a href="https://books.google.com/books/about/The_Atharva_Veda_Pr%C3%A2ti%C3%A7%C3%A2khya_Or_%C3%87%C3%A2u.html?id=GVbT8e1mEwgC">https://books.google.com/books/about/The_Atharva_Veda_Pr%C3%A2ti%C3%A7%C3%A2khya_Or_%C3%87%C3%A2u.html?id=GVbT8e1mEwgC</a> Catalog identification is not text verification. Modern transcriptions may have restrictions; independently transcribe public-domain editions or verify redistribution permissions before shipping test corpora.</li>
+</ul>
+<h2 id="c-release-gates">C. Release gates</h2>
+<ol type="1">
+<li>Fill all evidence rows and resolve variant-sensitive segment/feature distinction.</li>
+<li>Define concrete śākhā, length-delimited extension, source-map and ambiguity registries.</li>
+<li>Freeze error precedence after executable multi-fault vectors.</li>
+<li>Implement ASCII-independent reference encoder/decoder and execute complete conformance suite.</li>
+<li>Publish only once scope and limitations are explicit. Existing Khagola astronomical wire representation unaffected, no implementation changes made.</li>
+</ol>
+</section>
+<section id="v01" class="page" data-title="Historical draft v0.1" tabindex="-1"><p class="source"><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Download original Markdown ↓</a></p><h1 id="varṇa--varna-6--draft-01">VARṆA / VARNA-6 — Draft 0.1</h1>
+<p>Independent binary-first Sanskrit encoding specification</p>
+<p>Status: design draft, not a registered standard or implemented library. Name and Apache-2.0 licensing are proposals. No ASCII or existing transliteration dependency in the computational core.</p>
+<h2 id="1-scope-and-invariants">1. Scope and invariants</h2>
+<ul>
+<li>Input/output adapters for Classical and Vedic Sanskrit; distinguish decoding, phonetic analysis and rendering.</li>
+<li>Core tokens are numeric identifiers, not ASCII/Unicode codepoints.</li>
+<li>Preserve all input bytes in archival mode, including byte order marks, spaces, unknown marks and line endings. An archive can reconstruct only what its input contains; absent accent or illegible text cannot be recovered by inference.</li>
+<li>Source-preservation data is opaque to phonetic computation. Do not synthesize absent information.</li>
+<li>Strict rendering refuses unrepresentable distinctions; annotated rendering may preserve them in a sidecar; lossy rendering requires explicit opt-in and a loss report.</li>
+<li>A physical manuscript's glyph shape, color or layout is not guaranteed by a text transcription. Preserve original image/document bytes separately if needed.</li>
+</ul>
+<h2 id="2-base-alphabet-candidate">2. Base alphabet (candidate)</h2>
+<p>All numbers below are decimal. A six-bit code has values 0–63. The table is a proposal; final assignments need independent phonetic audit.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Range</th>
+<th>IDs in order</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–4</td>
+<td>k kh g gh ṅ</td>
+</tr>
+<tr class="even">
+<td>5–9</td>
+<td>c ch j jh ñ</td>
+</tr>
+<tr class="odd">
+<td>10–14</td>
+<td>ṭ ṭh ḍ ḍh ṇ</td>
+</tr>
+<tr class="even">
+<td>15–19</td>
+<td>t th d dh n</td>
+</tr>
+<tr class="odd">
+<td>20–24</td>
+<td>p ph b bh m</td>
+</tr>
+<tr class="even">
+<td>25–38</td>
+<td>a ā i ī u ū ṛ ṝ ḷ ḹ e ai o au</td>
+</tr>
+<tr class="odd">
+<td>39–42</td>
+<td>y r l v</td>
+</tr>
+<tr class="even">
+<td>43–46</td>
+<td>ś ṣ s h</td>
+</tr>
+<tr class="odd">
+<td>47–48</td>
+<td>retroflex lateral ḻ, aspirated retroflex lateral ḻh</td>
+</tr>
+<tr class="even">
+<td>49–52</td>
+<td>anusvāra, visarga, jihvāmūlīya, upadhmānīya</td>
+</tr>
+<tr class="odd">
+<td>53–56</td>
+<td>space, single daṇḍa, double daṇḍa, avagraha</td>
+</tr>
+<tr class="even">
+<td>57</td>
+<td>undecoded or explicitly illegible source span (requires annotation)</td>
+</tr>
+<tr class="odd">
+<td>58–62</td>
+<td>reserved; reject in v0.1</td>
+</tr>
+<tr class="even">
+<td>63</td>
+<td>extended phonetic segment (requires registered extension feature)</td>
+</tr>
+</tbody>
+</table>
+<p>53 phonetic slots, four structural slots, one opaque marker, five reserved slots, one extension slot. The core distinguishes /l/ and syllabic /ḷ/ from retroflex lateral. Orthographic conventions may map ambiguously and require annotation. The inventory is a candidate, not a claim of exhaustive phonetic coverage.</p>
+<p>For stop IDs 0–24, place = id / 5 (integer division), manner = id % 5. Place classes are velar, palatal, retroflex, dental, labial. Manner classes are unvoiced unaspirated, unvoiced aspirated, voiced unaspirated, voiced aspirated, nasal. All other articulatory predicates use a small immutable metadata table, not assumptions about bit masks. This classification is a computational abstraction, not a complete articulatory model.</p>
+<h2 id="3-base-packing">3. Base packing</h2>
+<p>Pack tokens in logical order, most significant bit first within each six-bit field and each byte. Store token count explicitly. Final unused low bits must be zero; reject nonzero pad bits. Payload length is ceil(6*N/8); N=0 has empty payload. Example: kama has tokens 0,25,24,25, bit groups 000000 011001 011000 011001, bytes 01 96 19. Four tokens use 3 bytes in the bare stream. A byte-per-token representation uses 4 bytes. Total archive overhead is excluded.</p>
+<h2 id="4-sparse-phonetic-features">4. Sparse phonetic features</h2>
+<p>A feature record is (token_index, feature_tag, payload_length, payload). Each integer is canonical unsigned LEB128 (a binary integer representation); payload is bytes. Indices are zero-based; sorted by (index, tag); duplicate keys forbidden in v0.1. Unknown feature tags are preserved but unsupported semantic operations must fail explicitly. The record stream begins with its record count. Candidate feature registry:</p>
+<ul>
+<li>1 accent: one byte; 0 explicitly unaccented, 1 udātta, 2 anudātta, 3 svarita (unspecified dependency), 4 independent svarita, 5 dependent svarita, 6 pracaya. Missing record = not specified by the normalized analysis; do not equate to udātta or explicit absence. 7–255 reserved.</li>
+<li>2 pitch contour: ordered registered level IDs (one byte each; 0 extra-low, 1 low, 2 high, 3 extra-high). This preliminary scale does not assert that all schools share identical acoustic pitches.</li>
+<li>3 duration: positive count of half-moras in canonical unsigned LEB128, e.g. 6 = three moras. Distinguish phonemic vowel length from surface duration.</li>
+<li>4 nasalization: one byte, 0 explicit absence, 1 presence.</li>
+<li>5 stricture: one-byte flags, bit0 heavy, bit1 light, bit2 unreleased; reject mutually exclusive heavy/light.</li>
+<li>6 kampa: one byte, 1 short, 2 long; other values reserved.</li>
+<li>7 sharpness/effort: one byte, 1 marked; other values reserved.</li>
+<li>8 epenthesis: one byte, 1 epenthetic/svarabhakti; other values reserved.</li>
+<li>9 extended segment: canonical unsigned LEB128 registered identifier; mandatory on token 63.</li>
+<li>10 opaque span: one byte, 0 undecoded, 1 explicitly illegible; mandatory on token 57. Additional traditions use new tags or extended segment IDs after audit. Preserve source conventions and ambiguous readings separately. Semantic distinctions not known from text remain unspecified.</li>
+</ul>
+<p>Example: token 25 (a), accent=udātta, duration=6 half-moras, nasalization=present has three sparse records (index 0, tags 1,3,4). No printable delimiter participates in the encoding.</p>
+<h2 id="5-container-proposal">5. Container proposal</h2>
+<p>Header: binary magic bytes D6 56 4E 01; version major=1 byte (0), minor=1 byte (1); flags=1 byte (bit0 archive source present, other bits reserved); token_count=canonical unsigned LEB128; section_count=canonical unsigned LEB128. Then section_count sections, each (section_type=ULEB128, byte_length=ULEB128, payload). Strictly increasing unique section types. Length and counts checked before allocation. Unknown sections retained by archival editors and ignored only when operation does not depend on them.</p>
+<ul>
+<li>1 base packed stream: mandatory, exact size from N.</li>
+<li>2 sparse features: optional; format above.</li>
+<li>3 source descriptor: optional in compute mode, required archive mode. Fields in order: format_id, encoding_id, tradition_id, notation_profile_id, adapter_version, all ULEB128. IDs are registered; 0 = unspecified. Registry entries and tooling pending. Archive originals remain recoverable even if profile unknown.</li>
+<li>4 source bytes: exact immutable input bytes; mandatory in archive mode, forbidden if archive flag clear.</li>
+<li>5 source map: optional. ULEB128 record count, then records (start_token, token_count, start_byte, byte_count), all unsigned LEB128. Zero-token records can represent formatting, but each must map a nonempty byte span. Many-to-many spans allowed; bound indices against respective stream lengths. Map describes associations, not necessarily one-to-one alignment.</li>
+<li>6 source digest: optional SHA-256 (32 bytes) of exact source bytes, allowed only in archive mode. Verification is not an authenticity signature.</li>
+<li>7 orthographic metadata: reserved for profile-aware structured annotations; opaque preservation allowed, no semantic contract until registry defined. Untrusted counts and lengths must be bounded by decoder resource policy. Canonical ULEB128 must use shortest representation. Unknown major versions rejected; newer minor versions may be preserved but semantic compatibility must be established. No native machine-endian assumptions.</li>
+</ul>
+<h2 id="6-processing-modes">6. Processing modes</h2>
+<p>COMPUTE: base + relevant linguistic features. Fast sequential access, decode once, cache derived articulation metadata. ARCHIVE: compute representation plus original bytes and source descriptor. Original byte retrieval is exact by construction; if phonetic stream edited, retain original as historical provenance and mark edited annotation/new rendering as distinct. Exact original input bytes are not equivalent to rendering the edited stream. INTERCHANGE: render requested supported script/transliteration; strict/annotated/lossy policies. Text encoder may be unable to represent a distinction natively; do not promise lossless cross-format conversion without sidecar. Input formats planned: ITRANS, SLP1, SLP2, Harvard-Kyoto, WX, Velthuis, IAST, ISO 15919, IPA; Devanagari, Telugu, Kannada, Tamil, Malayalam, Bengali, Gujarati, Odia, Gurmukhi, Grantha, Sharada, Brahmi, Siddham, Nandinagari, Newa, Tirhuta. Each requires an explicit profile and independent tests. Ambiguous scripts (e.g. unmarked voicing) retain ambiguity instead of guessing. Vedic profiles planned separately: Rigvedic, Madhyandina, Kanva, Taittiriya, Maitrayani, Kathaka, Kapisthala, Kauthuma, Ranayaniya, Jaiminiya, Shaunaka, Paippalada. Distinguish grammatical accent, recitation annotation, contour and glyph source; do not assume a profile captures all edition exceptions.</p>
+<h2 id="7-engine-integration-and-api">7. Engine integration and API</h2>
+<p>VARNA standalone dependency shared by BitEngine, Panini, Khagola and corpus/search. Khagola KH-0, astronomical numerical rules and existing one-byte Pada wire format remain unchanged. Proposed API: decode(bytes, profile, mode)-&gt;document; phonemes(document)-&gt;token view; features(document, index)-&gt;feature records; original(document)-&gt;bytes (archive only); render(document, profile, policy)-&gt;bytes + diagnostics. Grammar works on numeric token views; search may choose exact phonetic/feature-insensitive or source-exact matching. Neither parser nor astronomy depends on ASCII. A Java implementation can initially use packed byte arrays and sparse primitive arrays; measure whether unpacked byte tokens are faster for hot loops. A 6-bit format is a storage choice, not proof of execution speed.</p>
+<h2 id="8-verification-and-release-gates">8. Verification and release gates</h2>
+<ol type="1">
+<li>Audit complete segment inventory, accent/contour/modifier system and school-specific notations against original Siksha/Pratisakhya and relevant editions; compare existing published formats as interoperability references.</li>
+<li>Freeze registries and name only after audit; versioned specification and reference implementation.</li>
+<li>Exhaustive packing tests for all legal token values, padding lengths and truncated/invalid payloads; cross-language golden vectors.</li>
+<li>Feature tag, ordering, legal combinations and unknown extension tests. Resource-limit fuzzing.</li>
+<li>Per-adapter golden examples; original-byte round trip under archive mode, phonetic round trip only for representable combinations. Evidence corpus includes accents, nasalization, pluta, jihvamuliya/upadhmaniya, editorial marks, ligature controls and loss cases.</li>
+<li>Benchmarks against SLP1 ASCII and Unicode UTF-8 with equivalent information, report bare payload, entire archive, throughput, memory allocation and random access. No performance guarantee before measurement.</li>
+<li>Regression of existing Sanskrit and Khagola engines; no wire-format change without explicit migration.</li>
+<li>Proposed public repository: VARNA; normative spec + Apache-2.0 reference code + open test vectors with verified redistribution rights. Publication and final license await owner decision.</li>
+</ol>
+<h2 id="9-reference-context">9. Reference context</h2>
+<p>Scharf/Hyman, Linguistic Issues in Encoding Sanskrit, Appendix B, <a href="https://www.sanskritlibrary.org/pub/SLP1LiesAppendixB.pdf">https://www.sanskritlibrary.org/pub/SLP1LiesAppendixB.pdf</a> — interoperability reference, not the internal representation. Exact feature inventories and input mappings remain unverified in this draft.</p>
+</section>
+<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>Original Markdown files are preserved byte for byte. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 24,458 bytes</summary><code>679f1d251bfc1304e81e2ca9b5c2fbb8f00c267aba9ae8ea1e33f77ce66cd24f</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
+<script>
+(()=>{const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-section]')],rail=document.getElementById('rail'),search=document.getElementById('search'),menu=document.getElementById('mobile'),notice=document.getElementById('notice');document.querySelectorAll('table').forEach(t=>{const d=document.createElement('div');d.className='tablewrap';t.before(d);d.append(t);});document.body.classList.add('ready');function route(){const hash=decodeURIComponent(location.hash.slice(1)); const id=pages.some(x=>x.id===hash)?hash:'overview';pages.forEach(x=>x.hidden=x.id!==id);nav.forEach(x=>x.dataset.section===id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));document.getElementById('crumb').textContent='VARṆA / '+pages.find(x=>x.id===id).dataset.title;window.scrollTo(0,0);rail.classList.remove('open');menu.setAttribute('aria-expanded','false');progress();}function progress(){const range=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(range>0?Math.min(100,scrollY/range*100):0)+'%';}function filter(){const q=search.value.trim().normalize('NFC').toLowerCase();let count=0;nav.forEach(a=>{const p=pages.find(x=>x.id===a.dataset.section);const hit=!q||(a.textContent+' '+p.textContent).normalize('NFC').toLowerCase().includes(q);a.hidden=!hit;if(hit)count++;});document.querySelectorAll('.group').forEach(g=>{g.hidden=![...g.querySelectorAll('a')].some(a=>!a.hidden);if(q){g.querySelector('.links').hidden=false;g.querySelector('button').setAttribute('aria-expanded','true');}});document.getElementById('noresult').hidden=count>0;}document.querySelectorAll('.group-toggle').forEach(b=>b.addEventListener('click',()=>{let open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));b.nextElementSibling.hidden=open;}));search.addEventListener('input',filter);document.getElementById('clear').addEventListener('click',()=>{search.value='';filter();search.focus();});menu.addEventListener('click',()=>{menu.setAttribute('aria-expanded',String(rail.classList.toggle('open')));});nav.forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))route();}));document.getElementById('copy').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#'+pages.find(p=>!p.hidden).id;try{await navigator.clipboard.writeText(url);notice.textContent='Link copied';}catch{prompt('Copy this link:',url);return;}setTimeout(()=>notice.textContent='',2000);});document.getElementById('print').addEventListener('click',()=>window.print());addEventListener('hashchange',route);addEventListener('scroll',progress,{passive:true});route();})();
+</script></body></html>
