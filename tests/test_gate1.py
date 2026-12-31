@@ -2,7 +2,7 @@
 import json
 import unittest
 from pathlib import Path
-from reference.codec import Document, Feature, TLV, nasal_tlv, encode_unchecked, decode, validate, uleb, RULES
+from reference.codec import Document, Feature, TLV, nasal_tlv, encode_unchecked, decode, validate, uleb, RULES, CodecError, pack_tokens, unpack_tokens, encode
 
 class Gate1Tests(unittest.TestCase):
     def test_evidence_matrix(self):
@@ -73,3 +73,39 @@ class Gate1Tests(unittest.TestCase):
             raw=encode_unchecked(d)
             self.assertEqual(int(validate(raw)),0)
             self.assertEqual(decode(raw),d)
+
+    def test_shaunaka_rule5_golden_manifest(self):
+        # Exact literals in the two separately labelled fixture suites.
+        seen=set()
+        for suite in ('attested','synthetic'):
+            data=json.loads((Path(__file__).parent/'fixtures'/suite/'shaunaka_nasikya.json').read_text())
+            self.assertEqual(data['authority_profile'],11)
+            self.assertEqual(data['rule_id'],5)
+            for row in data['cases']:
+                with self.subTest(vector=row['id'],suite=suite):
+                    self.assertNotIn(row['id'],seen)
+                    seen.add(row['id'])
+                    self.assertEqual('locator' in row,suite=='attested')
+                    ids=tuple(row['tokens'])
+                    primary=bytes.fromhex(row['primary_hex'])
+                    self.assertEqual(row['padding_bits'],2*(len(ids)%4))
+                    self.assertEqual(pack_tokens(ids),primary)
+                    self.assertEqual(unpack_tokens(primary,len(ids)),ids)
+                    self.assertEqual(row['provenance'],1)
+                    t=nasal_tlv(2,1,46,row['following_index_delta'],11,5,row['provenance'])
+                    self.assertEqual(uleb(t.type)+uleb(len(t.payload))+t.payload,bytes.fromhex(row['tlv_hex']))
+                    d=Document(ids,(Feature(row['origin_index'],tlvs=(t,)),),profile=11)
+                    raw=bytes.fromhex(row['frame_hex'])
+                    self.assertEqual(encode_unchecked(d),raw)
+                    self.assertEqual(int(validate(raw)),row['status'])
+                    if row['status']==0:
+                        self.assertEqual(decode(raw),d)
+                        self.assertEqual(encode(d),raw)
+                    else:
+                        with self.assertRaises(CodecError) as error:
+                            decode(raw)
+                        self.assertEqual(int(error.exception.status),row['status'])
+                        self.assertEqual(error.exception.level,row['level'])
+                        with self.assertRaises(CodecError):
+                            encode(d)
+        self.assertEqual(seen,{f'TV-S5-0{i}' for i in range(1,7)})

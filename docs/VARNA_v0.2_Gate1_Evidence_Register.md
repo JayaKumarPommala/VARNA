@@ -66,9 +66,9 @@ Cārāyaṇīya Śikṣā, first section vv.29–31: **स्पर्शना�
 | Profile | Rule | State | Locator / scope | Current RC1 |
 |---|---|---|---|---|
 | 1 | nasikya | ? | RP I.10; VP VIII.23 Uvaṭa — Post-ha before a nasal stop; exact allowed subset must be established. | 14 (not registered) |
-| 1 | yama_insert | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
-| 1 | yama_modify | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
-| 1 | yama_dvirvacana | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
+| 1 | yama_insert | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Candidate ordinary non-fifth stop before nasal; exclude spirant-derived stops (3.30); origin history and boundary scope unresolved. | 14 (not registered) |
+| 1 | yama_modify | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Candidate ordinary non-fifth stop before nasal; exclude spirant-derived stops (3.30); origin history and boundary scope unresolved. | 14 (not registered) |
+| 1 | yama_dvirvacana | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Candidate ordinary non-fifth stop before nasal; exclude spirant-derived stops (3.30); origin history and boundary scope unresolved. | 14 (not registered) |
 | 2 | nasikya | X | VP VIII.35; Uvaṭa and Anantabhaṭṭa — Mādhyandina inventory exclusion; all TLV11 kind 2 | 11 |
 | 2 | yama_insert | ? | VP IV.163–164; VIII.24 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 2 | yama_modify | ? | VP IV.163–164; VIII.24 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
@@ -128,7 +128,7 @@ Current executable live-vector results remain TV-V2-01=0, both variants of TV-V2
 
 ### Executed Gate 1 regression
 
-The full Python discovery run completed **23 tests successfully**, including all 52 representative profile/rule checks, 100 synthetic stop/nasal combinations, 22 error statuses, and current-wire profile-128 checks. The latter verify exact Archive source recovery and these corrected RC1 cases:
+The prior Python discovery run completed **23 tests successfully**, including all 52 representative profile/rule checks, 100 synthetic stop/nasal combinations, 22 error statuses, and current-wire profile-128 checks. The latter verify exact Archive source recovery and these corrected RC1 cases:
 
 | Case | Current bytes / structure | Expected and observed status |
 |---|---|---:|
@@ -188,3 +188,22 @@ Allen, [Phonetics in Ancient India, p.77 n.6](https://megalodon.jp/ref/2024-0427
 ### Residual evidence limits
 
 Whitney I.100 also notes that the Ṛk and Vājasaneyi descriptions do not supply an occurrence rule for Nāsikya. This supports keeping Kāṇva status 14, not an exclusion. Targeted independent searches for Maitrāyaṇī, Kāṭhaka/Kapiṣṭhala, Kauthuma/Rāṇāyanīya/Jaiminīya and Paippalāda yielded the narrower Cārāyaṇīya witness above but no additional independently scoped executable branch rules. The prior Gautamī evidence is retained. Gate 1 remains open; do not equate lack of an accessible witness with absence from a tradition.
+
+## 8. Śaunaka rule 5 — six exact RC1 conformance vectors
+
+The primary bytes proposed for all six vectors were correct. Their proposed TLV byte layout was historical, not RC1. The current wire order is kind, relation, origin, **following-index delta**, authority, **rule ID**, provenance. Provenance **01 = derived**, 02 = observed, 00 = recorded. There is no citation-length byte in this RC1 TLV; source metadata is in the fixture manifest. The following nasal is read from the target token. The boundary test references delta 2 so the intended target is n beyond ID 54; the adjacency check rejects it. No wire or provenance changes were made to accommodate the draft.
+
+| Vector | Suite / context | Native IDs | Primary hex | Pad bits | Origin index | Exact RC1 TLV hex | Status |
+|---|---|---|---|---:|---:|---|---:|
+| TV-S5-01 | Attested cluster: AVŚ 1.19.4 brahma | 22,40,25,46,24,25 | 5A 86 6E 61 90 | 4 | 3 | 0B 07 02 01 2E 01 0B 05 01 | 0 |
+| TV-S5-02 | Attested cluster: AVŚ 9.6.46 aparāhṇaḥ | 25,20,25,40,26,46,14,25,48 | 65 46 68 6A E3 99 C0 | 2 | 5 | 0B 07 02 01 2E 01 0B 05 01 | 0 |
+| TV-S5-03 | Synthetic: velar nasal | 46,4 | B8 40 | 4 | 0 | 0B 07 02 01 2E 01 0B 05 01 | 11 (L9) |
+| TV-S5-04 | Synthetic: across explicit pada boundary | 46,54,19 | BB 64 C0 | 6 | 0 | 0B 07 02 01 2E 02 0B 05 01 | 11 (L9) |
+| TV-S5-05 | Synthetic: dental nasal | 46,19 | B9 30 | 4 | 0 | 0B 07 02 01 2E 01 0B 05 01 | 0 |
+| TV-S5-06 | Synthetic: palatal nasal | 46,9 | B8 90 | 4 | 0 | 0B 07 02 01 2E 01 0B 05 01 | 11 (L9) |
+
+Positive annotations are rule-derived, not explicit manuscript glyphs. The two verse excerpts retain their unaccented token scope; the four synthetic cases assert no verse locus. The velar and palatal failures mean **outside the registered rule scope**, not independently established textual exclusions.
+
+The [attested manifest](../tests/fixtures/attested/shaunaka_nasikya.json) and [synthetic manifest](../tests/fixtures/synthetic/shaunaka_nasikya.json) contain exact primary bytes, TLVs and complete framed containers. Regression checks compare fixed byte literals against the encoder, decode full frames, check exact Level 9 failures, and require positive full-frame re-encoding. All six vectors matched (3 accepted, 3 rejected). The complete suite passed **24 test methods**, including the earlier 45-case rule matrix, 52 evidence-row checks, 100 synthetic Yama combinations and 22 error statuses. These are Python RC1 golden fixtures, not yet independent compiled-codec certification.
+
+The 52-row matrix is unchanged in ruling counts. The spirant-derived exception is now an explicit research guard for the three Śākala Yama rows, not executable inference from bare stop IDs. No extra row or positive permission was added: Kāṇva Nāsikya, nasalized-ha analysis and Dvirvacana remain open.

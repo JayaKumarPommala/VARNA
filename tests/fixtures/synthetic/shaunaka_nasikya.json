@@ -1,0 +1,78 @@
+{
+  "scope": "Synthetic structural vectors only; no Saṃhitā locus asserted",
+  "wire": "VARNA v0.2 RC1",
+  "authority_profile": 11,
+  "rule_id": 5,
+  "rule_locator": "CA I.4.9 (Whitney I.100), Caturādhyāyībhāṣya",
+  "cases": [
+    {
+      "tokens": [
+        46,
+        4
+      ],
+      "origin_index": 0,
+      "purpose": "unauthorized velar nasal",
+      "id": "TV-S5-03",
+      "primary_hex": "B8 40",
+      "padding_bits": 4,
+      "following_index_delta": 1,
+      "tlv_hex": "0B 07 02 01 2E 01 0B 05 01",
+      "provenance": 1,
+      "status": 11,
+      "level": 9,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 02 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 36 00 00 00 00 00 00 00 47 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 96 DD DE 38 B8 40 01 00 00 00 00 00 80 09 0B 07 02 01 2E 01 0B 05 01 0B"
+    },
+    {
+      "tokens": [
+        46,
+        54,
+        19
+      ],
+      "origin_index": 0,
+      "purpose": "explicit pada boundary blocks adjacency",
+      "id": "TV-S5-04",
+      "primary_hex": "BB 64 C0",
+      "padding_bits": 6,
+      "following_index_delta": 2,
+      "tlv_hex": "0B 07 02 01 2E 02 0B 05 01",
+      "provenance": 1,
+      "status": 11,
+      "level": 9,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 03 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 37 00 00 00 00 00 00 00 48 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0C E9 48 03 BB 64 C0 01 00 00 00 00 00 80 09 0B 07 02 01 2E 02 0B 05 01 0B"
+    },
+    {
+      "tokens": [
+        46,
+        19
+      ],
+      "origin_index": 0,
+      "purpose": "authorized dental nasal; synthetic minimal cluster",
+      "id": "TV-S5-05",
+      "primary_hex": "B9 30",
+      "padding_bits": 4,
+      "following_index_delta": 1,
+      "tlv_hex": "0B 07 02 01 2E 01 0B 05 01",
+      "provenance": 1,
+      "status": 0,
+      "level": null,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 02 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 36 00 00 00 00 00 00 00 47 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 96 DD DE 38 B9 30 01 00 00 00 00 00 80 09 0B 07 02 01 2E 01 0B 05 01 0B"
+    },
+    {
+      "tokens": [
+        46,
+        9
+      ],
+      "origin_index": 0,
+      "purpose": "unauthorized palatal nasal",
+      "id": "TV-S5-06",
+      "primary_hex": "B8 90",
+      "padding_bits": 4,
+      "following_index_delta": 1,
+      "tlv_hex": "0B 07 02 01 2E 01 0B 05 01",
+      "provenance": 1,
+      "status": 11,
+      "level": 9,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 02 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 36 00 00 00 00 00 00 00 47 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 96 DD DE 38 B8 90 01 00 00 00 00 00 80 09 0B 07 02 01 2E 01 0B 05 01 0B"
+    }
+  ]
+}

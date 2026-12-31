@@ -1637,21 +1637,21 @@ python -m tests.independent_oracle</code></pre>
 <td>1</td>
 <td>yama_insert</td>
 <td>?</td>
-<td>RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved.</td>
+<td>RP VI.8–10; Uvaṭa digital 3.29–3.32 — Candidate ordinary non-fifth stop before nasal; exclude spirant-derived stops (3.30); origin history and boundary scope unresolved.</td>
 <td>14 (not registered)</td>
 </tr>
 <tr class="odd">
 <td>1</td>
 <td>yama_modify</td>
 <td>?</td>
-<td>RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved.</td>
+<td>RP VI.8–10; Uvaṭa digital 3.29–3.32 — Candidate ordinary non-fifth stop before nasal; exclude spirant-derived stops (3.30); origin history and boundary scope unresolved.</td>
 <td>14 (not registered)</td>
 </tr>
 <tr class="even">
 <td>1</td>
 <td>yama_dvirvacana</td>
 <td>?</td>
-<td>RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved.</td>
+<td>RP VI.8–10; Uvaṭa digital 3.29–3.32 — Candidate ordinary non-fifth stop before nasal; exclude spirant-derived stops (3.30); origin history and boundary scope unresolved.</td>
 <td>14 (not registered)</td>
 </tr>
 <tr class="odd">
@@ -1997,7 +1997,7 @@ python -m tests.independent_oracle</code></pre>
 <p>Profile 128 in current RC1 is a single canonical ULEB128 <strong>80 01</strong> in its profile section (not a fixed four-byte descriptor); Archive only. The raw bytes and digest preserve source marks without making a school assertion. Current TLV11 semantic records under unattested authority 128 fail 14, including recorded provenance. Proposed profile-128 vectors use a different obsolete TLV layout and must not be promoted as current vectors. No compatibility flag, version change, profile descriptor or provenance renumbering was introduced. A future explicit recorded-only semantic representation needs its own reviewed compatibility decision. Earlier RC1 decoders lacking 128 reject it rather than silently converting.</p>
 <p>Current executable live-vector results remain TV-V2-01=0, both variants of TV-V2-02=18, TV-V2-03=14, corrected TV-V2-04=11, corrected TV-V2-05=14, corrected TV-V2-06=0. TV-V2-06 is <em>insertion</em>, not modification. Unknown rules fail closed; a supported positive rule with an unauthorized relation or following nasal fails 11. All current statuses are scoped to valid full-frame fixtures, not naked TLVs.</p>
 <h3 id="executed-gate-1-regression">Executed Gate 1 regression</h3>
-<p>The full Python discovery run completed <strong>23 tests successfully</strong>, including all 52 representative profile/rule checks, 100 synthetic stop/nasal combinations, 22 error statuses, and current-wire profile-128 checks. The latter verify exact Archive source recovery and these corrected RC1 cases:</p>
+<p>The prior Python discovery run completed <strong>23 tests successfully</strong>, including all 52 representative profile/rule checks, 100 synthetic stop/nasal combinations, 22 error statuses, and current-wire profile-128 checks. The latter verify exact Archive source recovery and these corrected RC1 cases:</p>
 <table>
 <thead>
 <tr class="header">
@@ -2070,8 +2070,89 @@ python -m tests.independent_oracle</code></pre>
 <p>Allen, <a href="https://megalodon.jp/ref/2024-0427-0826-29/lukashevichus.info/knigi/Allen%20WS%20Phonetics%20in%20ancient%20India.pdf#page=86">Phonetics in Ancient India, p.77 n.6</a>, transmits the Tribhāṣyaratna explanation of XXI.14: <em>sānunāśikyo hakāraḥ syād ity arthaḥ</em>. The quotation supports an analysis as nasalized ha, not merely insertion of another independent sound. This is a secondary quotation of original Sanskrit; direct XXI.14 facsimile and independent Vaidikābharaṇa remain to be collated. It does not establish Dvirvacana Yama. Keep rule 2 unchanged; record the alternate analysis rather than silently reinterpret it. No additional mode-2 or mode-3 rule activated.</p>
 <h3 id="residual-evidence-limits">Residual evidence limits</h3>
 <p>Whitney I.100 also notes that the Ṛk and Vājasaneyi descriptions do not supply an occurrence rule for Nāsikya. This supports keeping Kāṇva status 14, not an exclusion. Targeted independent searches for Maitrāyaṇī, Kāṭhaka/Kapiṣṭhala, Kauthuma/Rāṇāyanīya/Jaiminīya and Paippalāda yielded the narrower Cārāyaṇīya witness above but no additional independently scoped executable branch rules. The prior Gautamī evidence is retained. Gate 1 remains open; do not equate lack of an accessible witness with absence from a tradition.</p>
+<h2 id="8-śaunaka-rule-5--six-exact-rc1-conformance-vectors">8. Śaunaka rule 5 — six exact RC1 conformance vectors</h2>
+<p>The primary bytes proposed for all six vectors were correct. Their proposed TLV byte layout was historical, not RC1. The current wire order is kind, relation, origin, <strong>following-index delta</strong>, authority, <strong>rule ID</strong>, provenance. Provenance <strong>01 = derived</strong>, 02 = observed, 00 = recorded. There is no citation-length byte in this RC1 TLV; source metadata is in the fixture manifest. The following nasal is read from the target token. The boundary test references delta 2 so the intended target is n beyond ID 54; the adjacency check rejects it. No wire or provenance changes were made to accommodate the draft.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Vector</th>
+<th>Suite / context</th>
+<th>Native IDs</th>
+<th>Primary hex</th>
+<th style="text-align: right;">Pad bits</th>
+<th style="text-align: right;">Origin index</th>
+<th>Exact RC1 TLV hex</th>
+<th style="text-align: right;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TV-S5-01</td>
+<td>Attested cluster: AVŚ 1.19.4 brahma</td>
+<td>22,40,25,46,24,25</td>
+<td>5A 86 6E 61 90</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td>0B 07 02 01 2E 01 0B 05 01</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>TV-S5-02</td>
+<td>Attested cluster: AVŚ 9.6.46 aparāhṇaḥ</td>
+<td>25,20,25,40,26,46,14,25,48</td>
+<td>65 46 68 6A E3 99 C0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td>0B 07 02 01 2E 01 0B 05 01</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>TV-S5-03</td>
+<td>Synthetic: velar nasal</td>
+<td>46,4</td>
+<td>B8 40</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 02 01 2E 01 0B 05 01</td>
+<td style="text-align: right;">11 (L9)</td>
+</tr>
+<tr class="even">
+<td>TV-S5-04</td>
+<td>Synthetic: across explicit pada boundary</td>
+<td>46,54,19</td>
+<td>BB 64 C0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 02 01 2E 02 0B 05 01</td>
+<td style="text-align: right;">11 (L9)</td>
+</tr>
+<tr class="odd">
+<td>TV-S5-05</td>
+<td>Synthetic: dental nasal</td>
+<td>46,19</td>
+<td>B9 30</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 02 01 2E 01 0B 05 01</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>TV-S5-06</td>
+<td>Synthetic: palatal nasal</td>
+<td>46,9</td>
+<td>B8 90</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 02 01 2E 01 0B 05 01</td>
+<td style="text-align: right;">11 (L9)</td>
+</tr>
+</tbody>
+</table>
+<p>Positive annotations are rule-derived, not explicit manuscript glyphs. The two verse excerpts retain their unaccented token scope; the four synthetic cases assert no verse locus. The velar and palatal failures mean <strong>outside the registered rule scope</strong>, not independently established textual exclusions.</p>
+<p>The <a href="tests/fixtures/attested/shaunaka_nasikya.json">attested manifest</a> and <a href="tests/fixtures/synthetic/shaunaka_nasikya.json">synthetic manifest</a> contain exact primary bytes, TLVs and complete framed containers. Regression checks compare fixed byte literals against the encoder, decode full frames, check exact Level 9 failures, and require positive full-frame re-encoding. All six vectors matched (3 accepted, 3 rejected). The complete suite passed <strong>24 test methods</strong>, including the earlier 45-case rule matrix, 52 evidence-row checks, 100 synthetic Yama combinations and 22 error statuses. These are Python RC1 golden fixtures, not yet independent compiled-codec certification.</p>
+<p>The 52-row matrix is unchanged in ruling counts. The spirant-derived exception is now an explicit research guard for the three Śākala Yama rows, not executable inference from bare stop IDs. No extra row or positive permission was added: Kāṇva Nāsikya, nasalized-ha analysis and Dvirvacana remain open.</p>
 </section>
-<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 25,978 bytes</summary><code>b44a3c23a13b5e4b711364f9d5b74a1e76378fe717a5f60d47f43214a9a8520c</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article><article class="card"><small>Executable reference</small><h3>Reference codec &amp; tests</h3><p>VARNA_v0.2_Reference_Codec.md</p><div class="doc-actions"><a href="#reference">Read online</a><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,247 bytes</summary><code>8eda61150901862323b8eb2707f15d0651aec895b7cfb6b887f024dd034ce212</code></details></article><article class="card"><small>Executable reference</small><h3>Script &amp; Vedic adapters</h3><p>VARNA_v0.2_Adapter_Specification.md</p><div class="doc-actions"><a href="#adapters">Read online</a><a href="docs/VARNA_v0.2_Adapter_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 15,278 bytes</summary><code>2eb9616508a76490f848ba60f5858e57c2673bc37cd70e72ce626f658c9b2444</code></details></article><article class="card"><small>Research review</small><h3>Śākhā evidence matrix</h3><p>VARNA_v0.2_Gate1_Evidence_Register.md</p><div class="doc-actions"><a href="#gate1">Read online</a><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 28,538 bytes</summary><code>e914bf67b084c6788b7c9899fadbd9aaa3e06f6c76c840c36d62668c92b2b8ff</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
+<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 25,978 bytes</summary><code>b44a3c23a13b5e4b711364f9d5b74a1e76378fe717a5f60d47f43214a9a8520c</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article><article class="card"><small>Executable reference</small><h3>Reference codec &amp; tests</h3><p>VARNA_v0.2_Reference_Codec.md</p><div class="doc-actions"><a href="#reference">Read online</a><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,247 bytes</summary><code>8eda61150901862323b8eb2707f15d0651aec895b7cfb6b887f024dd034ce212</code></details></article><article class="card"><small>Executable reference</small><h3>Script &amp; Vedic adapters</h3><p>VARNA_v0.2_Adapter_Specification.md</p><div class="doc-actions"><a href="#adapters">Read online</a><a href="docs/VARNA_v0.2_Adapter_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 15,278 bytes</summary><code>2eb9616508a76490f848ba60f5858e57c2673bc37cd70e72ce626f658c9b2444</code></details></article><article class="card"><small>Research review</small><h3>Śākhā evidence matrix</h3><p>VARNA_v0.2_Gate1_Evidence_Register.md</p><div class="doc-actions"><a href="#gate1">Read online</a><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 31,484 bytes</summary><code>a44d4618d743615754e0f8bd7e7bc607c4af7ec5249a466ed0b86296dfe23f72</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
 <script>
 (()=>{const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-section]')],rail=document.getElementById('rail'),search=document.getElementById('search'),menu=document.getElementById('mobile'),notice=document.getElementById('notice');document.querySelectorAll('table').forEach(t=>{const d=document.createElement('div');d.className='tablewrap';t.before(d);d.append(t);});document.body.classList.add('ready');function route(){const hash=decodeURIComponent(location.hash.slice(1)); const id=pages.some(x=>x.id===hash)?hash:'overview';pages.forEach(x=>x.hidden=x.id!==id);nav.forEach(x=>x.dataset.section===id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));document.getElementById('crumb').textContent='VARṆA / '+pages.find(x=>x.id===id).dataset.title;window.scrollTo(0,0);rail.classList.remove('open');menu.setAttribute('aria-expanded','false');progress();}function progress(){const range=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(range>0?Math.min(100,scrollY/range*100):0)+'%';}function filter(){const q=search.value.trim().normalize('NFC').toLowerCase();let count=0;nav.forEach(a=>{const p=pages.find(x=>x.id===a.dataset.section);const hit=!q||(a.textContent+' '+p.textContent).normalize('NFC').toLowerCase().includes(q);a.hidden=!hit;if(hit)count++;});document.querySelectorAll('.group').forEach(g=>{g.hidden=![...g.querySelectorAll('a')].some(a=>!a.hidden);if(q){g.querySelector('.links').hidden=false;g.querySelector('button').setAttribute('aria-expanded','true');}});document.getElementById('noresult').hidden=count>0;}document.querySelectorAll('.group-toggle').forEach(b=>b.addEventListener('click',()=>{let open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));b.nextElementSibling.hidden=open;}));search.addEventListener('input',filter);document.getElementById('clear').addEventListener('click',()=>{search.value='';filter();search.focus();});menu.addEventListener('click',()=>{menu.setAttribute('aria-expanded',String(rail.classList.toggle('open')));});nav.forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))route();}));document.getElementById('copy').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#'+pages.find(p=>!p.hidden).id;try{await navigator.clipboard.writeText(url);notice.textContent='Link copied';}catch{prompt('Copy this link:',url);return;}setTimeout(()=>notice.textContent='',2000);});document.getElementById('print').addEventListener('click',()=>window.print());addEventListener('hashchange',route);addEventListener('scroll',progress,{passive:true});route();})();
 </script></body></html>
