@@ -56,3 +56,17 @@ A separate [DCS parallel manifest](../reader/knowledge/parallel-manifest.json) a
 | Additional distinct written forms with candidates | — | 2,282 |
 
 The [current queue](../reader/knowledge/parallel-remaining.json.gz) retains all remaining positions. No existing source shard, recursive tree, root index or morphological assignment is rewritten. Three new digital edition Sanskrit witnesses add searchable prose blocks; see the source checklist for the remaining collation gates. Total distinct works with searchable commentary-containing text across the three isolated collections is 34 (8 original, 23 mixed, 3 digital edition witnesses); 74 remain outside those published collections. This is not the count of fully verified bhāṣya texts.
+
+## Whole-corpus candidate pass (2026-12-31)
+
+The complete pinned DCS CoNLL-U corpus was downloaded from its commit archive and each of 16,051 source files independently checked against the pinned Git blob hash. Across 271 source works, 5,738,242 eligible annotated tokens supply additional exact-form or bounded compound-member witnesses. The 6-bit core is not changed.
+
+| Measure | Prior | Current |
+|---|---:|---:|
+| Candidate-bearing written occurrences | 65,901 | 94,323 |
+| Open written occurrences | 56,157 | 27,735 |
+| Additional exact-form candidate occurrences | — | 9,023 |
+| Additional compound candidate occurrences | — | 19,399 |
+| Additional compound member groups | — | 44,063 |
+
+The new layer only touches previously open, clean forms. It accepts exact written forms or replayable internal vowel junctions/unchanged concatenation with every member attested as a DCS nominal stem or final word. Both branchings are supported. Limits: 40 native tokens, depth 3, 8 hypotheses per node; 8,343 forms hit search limits or are over length. These are **candidates, not resolved Sanskrit contextual morphology**. One exact member attestation is retained per surface member; alternative senses and grammatical analyses are not exhausted. Marked forms and unresolved source text are not guessed. The complete source and queue manifests, plus 19 hashed analysis shards, remain separate from the earlier indices.
