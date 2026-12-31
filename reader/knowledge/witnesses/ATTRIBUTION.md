@@ -1,0 +1,4 @@
+# Mixed edition data attribution
+Muktabodha Indological Research Institute; Sanskrit transcriptions by its staff under Mark S. G. Dyczkowski. Adyar Library editions of Upaniṣadbrahmayogin. Source files from [pinned Muktabodha corpus](https://github.com/tokushige-koyasan/muktabodha-corpus/tree/44608ff3167d3b6f4186015e33bbf7694ebb6645); source catalogue specifies CC BY-NC 4.0 for each of the seven files. [OCHS source license and credit](https://ochs-database.netlify.app/manuscripts/ochs_000_000_350_samnyasa_upanisads_the_samnyas/). Adapted by splitting only verified work headings/paragraph boundaries, indexing written IAST and marking six inspected explicit vivaraṇam openings. The rest is mixed mūla/commentary evidence. No endorsement, no license grant for VARṆA software or other data.
+
+License: https://creativecommons.org/licenses/by-nc/4.0/

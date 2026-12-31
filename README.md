@@ -86,3 +86,7 @@ Khagola's astronomical wire format is unchanged. The owner has directed that lic
 ### Expanded grammatical and commentary research
 
 [Expanded search](reader/knowledge/index.html) · [Original Sanskrit commentary search](reader/knowledge/commentary/index.html) · [Coverage, methods and limits](docs/VARNA_v0.2_Knowledge_Expansion.md). The additive expansion covers 44,882 of 122,058 written occurrences with candidates; 77,176 remain open. Eight works have 1,202 source-anchored commentary sections. Commentary data licensing is separate; the software license remains unconfirmed.
+
+### Attested morphology, recursive compounds and commentary source verification
+
+[Search](reader/knowledge/index.html) · [Mixed Sanskrit editions and all-work source register](reader/knowledge/witnesses/index.html) · [Analysis](docs/VARNA_v0.2_Attested_Analysis.md) · [Kena/Muṇḍaka/Śvetāśvatara checklist](docs/VARNA_v0.2_Commentary_Source_Checklist.md) · [Five regression cases](docs/VARNA_v0.2_Recursive_Splitter_Regression.md). Current candidate-bearing coverage: 59,715 of 122,058; 62,343 remain open. Separate licensed mixed editions for 23 works supplement eight existing commentary-only sources.
