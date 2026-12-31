@@ -207,3 +207,68 @@ Positive annotations are rule-derived, not explicit manuscript glyphs. The two v
 The [attested manifest](../tests/fixtures/attested/shaunaka_nasikya.json) and [synthetic manifest](../tests/fixtures/synthetic/shaunaka_nasikya.json) contain exact primary bytes, TLVs and complete framed containers. Regression checks compare fixed byte literals against the encoder, decode full frames, check exact Level 9 failures, and require positive full-frame re-encoding. All six vectors matched (3 accepted, 3 rejected). The complete suite passed **24 test methods**, including the earlier 45-case rule matrix, 52 evidence-row checks, 100 synthetic Yama combinations and 22 error statuses. These are Python RC1 golden fixtures, not yet independent compiled-codec certification.
 
 The 52-row matrix is unchanged in ruling counts. The spirant-derived exception is now an explicit research guard for the three Śākala Yama rows, not executable inference from bare stop IDs. No extra row or positive permission was added: Kāṇva Nāsikya, nasalized-ha analysis and Dvirvacana remain open.
+
+## 9. Dvirvacana Yama — collation crosswalk and pre-promotion vectors
+
+### Original Sanskrit and edition numbering
+
+The 1934 Madras digital transcription with both named commentaries is [available here](https://vishvasa.github.io/sanskrit/shixA/granthAH/yajur-vedaH/shuklaH/vAjasaneyiprAtishAkyam/). An independent typeset mūla witness, [MIU Vedic Literature Collection, Śuklayajurvedaprātiśākhya](https://vedicreserve.miu.edu/pratishakhyas/shukla_yajur_veda_pratishakhya.pdf), was visually checked on PDF pages 19 and 21 (zero-based 18 and 20).
+
+| Madras digital locator | MIU mūla (page) | Rule text / function |
+|---|---|---|
+| IV.101 | IV.99 (19) | स्वरात् संयोगादिर्द्विरुच्यते सर्वत्र — vowel-preceded conjunct onset is doubled |
+| IV.110 | IV.108 (19) | प्रथमैर्द्वितीयास्तृतीयैश्चतुर्थाः — aspirated stop doubles with corresponding unaspirated stop |
+| IV.115 | IV.113 (19) | यमे — exception to doubling |
+| IV.163 | IV.161 (21) | अन्तः पदेऽपञ्चमः पञ्चमेषु विच्छेदम् |
+| IV.164 | IV.162 (21) | ऊष्मभ्यः पञ्चमेषु यमापत्तिर्दोषः |
+
+Spacing differs; the relevant wording matches. MIU is a separately typeset witness, not proven to be an independent critical recension. This confirms the numbering offset, **not** two printed critical-edition collations. The Madras 1934 printed book is [catalogued in the Tamil Digital Library](https://tamildigitallibrary.in/book-details/TlRjMk16WT1BdG9aYXRvejB0bzk-/TkE9PUF0b1phdG96MHRvOQ--/TWpBPUF0b1phdG96MHRvOQ--/); locators in the 1934 facsimile and [Weber 1858, Indische Studien IV](https://books.google.com/books?id=S8V3Rd-nKcIC) could not be visually inspected. No invented printed page.
+
+**Commentary tiers:** Uvaṭa and Anantabhaṭṭa on IV.163 explicitly explain viccheda as Yama and connect the second stop to IV.101 duplication. Anantabhaṭṭa's example is rukma; yajjña and dadhna are also discussed. Both explicitly deny Yama in tmanyā because no preceding vowel licenses the duplication. IV.164 rejects the unwanted Yama after a spirant; Anantabhaṭṭa gives praśna. IV.115 additionally restricts doubling before Yama; both commentaries discuss the problem with using rukma/pāpmā as examples for that exception. Do not use a general reapplication of doubling on a surface stream.
+
+**Important aspiration correction:** IV.110 specifies first-column + second-column and third-column + fourth-column. For a candidate relation-3 realization, the first surface oral component of an aspirate is the unaspirated same-varga counterpart, not an identical duplicate of the underlying aspirated stop. The second, Yama component remains conditioned by the original stop; Uvaṭa's earlier discussion of dadhna describes the dh-derived Yama. A candidate derived mapping for the first component is s−1 for columns 1/3 (zero-indexed) and s for columns 0/2. This is a commentary-backed candidate transformation, not an activated codec rule or a universal acoustical claim. Preserve the underlying s; explicitly materialized surface tokens are a separate representation. Meter/phonetic time must use licensed realization data, not assume a single stored token equals a single articulatory event.
+
+### Eight checks and actual gate result
+
+| Check | Result | Remaining action |
+|---|---|---|
+| Exact wording and numbering | Digital text + MIU visual match; offset 2 | Actual Madras/Weber facsimile pages |
+| Direct versus cross-rule | Mūla IV.101 supplies duplication; IV.163 supplies Yama; specifically second occurrence from both glosses | Keep relation-3 state commentary-only |
+| Stop columns | Non-fifth wording; IV.110 supplies non-identical aspirate pair | Verify all branch-specific exceptions and surface mapping |
+| Nasal set | Generic fifth-column wording; examples include ma, ña, na | No confirmation of every 20 × 5 pairing as attested; branch scope pending |
+| Boundary | Antaḥ pade; tmanyā illustrates missing antecedent even with adjacency | Enforce internal boundary plus independent duplication |
+| Branch isolation | No separate Kāṇva rule found in IV.163–164 | Do not promote branch 2 or 3 automatically |
+| Source-backed words | Both profiles have rukma; Mādhyandina tmanyā is a negative control | Retain separate fixture suites |
+| Registry allocation | Rule 0 unassigned; 6 not allocated | Await audited branch and licensing predicate |
+
+Source-backed unaccented word excerpts: [Mādhyandina 12.1 and 12.25 rukma](https://titus.uni-frankfurt.de/texte/etcd/ind/aind/ved/yvw/vs/vs012.htm), [Kāṇva 13.1 rukma](https://vedicheritage.gov.in/samhitas/yajurveda/vajasaneyi-kanva-samhita/vajasaneyi-kanva-samhita-chapter-13/) (indexed primary text), [Mādhyandina 20.45 tmanyā](https://vedshala.org/vajasaneyi-samhita/20/45) including pada segmentation. The last is a commentary-explicit no-doubling example. Corpus occurrence of a cluster does not attest a written Yama sign or a specific recitation realization. No rule-derived positive annotation is accepted in this update.
+
+### Exact RC1 pre-promotion manifest
+
+Three proposed primary streams had incorrect six-bit byte packing; they are corrected below. For N=2, use all twelve data bits MSB first then four zero pad bits. Rule 00 is deliberately unregistered; status 14 appears at Level 11, not 0. A structural failure at Level 9 takes precedence. In a future rule, the two minimal clusters cannot automatically become positives merely by replacing 00: their preceding-vowel/doubling antecedent is absent.
+
+| Vector | Native IDs | Primary hex | Origin index | RC1 TLV hex | Expected and observed |
+|---|---|---|---:|---|---|
+| TV-DV3-01 | 0,19 | 01 30 | 0 | 0B 07 01 03 00 01 02 00 01 | 14 L11 |
+| TV-DV3-02 | 15,24 | 3D 80 | 0 | 0B 07 01 03 0F 01 02 00 01 | 14 L11 |
+| TV-DV3-03 | 4,19 | 11 30 | 0 | 0B 07 01 03 04 01 02 00 01 | 11 L9 |
+| TV-DV3-04 | 0,54,19 | 03 64 C0 | 0 | 0B 07 01 03 00 02 02 00 01 | 11 L9 |
+| TV-DV3-05 | 40,29,0,24,25 | A1 D0 18 64 | 2 | 0B 07 01 03 00 01 02 00 01 | 14 L11 |
+| TV-DV3-06 | 40,29,0,24,25 | A1 D0 18 64 | 2 | 0B 07 01 03 00 01 03 00 01 | 14 L11 |
+| TV-DV3-07 | 15,24,25,19,39,26 | 3D 86 53 9D A0 | 0 | 0B 07 01 03 0F 01 02 00 01 | 14 L11 |
+
+The [synthetic manifest](../tests/fixtures/synthetic/dvirvacana_pending.json) and [source-backed candidate manifest](../tests/fixtures/attested/dvirvacana_pending.json) contain exact full frames. In the last three, provenance 01 is an attempted derived annotation that fails validation, not a successful published phonetic reading. Seven expected rejections verified, including error level and encoder rejection. Full discovery suite: **25 test methods passed**. No reference/adapter change, no base ID or mask change, no new registry rule, no Khagola change.
+
+### Śākala guard — semantic test contract, not a new wire field
+
+Uvaṭa, Shastri 1931 [digital commentary segment 3.30](https://indike.org/pramana/in.vedanga.siksa.pratisakhya.rk.rg%21uvata%2Ashastri1931.3.30), explicitly excludes Yama arising on a spirant-origin stop: *na khalu sparśasyoṣmaprakṛteryamāpattiṃ jānīyāt*. This is an origin-history condition, not a test of the current numeric stop ID. Do not assume every ūṣman-to-stop substitution shares the same scope without the grammatical derivation.
+
+| Proposed semantic test | Required origin evidence | Future result if positive Śākala authority otherwise established |
+|---|---|---|
+| Primary sparśa, e.g. k+n | Explicit primary-stop derivation | May pass origin guard; still needs authorized rule/context |
+| Same surface k+n, spirant-derived | Explicit derivation from an eligible ūṣman | 11 Level 9 for rule-derived Yama |
+| Same surface k+n, unknown origin | No valid origin assertion | Preserve ambiguity; 19 Level 12 only if valid blocking TLV5 and all prior levels pass |
+
+Current RC1 has no registered origin-history field or positive Śākala rule. These cannot yet be distinct byte-level conformance vectors, and an unregistered TLV11 still fails 14 before a blocking ambiguity can return 19. No invented flag, provenance change or silent surface inference. A future guard must bind the explicit derivation metadata and audited profile before it is executable.
+
+**Freeze decision:** retain 4 permissions, 1 exclusion, 3 commentary-only and 44 no-assertion rows. Separate Mādhyandina and Kāṇva Dvirvacana rows, no automatic inheritance. Keep Kāṇva Nāsikya and Taittirīya alternate nasalized-ha analysis open. No license grant or release tag.

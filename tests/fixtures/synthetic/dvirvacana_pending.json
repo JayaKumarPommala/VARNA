@@ -1,0 +1,83 @@
+{
+  "scope": "Synthetic structural probes; current RC1 expected rejection only. No registered rule or phonetic attestation.",
+  "wire": "v0.2 RC1",
+  "cases": [
+    {
+      "id": "TV-DV3-01",
+      "tokens": [
+        0,
+        19
+      ],
+      "origin_index": 0,
+      "following_index_delta": 1,
+      "authority_profile": 2,
+      "rule_id": 0,
+      "provenance": 1,
+      "primary_hex": "01 30",
+      "padding_bits": 4,
+      "tlv_hex": "0B 07 01 03 00 01 02 00 01",
+      "status": 14,
+      "level": 11,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 02 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 36 00 00 00 00 00 00 00 47 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 96 DD DE 38 01 30 01 00 00 00 00 00 80 09 0B 07 01 03 00 01 02 00 01 02",
+      "purpose": "Minimal k+n, no preceding vowel or licensed doubling; rule 0 unresolved"
+    },
+    {
+      "id": "TV-DV3-02",
+      "tokens": [
+        15,
+        24
+      ],
+      "origin_index": 0,
+      "following_index_delta": 1,
+      "authority_profile": 2,
+      "rule_id": 0,
+      "provenance": 1,
+      "primary_hex": "3D 80",
+      "padding_bits": 4,
+      "tlv_hex": "0B 07 01 03 0F 01 02 00 01",
+      "status": 14,
+      "level": 11,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 02 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 36 00 00 00 00 00 00 00 47 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 96 DD DE 38 3D 80 01 00 00 00 00 00 80 09 0B 07 01 03 0F 01 02 00 01 02",
+      "purpose": "Minimal t+m; same initial cluster as excluded tmanyā; rule 0 unresolved"
+    },
+    {
+      "id": "TV-DV3-03",
+      "tokens": [
+        4,
+        19
+      ],
+      "origin_index": 0,
+      "following_index_delta": 1,
+      "authority_profile": 2,
+      "rule_id": 0,
+      "provenance": 1,
+      "primary_hex": "11 30",
+      "padding_bits": 4,
+      "tlv_hex": "0B 07 01 03 04 01 02 00 01",
+      "status": 11,
+      "level": 9,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 02 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 36 00 00 00 00 00 00 00 47 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 96 DD DE 38 11 30 01 00 00 00 00 00 80 09 0B 07 01 03 04 01 02 00 01 02",
+      "purpose": "Fifth-column origin forbidden"
+    },
+    {
+      "id": "TV-DV3-04",
+      "tokens": [
+        0,
+        54,
+        19
+      ],
+      "origin_index": 0,
+      "following_index_delta": 2,
+      "authority_profile": 2,
+      "rule_id": 0,
+      "provenance": 1,
+      "primary_hex": "03 64 C0",
+      "padding_bits": 6,
+      "tlv_hex": "0B 07 01 03 00 02 02 00 01",
+      "status": 11,
+      "level": 9,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 03 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 37 00 00 00 00 00 00 00 48 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0C E9 48 03 03 64 C0 01 00 00 00 00 00 80 09 0B 07 01 03 00 02 02 00 01 02",
+      "purpose": "Explicit boundary and nonadjacent index"
+    }
+  ]
+}

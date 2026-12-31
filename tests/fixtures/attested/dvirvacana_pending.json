@@ -1,0 +1,85 @@
+{
+  "scope": "Unaccented source-backed word clusters; attempted derived annotation is deliberately rejected. Not attested Yama glyphs, or accepted phonetic annotations.",
+  "wire": "v0.2 RC1",
+  "cases": [
+    {
+      "id": "TV-DV3-05",
+      "tokens": [
+        40,
+        29,
+        0,
+        24,
+        25
+      ],
+      "origin_index": 2,
+      "following_index_delta": 1,
+      "authority_profile": 2,
+      "rule_id": 0,
+      "provenance": 1,
+      "primary_hex": "A1 D0 18 64",
+      "padding_bits": 2,
+      "tlv_hex": "0B 07 01 03 00 01 02 00 01",
+      "status": 14,
+      "level": 11,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 05 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 38 00 00 00 00 00 00 00 49 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 16 18 E4 DF A1 D0 18 64 01 00 00 00 02 00 80 09 0B 07 01 03 00 01 02 00 01 02",
+      "purpose": "Positive literary candidate, no registry binding",
+      "word": "रुक्म",
+      "locator": "VS Mādhyandina 12.1 (also 12.25)",
+      "source": "https://titus.uni-frankfurt.de/texte/etcd/ind/aind/ved/yvw/vs/vs012.htm",
+      "commentary": "Anantabhaṭṭa, VP IV.163"
+    },
+    {
+      "id": "TV-DV3-06",
+      "tokens": [
+        40,
+        29,
+        0,
+        24,
+        25
+      ],
+      "origin_index": 2,
+      "following_index_delta": 1,
+      "authority_profile": 3,
+      "rule_id": 0,
+      "provenance": 1,
+      "primary_hex": "A1 D0 18 64",
+      "padding_bits": 2,
+      "tlv_hex": "0B 07 01 03 00 01 03 00 01",
+      "status": 14,
+      "level": 11,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 05 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 38 00 00 00 00 00 00 00 49 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 16 18 E4 DF A1 D0 18 64 01 00 00 00 02 00 80 09 0B 07 01 03 00 01 03 00 01 03",
+      "purpose": "Kāṇva corpus cluster, branch permission not established",
+      "word": "रुक्म",
+      "locator": "VS Kāṇva 13.1",
+      "source": "https://vedicheritage.gov.in/samhitas/yajurveda/vajasaneyi-kanva-samhita/vajasaneyi-kanva-samhita-chapter-13/",
+      "commentary": "VP IV.163 example; no independent Kāṇva phonetic permission"
+    },
+    {
+      "id": "TV-DV3-07",
+      "tokens": [
+        15,
+        24,
+        25,
+        19,
+        39,
+        26
+      ],
+      "origin_index": 0,
+      "following_index_delta": 1,
+      "authority_profile": 2,
+      "rule_id": 0,
+      "provenance": 1,
+      "primary_hex": "3D 86 53 9D A0",
+      "padding_bits": 4,
+      "tlv_hex": "0B 07 01 03 0F 01 02 00 01",
+      "status": 14,
+      "level": 11,
+      "frame_hex": "D6 56 4E 01 00 02 0C 00 06 00 00 00 00 00 00 00 34 00 00 00 00 00 00 00 39 00 00 00 00 00 00 00 4A 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 E7 F3 FF 15 3D 86 53 9D A0 01 00 00 00 00 00 80 09 0B 07 01 03 0F 01 02 00 01 02",
+      "purpose": "Negative literary control: no licensed duplication, IV.163 commentary",
+      "word": "त्मन्या",
+      "locator": "VS Mādhyandina 20.45",
+      "source": "https://vedshala.org/vajasaneyi-samhita/20/45",
+      "commentary": "Uvaṭa and Anantabhaṭṭa, VP IV.163"
+    }
+  ]
+}

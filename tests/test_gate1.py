@@ -109,3 +109,33 @@ class Gate1Tests(unittest.TestCase):
                         with self.assertRaises(CodecError):
                             encode(d)
         self.assertEqual(seen,{f'TV-S5-0{i}' for i in range(1,7)})
+
+    def test_dvirvacana_pending_manifest(self):
+        # Candidate relation 3 is never accepted until a scoped registry rule exists.
+        self.assertNotIn(0,RULES)
+        self.assertNotIn(6,RULES)
+        seen=set()
+        for suite in ('attested','synthetic'):
+            manifest=json.loads((Path(__file__).parent/'fixtures'/suite/'dvirvacana_pending.json').read_text())
+            for row in manifest['cases']:
+                with self.subTest(vector=row['id']):
+                    self.assertNotIn(row['id'],seen)
+                    seen.add(row['id'])
+                    self.assertEqual('locator' in row,suite=='attested')
+                    ids=tuple(row['tokens']); i=row['origin_index']
+                    self.assertEqual(pack_tokens(ids),bytes.fromhex(row['primary_hex']))
+                    self.assertEqual(row['padding_bits'],2*(len(ids)%4))
+                    self.assertEqual(unpack_tokens(bytes.fromhex(row['primary_hex']),len(ids)),ids)
+                    self.assertEqual(row['rule_id'],0)
+                    t=nasal_tlv(1,3,ids[i],row['following_index_delta'],row['authority_profile'],0,1)
+                    self.assertEqual(uleb(t.type)+uleb(len(t.payload))+t.payload,bytes.fromhex(row['tlv_hex']))
+                    d=Document(ids,(Feature(i,tlvs=(t,)),),profile=row['authority_profile'])
+                    raw=bytes.fromhex(row['frame_hex'])
+                    self.assertEqual(encode_unchecked(d),raw)
+                    self.assertEqual(int(validate(raw)),row['status'])
+                    with self.assertRaises(CodecError) as error:
+                        decode(raw)
+                    self.assertEqual((int(error.exception.status),error.exception.level),(row['status'],row['level']))
+                    with self.assertRaises(CodecError):
+                        encode(d)
+        self.assertEqual(seen,{f'TV-DV3-0{i}' for i in range(1,8)})

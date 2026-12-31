@@ -2151,8 +2151,206 @@ python -m tests.independent_oracle</code></pre>
 <p>Positive annotations are rule-derived, not explicit manuscript glyphs. The two verse excerpts retain their unaccented token scope; the four synthetic cases assert no verse locus. The velar and palatal failures mean <strong>outside the registered rule scope</strong>, not independently established textual exclusions.</p>
 <p>The <a href="tests/fixtures/attested/shaunaka_nasikya.json">attested manifest</a> and <a href="tests/fixtures/synthetic/shaunaka_nasikya.json">synthetic manifest</a> contain exact primary bytes, TLVs and complete framed containers. Regression checks compare fixed byte literals against the encoder, decode full frames, check exact Level 9 failures, and require positive full-frame re-encoding. All six vectors matched (3 accepted, 3 rejected). The complete suite passed <strong>24 test methods</strong>, including the earlier 45-case rule matrix, 52 evidence-row checks, 100 synthetic Yama combinations and 22 error statuses. These are Python RC1 golden fixtures, not yet independent compiled-codec certification.</p>
 <p>The 52-row matrix is unchanged in ruling counts. The spirant-derived exception is now an explicit research guard for the three Śākala Yama rows, not executable inference from bare stop IDs. No extra row or positive permission was added: Kāṇva Nāsikya, nasalized-ha analysis and Dvirvacana remain open.</p>
+<h2 id="9-dvirvacana-yama--collation-crosswalk-and-pre-promotion-vectors">9. Dvirvacana Yama — collation crosswalk and pre-promotion vectors</h2>
+<h3 id="original-sanskrit-and-edition-numbering">Original Sanskrit and edition numbering</h3>
+<p>The 1934 Madras digital transcription with both named commentaries is <a href="https://vishvasa.github.io/sanskrit/shixA/granthAH/yajur-vedaH/shuklaH/vAjasaneyiprAtishAkyam/">available here</a>. An independent typeset mūla witness, <a href="https://vedicreserve.miu.edu/pratishakhyas/shukla_yajur_veda_pratishakhya.pdf">MIU Vedic Literature Collection, Śuklayajurvedaprātiśākhya</a>, was visually checked on PDF pages 19 and 21 (zero-based 18 and 20).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Madras digital locator</th>
+<th>MIU mūla (page)</th>
+<th>Rule text / function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IV.101</td>
+<td>IV.99 (19)</td>
+<td>स्वरात् संयोगादिर्द्विरुच्यते सर्वत्र — vowel-preceded conjunct onset is doubled</td>
+</tr>
+<tr class="even">
+<td>IV.110</td>
+<td>IV.108 (19)</td>
+<td>प्रथमैर्द्वितीयास्तृतीयैश्चतुर्थाः — aspirated stop doubles with corresponding unaspirated stop</td>
+</tr>
+<tr class="odd">
+<td>IV.115</td>
+<td>IV.113 (19)</td>
+<td>यमे — exception to doubling</td>
+</tr>
+<tr class="even">
+<td>IV.163</td>
+<td>IV.161 (21)</td>
+<td>अन्तः पदेऽपञ्चमः पञ्चमेषु विच्छेदम्</td>
+</tr>
+<tr class="odd">
+<td>IV.164</td>
+<td>IV.162 (21)</td>
+<td>ऊष्मभ्यः पञ्चमेषु यमापत्तिर्दोषः</td>
+</tr>
+</tbody>
+</table>
+<p>Spacing differs; the relevant wording matches. MIU is a separately typeset witness, not proven to be an independent critical recension. This confirms the numbering offset, <strong>not</strong> two printed critical-edition collations. The Madras 1934 printed book is <a href="https://tamildigitallibrary.in/book-details/TlRjMk16WT1BdG9aYXRvejB0bzk-/TkE9PUF0b1phdG96MHRvOQ--/TWpBPUF0b1phdG96MHRvOQ--/">catalogued in the Tamil Digital Library</a>; locators in the 1934 facsimile and <a href="https://books.google.com/books?id=S8V3Rd-nKcIC">Weber 1858, Indische Studien IV</a> could not be visually inspected. No invented printed page.</p>
+<p><strong>Commentary tiers:</strong> Uvaṭa and Anantabhaṭṭa on IV.163 explicitly explain viccheda as Yama and connect the second stop to IV.101 duplication. Anantabhaṭṭa's example is rukma; yajjña and dadhna are also discussed. Both explicitly deny Yama in tmanyā because no preceding vowel licenses the duplication. IV.164 rejects the unwanted Yama after a spirant; Anantabhaṭṭa gives praśna. IV.115 additionally restricts doubling before Yama; both commentaries discuss the problem with using rukma/pāpmā as examples for that exception. Do not use a general reapplication of doubling on a surface stream.</p>
+<p><strong>Important aspiration correction:</strong> IV.110 specifies first-column + second-column and third-column + fourth-column. For a candidate relation-3 realization, the first surface oral component of an aspirate is the unaspirated same-varga counterpart, not an identical duplicate of the underlying aspirated stop. The second, Yama component remains conditioned by the original stop; Uvaṭa's earlier discussion of dadhna describes the dh-derived Yama. A candidate derived mapping for the first component is s−1 for columns 1/3 (zero-indexed) and s for columns 0/2. This is a commentary-backed candidate transformation, not an activated codec rule or a universal acoustical claim. Preserve the underlying s; explicitly materialized surface tokens are a separate representation. Meter/phonetic time must use licensed realization data, not assume a single stored token equals a single articulatory event.</p>
+<h3 id="eight-checks-and-actual-gate-result">Eight checks and actual gate result</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result</th>
+<th>Remaining action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exact wording and numbering</td>
+<td>Digital text + MIU visual match; offset 2</td>
+<td>Actual Madras/Weber facsimile pages</td>
+</tr>
+<tr class="even">
+<td>Direct versus cross-rule</td>
+<td>Mūla IV.101 supplies duplication; IV.163 supplies Yama; specifically second occurrence from both glosses</td>
+<td>Keep relation-3 state commentary-only</td>
+</tr>
+<tr class="odd">
+<td>Stop columns</td>
+<td>Non-fifth wording; IV.110 supplies non-identical aspirate pair</td>
+<td>Verify all branch-specific exceptions and surface mapping</td>
+</tr>
+<tr class="even">
+<td>Nasal set</td>
+<td>Generic fifth-column wording; examples include ma, ña, na</td>
+<td>No confirmation of every 20 × 5 pairing as attested; branch scope pending</td>
+</tr>
+<tr class="odd">
+<td>Boundary</td>
+<td>Antaḥ pade; tmanyā illustrates missing antecedent even with adjacency</td>
+<td>Enforce internal boundary plus independent duplication</td>
+</tr>
+<tr class="even">
+<td>Branch isolation</td>
+<td>No separate Kāṇva rule found in IV.163–164</td>
+<td>Do not promote branch 2 or 3 automatically</td>
+</tr>
+<tr class="odd">
+<td>Source-backed words</td>
+<td>Both profiles have rukma; Mādhyandina tmanyā is a negative control</td>
+<td>Retain separate fixture suites</td>
+</tr>
+<tr class="even">
+<td>Registry allocation</td>
+<td>Rule 0 unassigned; 6 not allocated</td>
+<td>Await audited branch and licensing predicate</td>
+</tr>
+</tbody>
+</table>
+<p>Source-backed unaccented word excerpts: <a href="https://titus.uni-frankfurt.de/texte/etcd/ind/aind/ved/yvw/vs/vs012.htm">Mādhyandina 12.1 and 12.25 rukma</a>, <a href="https://vedicheritage.gov.in/samhitas/yajurveda/vajasaneyi-kanva-samhita/vajasaneyi-kanva-samhita-chapter-13/">Kāṇva 13.1 rukma</a> (indexed primary text), <a href="https://vedshala.org/vajasaneyi-samhita/20/45">Mādhyandina 20.45 tmanyā</a> including pada segmentation. The last is a commentary-explicit no-doubling example. Corpus occurrence of a cluster does not attest a written Yama sign or a specific recitation realization. No rule-derived positive annotation is accepted in this update.</p>
+<h3 id="exact-rc1-pre-promotion-manifest">Exact RC1 pre-promotion manifest</h3>
+<p>Three proposed primary streams had incorrect six-bit byte packing; they are corrected below. For N=2, use all twelve data bits MSB first then four zero pad bits. Rule 00 is deliberately unregistered; status 14 appears at Level 11, not 0. A structural failure at Level 9 takes precedence. In a future rule, the two minimal clusters cannot automatically become positives merely by replacing 00: their preceding-vowel/doubling antecedent is absent.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Vector</th>
+<th>Native IDs</th>
+<th>Primary hex</th>
+<th style="text-align: right;">Origin index</th>
+<th>RC1 TLV hex</th>
+<th>Expected and observed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TV-DV3-01</td>
+<td>0,19</td>
+<td>01 30</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 01 03 00 01 02 00 01</td>
+<td>14 L11</td>
+</tr>
+<tr class="even">
+<td>TV-DV3-02</td>
+<td>15,24</td>
+<td>3D 80</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 01 03 0F 01 02 00 01</td>
+<td>14 L11</td>
+</tr>
+<tr class="odd">
+<td>TV-DV3-03</td>
+<td>4,19</td>
+<td>11 30</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 01 03 04 01 02 00 01</td>
+<td>11 L9</td>
+</tr>
+<tr class="even">
+<td>TV-DV3-04</td>
+<td>0,54,19</td>
+<td>03 64 C0</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 01 03 00 02 02 00 01</td>
+<td>11 L9</td>
+</tr>
+<tr class="odd">
+<td>TV-DV3-05</td>
+<td>40,29,0,24,25</td>
+<td>A1 D0 18 64</td>
+<td style="text-align: right;">2</td>
+<td>0B 07 01 03 00 01 02 00 01</td>
+<td>14 L11</td>
+</tr>
+<tr class="even">
+<td>TV-DV3-06</td>
+<td>40,29,0,24,25</td>
+<td>A1 D0 18 64</td>
+<td style="text-align: right;">2</td>
+<td>0B 07 01 03 00 01 03 00 01</td>
+<td>14 L11</td>
+</tr>
+<tr class="odd">
+<td>TV-DV3-07</td>
+<td>15,24,25,19,39,26</td>
+<td>3D 86 53 9D A0</td>
+<td style="text-align: right;">0</td>
+<td>0B 07 01 03 0F 01 02 00 01</td>
+<td>14 L11</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="tests/fixtures/synthetic/dvirvacana_pending.json">synthetic manifest</a> and <a href="tests/fixtures/attested/dvirvacana_pending.json">source-backed candidate manifest</a> contain exact full frames. In the last three, provenance 01 is an attempted derived annotation that fails validation, not a successful published phonetic reading. Seven expected rejections verified, including error level and encoder rejection. Full discovery suite: <strong>25 test methods passed</strong>. No reference/adapter change, no base ID or mask change, no new registry rule, no Khagola change.</p>
+<h3 id="śākala-guard--semantic-test-contract-not-a-new-wire-field">Śākala guard — semantic test contract, not a new wire field</h3>
+<p>Uvaṭa, Shastri 1931 <a href="https://indike.org/pramana/in.vedanga.siksa.pratisakhya.rk.rg%21uvata%2Ashastri1931.3.30">digital commentary segment 3.30</a>, explicitly excludes Yama arising on a spirant-origin stop: <em>na khalu sparśasyoṣmaprakṛteryamāpattiṃ jānīyāt</em>. This is an origin-history condition, not a test of the current numeric stop ID. Do not assume every ūṣman-to-stop substitution shares the same scope without the grammatical derivation.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Proposed semantic test</th>
+<th>Required origin evidence</th>
+<th>Future result if positive Śākala authority otherwise established</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Primary sparśa, e.g. k+n</td>
+<td>Explicit primary-stop derivation</td>
+<td>May pass origin guard; still needs authorized rule/context</td>
+</tr>
+<tr class="even">
+<td>Same surface k+n, spirant-derived</td>
+<td>Explicit derivation from an eligible ūṣman</td>
+<td>11 Level 9 for rule-derived Yama</td>
+</tr>
+<tr class="odd">
+<td>Same surface k+n, unknown origin</td>
+<td>No valid origin assertion</td>
+<td>Preserve ambiguity; 19 Level 12 only if valid blocking TLV5 and all prior levels pass</td>
+</tr>
+</tbody>
+</table>
+<p>Current RC1 has no registered origin-history field or positive Śākala rule. These cannot yet be distinct byte-level conformance vectors, and an unregistered TLV11 still fails 14 before a blocking ambiguity can return 19. No invented flag, provenance change or silent surface inference. A future guard must bind the explicit derivation metadata and audited profile before it is executable.</p>
+<p><strong>Freeze decision:</strong> retain 4 permissions, 1 exclusion, 3 commentary-only and 44 no-assertion rows. Separate Mādhyandina and Kāṇva Dvirvacana rows, no automatic inheritance. Keep Kāṇva Nāsikya and Taittirīya alternate nasalized-ha analysis open. No license grant or release tag.</p>
 </section>
-<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 25,978 bytes</summary><code>b44a3c23a13b5e4b711364f9d5b74a1e76378fe717a5f60d47f43214a9a8520c</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article><article class="card"><small>Executable reference</small><h3>Reference codec &amp; tests</h3><p>VARNA_v0.2_Reference_Codec.md</p><div class="doc-actions"><a href="#reference">Read online</a><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,247 bytes</summary><code>8eda61150901862323b8eb2707f15d0651aec895b7cfb6b887f024dd034ce212</code></details></article><article class="card"><small>Executable reference</small><h3>Script &amp; Vedic adapters</h3><p>VARNA_v0.2_Adapter_Specification.md</p><div class="doc-actions"><a href="#adapters">Read online</a><a href="docs/VARNA_v0.2_Adapter_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 15,278 bytes</summary><code>2eb9616508a76490f848ba60f5858e57c2673bc37cd70e72ce626f658c9b2444</code></details></article><article class="card"><small>Research review</small><h3>Śākhā evidence matrix</h3><p>VARNA_v0.2_Gate1_Evidence_Register.md</p><div class="doc-actions"><a href="#gate1">Read online</a><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 31,484 bytes</summary><code>a44d4618d743615754e0f8bd7e7bc607c4af7ec5249a466ed0b86296dfe23f72</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
+<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 25,978 bytes</summary><code>b44a3c23a13b5e4b711364f9d5b74a1e76378fe717a5f60d47f43214a9a8520c</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article><article class="card"><small>Executable reference</small><h3>Reference codec &amp; tests</h3><p>VARNA_v0.2_Reference_Codec.md</p><div class="doc-actions"><a href="#reference">Read online</a><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,247 bytes</summary><code>8eda61150901862323b8eb2707f15d0651aec895b7cfb6b887f024dd034ce212</code></details></article><article class="card"><small>Executable reference</small><h3>Script &amp; Vedic adapters</h3><p>VARNA_v0.2_Adapter_Specification.md</p><div class="doc-actions"><a href="#adapters">Read online</a><a href="docs/VARNA_v0.2_Adapter_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 15,278 bytes</summary><code>2eb9616508a76490f848ba60f5858e57c2673bc37cd70e72ce626f658c9b2444</code></details></article><article class="card"><small>Research review</small><h3>Śākhā evidence matrix</h3><p>VARNA_v0.2_Gate1_Evidence_Register.md</p><div class="doc-actions"><a href="#gate1">Read online</a><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 40,192 bytes</summary><code>8c789c839a6e52eb8d59d15fe316683e14e87f4705c7e555375c2c1c2bbe24d0</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
 <script>
 (()=>{const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-section]')],rail=document.getElementById('rail'),search=document.getElementById('search'),menu=document.getElementById('mobile'),notice=document.getElementById('notice');document.querySelectorAll('table').forEach(t=>{const d=document.createElement('div');d.className='tablewrap';t.before(d);d.append(t);});document.body.classList.add('ready');function route(){const hash=decodeURIComponent(location.hash.slice(1)); const id=pages.some(x=>x.id===hash)?hash:'overview';pages.forEach(x=>x.hidden=x.id!==id);nav.forEach(x=>x.dataset.section===id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));document.getElementById('crumb').textContent='VARṆA / '+pages.find(x=>x.id===id).dataset.title;window.scrollTo(0,0);rail.classList.remove('open');menu.setAttribute('aria-expanded','false');progress();}function progress(){const range=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(range>0?Math.min(100,scrollY/range*100):0)+'%';}function filter(){const q=search.value.trim().normalize('NFC').toLowerCase();let count=0;nav.forEach(a=>{const p=pages.find(x=>x.id===a.dataset.section);const hit=!q||(a.textContent+' '+p.textContent).normalize('NFC').toLowerCase().includes(q);a.hidden=!hit;if(hit)count++;});document.querySelectorAll('.group').forEach(g=>{g.hidden=![...g.querySelectorAll('a')].some(a=>!a.hidden);if(q){g.querySelector('.links').hidden=false;g.querySelector('button').setAttribute('aria-expanded','true');}});document.getElementById('noresult').hidden=count>0;}document.querySelectorAll('.group-toggle').forEach(b=>b.addEventListener('click',()=>{let open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));b.nextElementSibling.hidden=open;}));search.addEventListener('input',filter);document.getElementById('clear').addEventListener('click',()=>{search.value='';filter();search.focus();});menu.addEventListener('click',()=>{menu.setAttribute('aria-expanded',String(rail.classList.toggle('open')));});nav.forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))route();}));document.getElementById('copy').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#'+pages.find(p=>!p.hidden).id;try{await navigator.clipboard.writeText(url);notice.textContent='Link copied';}catch{prompt('Copy this link:',url);return;}setTimeout(()=>notice.textContent='',2000);});document.getElementById('print').addEventListener('click',()=>window.print());addEventListener('hashchange',route);addEventListener('scroll',progress,{passive:true});route();})();
 </script></body></html>
