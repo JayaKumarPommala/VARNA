@@ -31,7 +31,7 @@ Run `python -m unittest tests.test_codec -v` or `python -m reference --help` wit
 ## Gate 1 — Śākhā evidence matrix
 
 - [Original Sanskrit and commentary audit](docs/VARNA_v0.2_Gate1_Evidence_Register.md) · [52-row JSON register](docs/gate1-evidence.json).
-- 4 explicit permissions, 1 exclusion, 3 commentary-only attestations, 44 no assertions. These are evidence states, not new executable allocations. Gate remains open.
+- 4 explicit permissions, 1 exclusion, 3 commentary-only attestations, 44 no assertions. These are evidence states; all four positive rows now have a restricted executable registry entry, including additive Śaunaka Nāsikya rule 5. Gate remains open. 23 test methods pass.
 - Run `python -m unittest discover -v` for full regression including matrix and profile 128 checks.
 
 ## Static site

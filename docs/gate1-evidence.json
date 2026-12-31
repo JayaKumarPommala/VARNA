@@ -45,6 +45,36 @@
       "text": "Linguistic Issues in Encoding Sanskrit",
       "edition": "Scharf and Hyman, ch.5, printed p.72; secondary interpretive control only",
       "url": "https://marathi.sanskritlibrary.org/Sanskrit/pub/lies_sl.pdf#page=92"
+    },
+    "UV": {
+      "text": "Uvaṭa Ṛgvedaprātiśākhyabhāṣya",
+      "edition": "Mangal Deva Shastri 1931, Pramāṇa digital segments 3.29–3.32; edition mapping by clause, facsimile pending",
+      "url": "https://indike.org/pramana/in.vedanga.siksa.pratisakhya.rk.rg%21uvata%2Ashastri1931.3.29"
+    },
+    "CAW": {
+      "text": "Whitney Atharva-Veda Prātiśākhya",
+      "edition": "I.100 and Caturādhyāyībhāṣya paraphrase; public-domain edition",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/The_Atharva-Veda_Pr%C3%A2ti%C3%A7%C3%A2khya%2C_or_%C3%87%C3%A2unak%C3%AEy%C3%A2_Catur%C3%A2dhy%C3%A2yik%C3%A2_%28IA_jstor-592161%29.pdf"
+    },
+    "CS2": {
+      "text": "Cārāyaṇīya Śikṣā",
+      "edition": "MIU Sanskrit transcription, sections vv.42–43 and 22–27",
+      "url": "https://vedicreserve.miu.edu/shiksha/carayaniya_shiksha.html"
+    },
+    "AL": {
+      "text": "W. S. Allen, Phonetics in Ancient India",
+      "edition": "p.77 n.6, secondary quotation of Tribhāṣyaratna on XXI.14, direct page not confirmed",
+      "url": "https://megalodon.jp/ref/2024-0427-0826-29/lukashevichus.info/knigi/Allen%20WS%20Phonetics%20in%20ancient%20India.pdf#page=86"
+    },
+    "AV1": {
+      "text": "Śaunaka Saṃhitā 1.19.4",
+      "url": "https://indike.org/pramana/in.veda.samhita.atharva%2Asaunaka.1.19.4",
+      "edition": "digital Sanskrit"
+    },
+    "AV2": {
+      "text": "Śaunaka Saṃhitā 9.6.46",
+      "url": "https://indike.org/pramana/in.veda.samhita.atharva%2Asaunaka.9.6.46",
+      "edition": "digital Sanskrit"
     }
   },
   "rows": [
@@ -68,10 +98,10 @@
       "conditioning_environment": "Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved.",
       "ruling_state": "NO_ASSERTION",
       "authority_tier": "none",
-      "primary_locator": "RP VI.1, 8–10 (verse numbering); compare sūtra 6.29 in alternate edition",
+      "primary_locator": "RP VI.8–10; Uvaṭa (Shastri 1931 digital segments 3.29–3.32)",
       "printed_page": null,
-      "verification_status": "collation_pending",
-      "interpretation": "Primary establishes Yama association and spirant-derived stop exception; separate insertion vs modification vs doubled relation remains interpretive. Uvaṭa direct commentary collation pending.",
+      "verification_status": "commentary_text_checked_facsimile_pending",
+      "interpretation": "Uvaṭa explicitly uses four Yama classes rather than twenty substitutes; svān orders classes, sandhi exceptions include spirant-derived stops. Substitution language supports a candidate relation 2, but does not by itself settle a timed surface-mode crosswalk, boundary scope, or origin history. No promotion.",
       "rc1_action": "14 (not registered)"
     },
     {
@@ -81,10 +111,10 @@
       "conditioning_environment": "Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved.",
       "ruling_state": "NO_ASSERTION",
       "authority_tier": "none",
-      "primary_locator": "RP VI.1, 8–10 (verse numbering); compare sūtra 6.29 in alternate edition",
+      "primary_locator": "RP VI.8–10; Uvaṭa (Shastri 1931 digital segments 3.29–3.32)",
       "printed_page": null,
-      "verification_status": "collation_pending",
-      "interpretation": "Primary establishes Yama association and spirant-derived stop exception; separate insertion vs modification vs doubled relation remains interpretive. Uvaṭa direct commentary collation pending.",
+      "verification_status": "commentary_text_checked_facsimile_pending",
+      "interpretation": "Uvaṭa explicitly uses four Yama classes rather than twenty substitutes; svān orders classes, sandhi exceptions include spirant-derived stops. Substitution language supports a candidate relation 2, but does not by itself settle a timed surface-mode crosswalk, boundary scope, or origin history. No promotion.",
       "rc1_action": "14 (not registered)"
     },
     {
@@ -94,10 +124,10 @@
       "conditioning_environment": "Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved.",
       "ruling_state": "NO_ASSERTION",
       "authority_tier": "none",
-      "primary_locator": "RP VI.1, 8–10 (verse numbering); compare sūtra 6.29 in alternate edition",
+      "primary_locator": "RP VI.8–10; Uvaṭa (Shastri 1931 digital segments 3.29–3.32)",
       "printed_page": null,
-      "verification_status": "collation_pending",
-      "interpretation": "Primary establishes Yama association and spirant-derived stop exception; separate insertion vs modification vs doubled relation remains interpretive. Uvaṭa direct commentary collation pending.",
+      "verification_status": "commentary_text_checked_facsimile_pending",
+      "interpretation": "Uvaṭa explicitly uses four Yama classes rather than twenty substitutes; svān orders classes, sandhi exceptions include spirant-derived stops. Substitution language supports a candidate relation 2, but does not by itself settle a timed surface-mode crosswalk, boundary scope, or origin history. No promotion.",
       "rc1_action": "14 (not registered)"
     },
     {
@@ -214,7 +244,7 @@
       "primary_locator": "TP XXI.14",
       "printed_page": "combined p.54",
       "verification_status": "verified_primary",
-      "interpretation": "Insertion between consonants; current rule 2. No automatic extension to ṅ/ñ.",
+      "interpretation": "Insertion between consonants; current rule 2. No automatic extension to ṅ/ñ. Allen p.77 n.6 quotes Tribhāṣyaratna interpreting nasalization of ha; direct facsimile pending. Do not silently equate insertion with modification.",
       "rc1_action": "0 (within registered scope); rule 2"
     },
     {
@@ -315,10 +345,10 @@
       "conditioning_environment": "Post-ha before a nasal stop; exact allowed subset must be established.",
       "ruling_state": "NO_ASSERTION",
       "authority_tier": "none",
-      "primary_locator": null,
+      "primary_locator": "CS vv.42–43 (MIU) and later vv.22–27",
       "printed_page": null,
       "verification_status": "collation_pending",
-      "interpretation": "No branch-specific original rule located in this pass. No inference from neighboring school.",
+      "interpretation": "Cārāyaṇīya subtradition explicitly inserts nāsikya between h and fifth-column nasal. Separate hm airflow prohibition is not an inventory exclusion. Generic Kāṭhaka profile still lacks explicit subtradition binding; no promotion.",
       "rc1_action": "14 (not registered)"
     },
     {
@@ -331,7 +361,7 @@
       "primary_locator": "CS section opening स्पर्शनासिक्यसंयुक्ताः vv.29–31; later section vv.32–37",
       "printed_page": null,
       "verification_status": "collation_pending",
-      "interpretation": "Cārāyaṇīya witness names four classes and internal examples; subtradition and relation crosswalk must be collated before Kāṭhaka-wide inference.",
+      "interpretation": "CS vv.22–23, 29–31 explicitly puts Yama between same-word oral stop and nasal; four named classes. Cārāyaṇīya subtradition evidence, not a rule for all Kāṭhaka.",
       "rc1_action": "14 (not registered)"
     },
     {
@@ -575,11 +605,11 @@
       "conditioning_environment": "Same word; post-ha before nasal; attested ṇ/n/m examples (not universal five-nasal permission)",
       "ruling_state": "EXPLICIT_PERMISSION",
       "authority_tier": "mula_sutra",
-      "primary_locator": "CA I.4.9 = Whitney I.100; Caturādhyāyībhāṣya",
+      "primary_locator": "CA I.4.9 = Whitney I.100; Caturādhyāyībhāṣya; AVŚ 1.19.4, 9.6.46",
       "printed_page": "pp.254–255",
       "verification_status": "verified_primary",
-      "interpretation": "Textually positive; RC1 has not registered a Śaunaka nasikya rule. Separate exact environment test required.",
-      "rc1_action": "14 (not registered)"
+      "interpretation": "Conservative executable subset: ha before ṇ/n/m, same-word adjacency, relation 1; commentary examples verify all three target types, and two words independently occur in extant Saṃhitā. Not blanket permission for ṅ/ñ, no automatic inference.",
+      "rc1_action": "0 within registered scope; rule 5; otherwise 11"
     },
     {
       "profile_id": 11,

@@ -21,7 +21,7 @@ class Gate1Tests(unittest.TestCase):
                 kind=2 if k=='nasikya' else 1
                 relation={'nasikya':1,'yama_insert':1,'yama_modify':2,'yama_dvirvacana':3}[k]
                 origin=46 if kind==2 else 0
-                rid={(4,'nasikya'):2,(4,'yama_insert'):1,(11,'yama_insert'):4}.get((p,k),0)
+                rid={(4,'nasikya'):2,(4,'yama_insert'):1,(11,'yama_insert'):4,(11,'nasikya'):5}.get((p,k),0)
                 if rid: self.assertIn(rid,RULES)
                 doc=Document((origin,19),(Feature(0,tlvs=(nasal_tlv(kind,relation,origin,1,p,rid,1),)),),mode=1 if p==128 else 0,profile=p,source=b'opaque' if p==128 else None)
                 want=0 if rid else 11 if (p,k)==(2,'nasikya') else 14
@@ -41,3 +41,35 @@ class Gate1Tests(unittest.TestCase):
         bad=TLV(11,bytes.fromhex('02 01 2E 01 80'))
         d=Document((46,19),(Feature(0,tlvs=(bad,)),),mode=1,profile=128,source=original)
         self.assertEqual(int(validate(encode_unchecked(d))),16)
+
+    def test_shaunaka_nasikya_rule5(self):
+        # Conservative subset of CA I.4.9 commentary examples;
+        # all 5 nasal targets × 3 relations × 3 provenance values.
+        for n in (4,9,14,19,24):
+            for relation in (1,2,3):
+                for provenance in (0,1,2):
+                    with self.subTest(n=n,relation=relation,provenance=provenance):
+                        t=nasal_tlv(2,relation,46,1,11,5,provenance)
+                        d=Document((46,n),(Feature(0,tlvs=(t,)),),profile=11)
+                        raw=encode_unchecked(d)
+                        want=0 if n in (14,19,24) and relation==1 else 11
+                        self.assertEqual(int(validate(raw)),want)
+                        if want==0: self.assertEqual(decode(raw),d)
+        # Explicit boundary (ID 54) and wrong authority cannot be bypassed.
+        t=nasal_tlv(2,1,46,2,11,5,1)
+        d=Document((46,54,24),(Feature(0,tlvs=(t,)),),profile=11)
+        self.assertEqual(int(validate(encode_unchecked(d))),11)
+        for profile in (3,4,128):
+            t=nasal_tlv(2,1,46,1,profile,5,1)
+            d=Document((46,24),(Feature(0,tlvs=(t,)),),profile=profile,mode=1 if profile==128 else 0,source=b'opaque' if profile==128 else None)
+            self.assertEqual(int(validate(encode_unchecked(d))),14)
+        # Corpus-backed words, not full accented verses; explicit annotation.
+        # AVŚ 1.19.4 brahma; AVŚ 9.6.46 aparāhṇaḥ.
+        manifest=json.loads((Path(__file__).parent/'fixtures/attested/shaunaka_nasikya.json').read_text())
+        for row in manifest['cases']:
+            tokens,idx=tuple(row['tokens']),row['origin_index']
+            t=nasal_tlv(2,1,46,1,11,5,1)
+            d=Document(tokens,(Feature(idx,tlvs=(t,)),),profile=11)
+            raw=encode_unchecked(d)
+            self.assertEqual(int(validate(raw)),0)
+            self.assertEqual(decode(raw),d)

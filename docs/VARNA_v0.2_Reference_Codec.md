@@ -59,8 +59,9 @@ Following nasal IDs 4,9,14,19,24 are tested for every oral stop under provisiona
 | 1 | 4 Taittirīya (XXI.12–13) | oral stop followed by any fifth-column nasal |
 | 2 | 4 Taittirīya (XXI.14) | ha before ṇa, na or ma only |
 | 4 | 11 Śaunakīyā (I.4.8) | adjacent oral-stop/nasal within the same word, represented without boundary token |
+| 5 | 11 Śaunakīyā (I.4.9) | adjacent ha before ṇa, na or ma; conservative commentary-supported subset; preserve known boundaries |
 
-Profile IDs 1 Ṛgveda, 2 Mādhyandina, 3 Kāṇva, 4 Taittirīya and 11 Śaunaka are recognized. For Mādhyandina nāsikya the exclusion returns 11; for Kāṇva absence of that exclusion is not a positive trigger rule, so 14 until audited. Taittirīya tests accept ha before ṇa, na and ma, reject ha before ṅa and ña. They also reject fifth-column origins, non-adjacency and unsupported modified-stop realization. Modified/doubled cases remain pending the profile rule audit. No automatic insertion or cross-school inference.
+Profile IDs 1 Ṛgveda, 2 Mādhyandina, 3 Kāṇva, 4 Taittirīya and 11 Śaunaka are recognized. For Mādhyandina nāsikya the exclusion returns 11; for Kāṇva absence of that exclusion is not a positive trigger rule, so 14 until audited. Taittirīya tests accept ha before ṇa, na and ma, reject ha before ṅa and ña. They also reject fifth-column origins, non-adjacency and unsupported modified-stop realization. Rule 5 is an additive candidate registry entry, not a wire revision; older RC1 rejects it with 14. Modified/doubled cases remain pending the profile rule audit. No automatic insertion or cross-school inference.
 
 Example for ga before na, explicit derivation under Taittirīya: primary [2,19], TLV bytes 0B 07 01 01 02 01 04 01 01. This is the latest layout, not the earlier draft using a following-nasal ID and citation string.
 

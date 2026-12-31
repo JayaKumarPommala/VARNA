@@ -1,6 +1,6 @@
 # Gate 1 — Śākhā-specific Nāsikya and Dvirvacana Yama
 
-**Research register, 2026-12-31 · VARṆA v0.2 RC1.** Complete *coverage of the requested matrix*, not complete manuscript collation. No native ID, Pāṇinian mask, wire allocation, codec, adapter, Khagola format, licensing or release tag changed.
+**Research register, 2026-12-31 · VARṆA v0.2 RC1.** Complete *coverage of the requested matrix*, not complete manuscript collation. No native ID, Pāṇinian mask, wire layout, adapter, Khagola format, licensing or release tag changed.
 
 ## 1. Findings and decision
 
@@ -9,7 +9,7 @@
 - Ṛk VI.8–10 establishes the Yama association; the relation crosswalk to insertion, modified stop, or doubled stop is not settled by that wording alone.
 - Four classes × five stop places produce 20 coordinates. Commentary differences about number and classification are retained. The existing 100 stop/nasal fixtures are synthetic coverage, not 100 attested Vedic passages.
 - The Cārāyaṇīya and Gautamī witnesses sharpen the candidate research but do not license every Kāṭhaka or Sāmaveda branch.
-- **Keep Gate 1 open.** No blanket promotion; no new rule ID or slot-63 allocation.
+- **Keep Gate 1 open.** No blanket promotion and no slot-63 allocation. Rule 5 is a narrowly scoped additive RC1 registry entry.
 
 ## 2. Original Sanskrit and commentary evidence
 
@@ -31,7 +31,7 @@ I.4.8–9 (Whitney I.99–100): **समानपदेऽनुत्तमा�
 
 ### Ṛgveda Prātiśākhya
 
-I.10 inventories Nāsikya, Yama and anusvāra as nasal phenomena. VI.1 gives general conjunct-initial doubling; VI.8: **स्पर्शा यमानननुनासिकाः स्वान् परेषु स्पर्शेष्वनुनासिकेषु**; VI.9 excludes the spirant-derived stop situation. VI.10 continues the phonetic discussion. The digital numbering is paṭala/verse; a different edition uses 6.29 for the latter Yama clause. A stop acquiring a nasal offset and an inserted nasal twin are different analyses of the evidence. The direct Uvaṭa printed commentary for Ṛk remains uncollated, so do not force a relation or a post-ha scope from this source.
+I.10 inventories Nāsikya, Yama and anusvāra as nasal phenomena. VI.1 gives general conjunct-initial doubling; VI.8: **स्पर्शा यमानननुनासिकाः स्वान् परेषु स्पर्शेष्वनुनासिकेषु**; VI.9 excludes the spirant-derived stop situation. VI.10 continues the phonetic discussion. The digital numbering is paṭala/verse; a different edition uses 6.29 for the latter Yama clause. A stop acquiring a nasal offset and an inserted nasal twin are different analyses of the evidence. Direct Uvaṭa digital commentary has now been located (see follow-up below); printed-page facsimile collation still pending.
 
 ### Śikṣā parallels and remaining Sāmaveda texts
 
@@ -57,7 +57,7 @@ Cārāyaṇīya Śikṣā, first section vv.29–31: **स्पर्शना�
 | 12 — Atharvaveda — Paippalāda | ? | ? | ? | ? |
 | 128 — Orthographic archive (no asserted śākhā) | ? | ? | ? | ? |
 
-**52 rows:** 4 explicit permissions, 1 explicit exclusion, 3 commentary-only attestations, 44 no assertions. Three positive rows are executable in RC1; one (Śaunaka Nāsikya) is a new textual positive, awaiting an explicit rule and exact scope. No blanket rule for any unverified profile.
+**52 rows:** 4 explicit permissions, 1 explicit exclusion, 3 commentary-only attestations, 44 no assertions. All four positive rows now have a restricted executable RC1 scope (Śaunaka Nāsikya uses new rule 5). No blanket rule for any unverified profile.
 
 [Full machine-readable register](gate1-evidence.json) — exact conditioning, authority, locator, verification and current decoder action per row.
 
@@ -66,9 +66,9 @@ Cārāyaṇīya Śikṣā, first section vv.29–31: **स्पर्शना�
 | Profile | Rule | State | Locator / scope | Current RC1 |
 |---|---|---|---|---|
 | 1 | nasikya | ? | RP I.10; VP VIII.23 Uvaṭa — Post-ha before a nasal stop; exact allowed subset must be established. | 14 (not registered) |
-| 1 | yama_insert | ? | RP VI.1, 8–10 (verse numbering); compare sūtra 6.29 in alternate edition — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
-| 1 | yama_modify | ? | RP VI.1, 8–10 (verse numbering); compare sūtra 6.29 in alternate edition — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
-| 1 | yama_dvirvacana | ? | RP VI.1, 8–10 (verse numbering); compare sūtra 6.29 in alternate edition — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
+| 1 | yama_insert | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
+| 1 | yama_modify | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
+| 1 | yama_dvirvacana | ? | RP VI.8–10; Uvaṭa digital 3.29–3.32 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 2 | nasikya | X | VP VIII.35; Uvaṭa and Anantabhaṭṭa — Mādhyandina inventory exclusion; all TLV11 kind 2 | 11 |
 | 2 | yama_insert | ? | VP IV.163–164; VIII.24 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 2 | yama_modify | ? | VP IV.163–164; VIII.24 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
@@ -85,7 +85,7 @@ Cārāyaṇīya Śikṣā, first section vv.29–31: **स्पर्शना�
 | 5 | yama_insert | ? | No locator — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 5 | yama_modify | ? | No locator — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 5 | yama_dvirvacana | ? | No locator — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
-| 6 | nasikya | ? | No locator — Post-ha before a nasal stop; exact allowed subset must be established. | 14 (not registered) |
+| 6 | nasikya | ? | CS vv.42–43 and later vv.22–27 — positive narrower Cārāyaṇīya witness; generic profile binding unresolved. | 14 (not registered) |
 | 6 | yama_insert | ? | CS section opening स्पर्शनासिक्यसंयुक्ताः vv.29–31; later section vv.32–37 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 6 | yama_modify | ? | CS section opening स्पर्शनासिक्यसंयुक्ताः vv.29–31; later section vv.32–37 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 6 | yama_dvirvacana | ? | CS section opening स्पर्शनासिक्यसंयुक्ताः vv.29–31; later section vv.32–37 — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
@@ -105,7 +105,7 @@ Cārāyaṇīya Śikṣā, first section vv.29–31: **स्पर्शना�
 | 10 | yama_insert | ? | GS II.1–2; PS introduction — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 10 | yama_modify | ? | GS II.1–2; PS introduction — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 10 | yama_dvirvacana | ? | GS II.1–2; PS introduction — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
-| 11 | nasikya | P | CA I.4.9 = Whitney I.100; Caturādhyāyībhāṣya — Same word; post-ha before nasal; attested ṇ/n/m examples (not universal five-nasal permission) | 14 (not registered) |
+| 11 | nasikya | P | CA I.4.9 = Whitney I.100; Caturādhyāyībhāṣya — Same word; post-ha before nasal; attested ṇ/n/m examples (not universal five-nasal permission) | 0 (within registered scope); rule 5 |
 | 11 | yama_insert | P | CA I.4.8 = Whitney I.99 — Same word; non-fifth stop before fifth-column nasal; numerical correspondence | 0 (within registered scope); rule 4 |
 | 11 | yama_modify | ? | No locator — Non-fifth stop (s=0–24, s mod 5 !=4) before fifth-column nasal; boundary scope unresolved. | 14 (not registered) |
 | 11 | yama_dvirvacana | C | CA I.4.8; Bhārgava-Bhāskara vṛtti and Caturādhyāyībhāṣya — Same word, stop + nasal; commentary examples show doubled-stop spellings with Yama marks supplied by editor | 14 (not registered) |
@@ -128,7 +128,7 @@ Current executable live-vector results remain TV-V2-01=0, both variants of TV-V2
 
 ### Executed Gate 1 regression
 
-The full Python discovery run completed **22 tests successfully**, including all 52 representative profile/rule checks, 100 synthetic stop/nasal combinations, 22 error statuses, and current-wire profile-128 checks. The latter verify exact Archive source recovery and these corrected RC1 cases:
+The full Python discovery run completed **23 tests successfully**, including all 52 representative profile/rule checks, 100 synthetic stop/nasal combinations, 22 error statuses, and current-wire profile-128 checks. The latter verify exact Archive source recovery and these corrected RC1 cases:
 
 | Case | Current bytes / structure | Expected and observed status |
 |---|---|---:|
@@ -138,14 +138,14 @@ The full Python discovery run completed **22 tests successfully**, including all
 | Archive derived Nāsikya, unregistered authority | 0B 08 02 01 2E 01 80 01 00 01 | 14 |
 | Incomplete authority ULEB128 | 0B 05 02 01 2E 01 80 | 16 |
 
-These are synthetic full-frame test constructions, not Vedic source occurrences. The reference codec and adapters remain byte-identical to commit 4b88318.
+These are synthetic full-frame test constructions, not Vedic source occurrences. The adapter remains byte-identical to commit 4b88318; the codec differs only by additive registry rule 5. The native core and wire layout are unchanged.
 
 ## 5. Remaining finite closure checks
 
 1. Obtain direct printed-page collation for VP IV.163–164 and VIII.23–35 in both commentaries; locate an affirmative Kāṇva post-ha rule or leave unresolved.
 2. Collate Uvaṭa on RP I.10 and VI.8–10 against a stable sūtra-numbered edition and Śākala/Śaiśirīya scope; do not conflate inventory and environment.
 3. Read Tribhāṣyaratna on TP XXI.12–14 itself; verify whether any independent doubling rule authorizes relation 3.
-4. Pin CA exact post-ha subset, same-word condition, commentary variants and true corpus examples before adding a rule ID; determine whether mode 3 represents a different analysis or surface unit.
+4. CA narrow rule 5 is implemented; determine whether other nasal targets or mode 3 are independently attested. Adjacency assumes input preserves known pada boundaries.
 5. Locate independent phonetic witnesses for each remaining branch, and edit the evidence row only when supported. No inference from proximity or silence.
 6. Keep pitch, slot 63, script/edition mappings and independent compiled-codec freeze gates open.
 
@@ -162,3 +162,29 @@ These are synthetic full-frame test constructions, not Vedic source occurrences.
 - [SL: Linguistic Issues in Encoding Sanskrit](https://marathi.sanskritlibrary.org/Sanskrit/pub/lies_sl.pdf#page=92) — Scharf and Hyman, ch.5, printed p.72; secondary interpretive control only.
 
 All accessible witnesses above were checked at targeted relevant passages. This is not a claim to have inspected every Śikṣā manuscript or all commentaries in existence. Digital OCR, edition grouping and exact printed pagination remain limitations.
+
+## 7. Follow-up audit — Uvaṭa, Śaunaka and Cārāyaṇīya
+
+### Uvaṭa: four names versus twenty conditioned origins
+
+Mangal Deva Shastri 1931, [digital commentary segment 3.29](https://indike.org/pramana/in.vedanga.siksa.pratisakhya.rk.rg%21uvata%2Ashastri1931.3.29) (clause corresponding to RP VI.8 / sūtra 6.29, not chapter 3 of the mūla): **चतुर्णामेव यमानाम्**. Uvaṭa explains that without the restrictive *svān* the twenty origins could imply twenty substitutes; he rejects that implication and orders the four classes by the first four columns. Segment [3.30](https://indike.org/pramana/in.vedanga.siksa.pratisakhya.rk.rg%21uvata%2Ashastri1931.3.30) explicitly excludes a spirant-derived stop, while [3.32](https://indike.org/pramana/in.vedanga.siksa.pratisakhya.rk.rg%21uvata%2Ashastri1931.3.32) describes the Yama as similar to its origin. This confirms the distinction between traditional class count and 20 origin-conditioned coordinates. It is not permission for all 100 origin/nasal pairs in the Śākala school: origin derivation history is not represented by the bare IDs. Do not equate the commentary's substitution vocabulary to an acoustically discrete segment or activate relation 2 without a separate rule. Printed page and Śākala/Śaiśirīya crosswalk remain open.
+
+### Śaunaka: scoped executable Nāsikya
+
+Whitney I.100 Caturādhyāyībhāṣya paraphrase (original transliterated Sanskrit): *hakārāt nāsikyena samānāpade vyavadhānam bhavati*. Commentary examples include aparāhṇa, vihnute and brahma. The latter two nasal classes are represented by n and m, the first by ṇ. The words **ब्रह्म** at [AVŚ 1.19.4](https://indike.org/pramana/in.veda.samhita.atharva%2Asaunaka.1.19.4) and **अपराह्णः** at [AVŚ 9.6.46](https://indike.org/pramana/in.veda.samhita.atharva%2Asaunaka.9.6.46) independently occur in the Saṃhitā. The source locates the clusters, not independently written Nāsikya glyphs; these fixtures attach a rule-derived feature and omit the rest of the accented verse. The n example is commentary attestation, not claimed extant corpus occurrence.
+
+Additive rule 5: authority 11, kind 2, relation 1, origin ha=46, delta=1, following nasal IDs 14,19,24, provenance 0/1/2. A delta that crosses an explicit boundary token is not permitted. No silent automatic injection; when source pada boundaries are unknown, no claim of same-word inference from raw bytes. Prior RC1 rejects the unfamiliar rule with status 14; updated RC1 accepts it without wire changes. The exact TLV for ha before ma is **0B 07 02 01 2E 01 0B 05 01**.
+
+Tested: 45 nasal × relation × provenance cases (9 accepted, 36 rejected), one explicit-boundary rejection, three authority rejections, two [source-backed word annotations](../tests/fixtures/attested/shaunaka_nasikya.json) round-tripped; 23 total test methods passed including existing 100 Yama cases and 22 error statuses.
+
+### Cārāyaṇīya: positive narrower witness, not missing phonetics
+
+MIU [Cārāyaṇīya Śikṣā](https://vedicreserve.miu.edu/shiksha/carayaniya_shiksha.html) earlier section vv.42–43: **हकारः पञ्चमैर्यत्र संयुजेत यथा विधि । तयोर्मध्ये तु नासिक्यम्**. Later section vv.22–27 also specifies intervening Nāsikya (brahma example). The text separately forbids nasal expulsion in a hm conjunction in later v.23 (earlier v.43 has a variant reading), so a prohibition of nasal airflow on the ha itself must not be conflated with a ban on the intervening phenomenon. Earlier vv.22–23 and 29–31 independently establish same-word Yama and four classes. This is affirmative evidence for the named Cārāyaṇīya witness, but profile 6 is generic Kāṭhaka; subtradition identity must be explicitly established before any rule allocation. No inference to Maitrāyaṇī or Kapiṣṭhala.
+
+### Taittirīya: commentary signals different nasal analysis
+
+Allen, [Phonetics in Ancient India, p.77 n.6](https://megalodon.jp/ref/2024-0427-0826-29/lukashevichus.info/knigi/Allen%20WS%20Phonetics%20in%20ancient%20India.pdf#page=86), transmits the Tribhāṣyaratna explanation of XXI.14: *sānunāśikyo hakāraḥ syād ity arthaḥ*. The quotation supports an analysis as nasalized ha, not merely insertion of another independent sound. This is a secondary quotation of original Sanskrit; direct XXI.14 facsimile and independent Vaidikābharaṇa remain to be collated. It does not establish Dvirvacana Yama. Keep rule 2 unchanged; record the alternate analysis rather than silently reinterpret it. No additional mode-2 or mode-3 rule activated.
+
+### Residual evidence limits
+
+Whitney I.100 also notes that the Ṛk and Vājasaneyi descriptions do not supply an occurrence rule for Nāsikya. This supports keeping Kāṇva status 14, not an exclusion. Targeted independent searches for Maitrāyaṇī, Kāṭhaka/Kapiṣṭhala, Kauthuma/Rāṇāyanīya/Jaiminīya and Paippalāda yielded the narrower Cārāyaṇīya witness above but no additional independently scoped executable branch rules. The prior Gautamī evidence is retained. Gate 1 remains open; do not equate lack of an accessible witness with absence from a tradition.

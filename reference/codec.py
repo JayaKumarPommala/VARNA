@@ -32,7 +32,7 @@ VOWELS=set(range(25,39))
 LONG_PAIRED={26,28,30,32,34}
 PROFILE_IDS={1,2,3,4,11,128} # 128: unresolved school, adapter archive only
 # Registry scoped to directly inspected clauses; no general acoustic claims.
-RULES={1:(4,1,{1},NAPS),2:(4,2,{1},{14,19,24}),4:(11,1,{1},NAPS)}
+RULES={1:(4,1,{1},NAPS),2:(4,2,{1},{14,19,24}),4:(11,1,{1},NAPS),5:(11,2,{1},{14,19,24})}
 @dataclass(frozen=True)
 class Limits:
     tokens:int=1_000_000

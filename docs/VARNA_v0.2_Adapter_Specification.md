@@ -16,7 +16,7 @@ Plain target text alone cannot reconstruct another script's exact spelling or re
 
 The standard-library-only module [reference/adapters.py](../reference/adapters.py) works directly with numeric IDs. ITRANS, SLP1, IPA and Unicode are boundary representations, not intermediate requirements. The encoder uses existing Archive mode with exact original source bytes, source maps for opaque ID 57, and feature records including ambiguity TLV 5.
 
-New provisional profile 128 = **orthographic archive, śākhā unspecified**. It is accepted only for a top-level Archive, never as a positive school rule or Compute/Interchange profile. This is the only change to the numeric codec's registry; the 52-byte header, native IDs and feature wire layout are unchanged. Old RC1 archives and fixtures are still valid. Earlier decoders that do not know profile 128 must reject it; this is not a claim of universal backward compatibility for new archives.
+New provisional profile 128 = **orthographic archive, śākhā unspecified**. It is accepted only for a top-level Archive, never as a positive school rule or Compute/Interchange profile. This was the adapter-stage change to the numeric codec's registry; the 52-byte header, native IDs and feature wire layout are unchanged. Old RC1 archives and fixtures are still valid. Earlier decoders that do not know profile 128 must reject it; this is not a claim of universal backward compatibility for new archives.
 
 The outer UTF-8 JSON adapter bundle contains revision adapter-rc1, format name, explicit notation, Unicode database version, base64-encoded original VARṆA Archive container, and SHA-256 of the container. On loading, the adapter verifies the digest, validates the inner container, and re-ingests the raw source under the pinned format and notation, checking byte-identical container reconstruction. A differing Unicode database or unsupported revision fails rather than silently substituting a renderer. No external dependency, delta compression, or automatic source-format detection. Archive payload includes original bytes even for canonical spellings. Default adapter caps are provisional (1 MB source, 4096 opaque spans).
 
@@ -144,4 +144,6 @@ Freeze gates remain in the recommended order:
 
 No tag or license grant. License remains unconfirmed at the owner's explicit direction. Khagola's code and astronomical wire format remain untouched.
 
-**Gate 1 evidence update:** [Śākhā-specific Nāsikya and Dvirvacana Yama matrix](VARNA_v0.2_Gate1_Evidence_Register.md) tracks 52 separate profile/rule rows and explicitly distinguishes scholarly evidence from the unchanged RC1 executable registry. No profile 128 wire change or inferred Kāṇva permission.
+**Gate 1 evidence update:** [Śākhā-specific Nāsikya and Dvirvacana Yama matrix](VARNA_v0.2_Gate1_Evidence_Register.md) tracks 52 separate profile/rule rows and explicitly distinguishes scholarly evidence from the RC1 executable registry (additive Śaunaka Nāsikya rule 5; no wire changes). No profile 128 wire change or inferred Kāṇva permission.
+
+**Gate 1 follow-up:** Uvaṭa direct digital commentary distinguishes four Yama classes from twenty conditioned origins. The restricted Śaunaka Nāsikya rule 5 is executable; all remaining unsupported relations fail closed. See the [evidence matrix](VARNA_v0.2_Gate1_Evidence_Register.md).

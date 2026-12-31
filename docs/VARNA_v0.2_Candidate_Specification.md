@@ -189,4 +189,6 @@ Historical pre-codec checks: five packing assertions, twenty unique source-stop 
 
 **Adapter RC1:** see [Script and transliteration adapters](VARNA_v0.2_Adapter_Specification.md) for the exact source recovery/strict projection distinction, explicit accent conventions, executed 25-format matrix, TV-V2-01–06 cross-check, and remaining release gates.
 
-**Gate 1 evidence update:** [Śākhā-specific Nāsikya and Dvirvacana Yama matrix](VARNA_v0.2_Gate1_Evidence_Register.md) tracks 52 separate profile/rule rows and explicitly distinguishes scholarly evidence from the unchanged RC1 executable registry. No profile 128 wire change or inferred Kāṇva permission.
+**Gate 1 evidence update:** [Śākhā-specific Nāsikya and Dvirvacana Yama matrix](VARNA_v0.2_Gate1_Evidence_Register.md) tracks 52 separate profile/rule rows and explicitly distinguishes scholarly evidence from the RC1 executable registry (additive Śaunaka Nāsikya rule 5; no wire changes). No profile 128 wire change or inferred Kāṇva permission.
+
+**Gate 1 follow-up:** Uvaṭa direct digital commentary distinguishes four Yama classes from twenty conditioned origins. The restricted Śaunaka Nāsikya rule 5 is executable; all remaining unsupported relations fail closed. See the [evidence matrix](VARNA_v0.2_Gate1_Evidence_Register.md).
