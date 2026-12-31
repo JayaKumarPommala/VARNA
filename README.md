@@ -46,6 +46,11 @@ Run `python -m unittest tests.test_codec -v` or `python -m reference --help` wit
 - [Differential results](compiled/rc2-conformance.json) · [source-backed corpus checks](compiled/rc2-corpus-results.json). All base IDs, Pāṇinian masks, and Khagola unchanged.
 - Run `python -m compiled.check` and `python -m compiled.corpus_check /path/to/libvarna.so` (optional second argument: external corpus JSON).
 
+## RC2 corpus resolution audit
+
+- [Exhaustive 18,709-position audit](docs/VARNA_v0.2_Corpus_Resolution_Audit.md) · [machine-readable results and position ledger](integration/corpus-audit/results.json).
+- 16,810 structural positions classified; 1,899 phonetic/notation cases remain fail-closed. All original barriers now have exact glyph lookup. Native IDs and archive frames are unchanged; 38 false inherent-a postings are suppressed in the audited search projection.
+
 ## RC2 engine integration
 
 - [Master TLV registry and engine integration](docs/VARNA_v0.2_Engine_Integration.md) · [machine-readable registry](docs/rc2-registry.json).

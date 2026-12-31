@@ -50,3 +50,7 @@ Run from repository root: python -m unittest discover -v; python -m compiled.che
 - All seven integration test methods executed with both pinned upstream implementations available; 26 pre-existing unit methods pass.
 - Native core and adapter files SHA-256 verified unchanged; no new code point or mask, no wire-version bump.
 - Four scholarly gates remain fail-closed: Kāṇva Nāsikya, Dvirvacana Rule 06, school-specific pitch, permanent materialized slot-63 mapping. The license remains unconfirmed. This is downstream-ready development integration, not a frozen release.
+
+### Corpus resolution follow-up
+
+See [the complete corpus resolution audit](VARNA_v0.2_Corpus_Resolution_Audit.md) for the additive exact-source marker index and all 18,709 barrier positions. Native phrase-search semantics remain strict; the additive projection guard removes 38 false inherent-a postings without rewriting RC2 frames.

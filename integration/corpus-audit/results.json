@@ -1,0 +1,1729 @@
+{
+  "baseline_commit": "44ca05c8b91fc1811545213e51e7a65b9fbf11f1",
+  "corpus_sha256": "edc968729f4598d9f3f290032eb2c020cca023c4f78bc080086b7ad47edf1a94",
+  "length_prefixed_recovered_sources_sha256": "1c3b3e50216ac116bb24fd388c01a06a108606cf8f1c4524fc3255ed2c4a06ca",
+  "works": 108,
+  "records": 8328,
+  "tokens": 1313523,
+  "indexed": 1294814,
+  "effective_indexed": 1294776,
+  "blocked": 18709,
+  "projection_guards": 38,
+  "records_without_unresolved_phonetic_barriers": 7539,
+  "phonetic_full_records": 286,
+  "structural_resolved": 16810,
+  "phonetic_unresolved": 1899,
+  "combined_known_roles": 1311586,
+  "exact_marker_postings": 18709,
+  "distinct_raw_spans": 39,
+  "buckets": {
+    "U-01": 16810,
+    "U-02": 647,
+    "U-03": 1252,
+    "U-04": 0
+  },
+  "reasons": {
+    "R01": {
+      "bucket": "U-01",
+      "state": "resolved_structural",
+      "description": "Danda-delimited printed numeric reference",
+      "count": 14584
+    },
+    "R02": {
+      "bucket": "U-01",
+      "state": "resolved_structural",
+      "description": "Brihadaranyaka printed reference abbreviation and number",
+      "count": 1486
+    },
+    "R03": {
+      "bucket": "U-01",
+      "state": "resolved_structural",
+      "description": "Explicit punctuation glyph; no phonetic or boundary removal",
+      "count": 306
+    },
+    "R04": {
+      "bucket": "U-01",
+      "state": "resolved_structural",
+      "description": "Explicit ASCII double-period divider",
+      "count": 432
+    },
+    "R05": {
+      "bucket": "U-01",
+      "state": "resolved_structural",
+      "description": "Zero-width non-joiner after virama before a recognized consonant; shaping only",
+      "count": 2
+    },
+    "R06": {
+      "bucket": "U-02",
+      "state": "unresolved_phonetic",
+      "description": "Number outside verified reference pattern; duration, chant or numbering uncertain",
+      "count": 290
+    },
+    "R07": {
+      "bucket": "U-02",
+      "state": "unresolved_phonetic",
+      "description": "Vedic nasalization sign; school-specific realization not assigned",
+      "count": 357
+    },
+    "R08": {
+      "bucket": "U-03",
+      "state": "unresolved_phonetic",
+      "description": "Om sign: exact orthographic identity, no unique recitation expansion asserted",
+      "count": 862
+    },
+    "R09": {
+      "bucket": "U-03",
+      "state": "unresolved_phonetic",
+      "description": "RRA or unattached/disputed vowel sign; no correction of source",
+      "count": 125
+    },
+    "R10": {
+      "bucket": "U-03",
+      "state": "unresolved_phonetic",
+      "description": "Full stop or colon outside verified divider/reference context; function uncertain",
+      "count": 265
+    },
+    "R11": {
+      "bucket": "U-03",
+      "state": "unresolved_phonetic",
+      "description": "Other unsupported or ambiguous source",
+      "count": 0
+    },
+    "R12": {
+      "bucket": "U-04",
+      "state": "unresolved_phonetic",
+      "description": "Extended slot 63 without permanent resolution",
+      "count": 0
+    }
+  },
+  "forms": [
+    {
+      "hex": "28",
+      "glyph": "(",
+      "unicode": [
+        "U+0028"
+      ],
+      "names": [
+        "LEFT PARENTHESIS"
+      ],
+      "count": 8
+    },
+    {
+      "hex": "29",
+      "glyph": ")",
+      "unicode": [
+        "U+0029"
+      ],
+      "names": [
+        "RIGHT PARENTHESIS"
+      ],
+      "count": 8
+    },
+    {
+      "hex": "2c",
+      "glyph": ",",
+      "unicode": [
+        "U+002C"
+      ],
+      "names": [
+        "COMMA"
+      ],
+      "count": 479
+    },
+    {
+      "hex": "2d",
+      "glyph": "-",
+      "unicode": [
+        "U+002D"
+      ],
+      "names": [
+        "HYPHEN-MINUS"
+      ],
+      "count": 203
+    },
+    {
+      "hex": "2e",
+      "glyph": ".",
+      "unicode": [
+        "U+002E"
+      ],
+      "names": [
+        "FULL STOP"
+      ],
+      "count": 1834
+    },
+    {
+      "hex": "30",
+      "glyph": "0",
+      "unicode": [
+        "U+0030"
+      ],
+      "names": [
+        "DIGIT ZERO"
+      ],
+      "count": 48
+    },
+    {
+      "hex": "31",
+      "glyph": "1",
+      "unicode": [
+        "U+0031"
+      ],
+      "names": [
+        "DIGIT ONE"
+      ],
+      "count": 165
+    },
+    {
+      "hex": "32",
+      "glyph": "2",
+      "unicode": [
+        "U+0032"
+      ],
+      "names": [
+        "DIGIT TWO"
+      ],
+      "count": 120
+    },
+    {
+      "hex": "33",
+      "glyph": "3",
+      "unicode": [
+        "U+0033"
+      ],
+      "names": [
+        "DIGIT THREE"
+      ],
+      "count": 106
+    },
+    {
+      "hex": "34",
+      "glyph": "4",
+      "unicode": [
+        "U+0034"
+      ],
+      "names": [
+        "DIGIT FOUR"
+      ],
+      "count": 102
+    },
+    {
+      "hex": "35",
+      "glyph": "5",
+      "unicode": [
+        "U+0035"
+      ],
+      "names": [
+        "DIGIT FIVE"
+      ],
+      "count": 86
+    },
+    {
+      "hex": "36",
+      "glyph": "6",
+      "unicode": [
+        "U+0036"
+      ],
+      "names": [
+        "DIGIT SIX"
+      ],
+      "count": 62
+    },
+    {
+      "hex": "37",
+      "glyph": "7",
+      "unicode": [
+        "U+0037"
+      ],
+      "names": [
+        "DIGIT SEVEN"
+      ],
+      "count": 62
+    },
+    {
+      "hex": "38",
+      "glyph": "8",
+      "unicode": [
+        "U+0038"
+      ],
+      "names": [
+        "DIGIT EIGHT"
+      ],
+      "count": 61
+    },
+    {
+      "hex": "39",
+      "glyph": "9",
+      "unicode": [
+        "U+0039"
+      ],
+      "names": [
+        "DIGIT NINE"
+      ],
+      "count": 54
+    },
+    {
+      "hex": "3a",
+      "glyph": ":",
+      "unicode": [
+        "U+003A"
+      ],
+      "names": [
+        "COLON"
+      ],
+      "count": 40
+    },
+    {
+      "hex": "5b",
+      "glyph": "[",
+      "unicode": [
+        "U+005B"
+      ],
+      "names": [
+        "LEFT SQUARE BRACKET"
+      ],
+      "count": 9
+    },
+    {
+      "hex": "5d",
+      "glyph": "]",
+      "unicode": [
+        "U+005D"
+      ],
+      "names": [
+        "RIGHT SQUARE BRACKET"
+      ],
+      "count": 9
+    },
+    {
+      "hex": "7c",
+      "glyph": "|",
+      "unicode": [
+        "U+007C"
+      ],
+      "names": [
+        "VERTICAL LINE"
+      ],
+      "count": 18
+    },
+    {
+      "hex": "e0a481",
+      "glyph": "ँ",
+      "unicode": [
+        "U+0901"
+      ],
+      "names": [
+        "DEVANAGARI SIGN CANDRABINDU"
+      ],
+      "count": 1
+    },
+    {
+      "hex": "e0a4b1",
+      "glyph": "ऱ",
+      "unicode": [
+        "U+0931"
+      ],
+      "names": [
+        "DEVANAGARI LETTER RRA"
+      ],
+      "count": 43
+    },
+    {
+      "hex": "e0a4b1e0a58d",
+      "glyph": "ऱ्",
+      "unicode": [
+        "U+0931",
+        "U+094D"
+      ],
+      "names": [
+        "DEVANAGARI LETTER RRA",
+        "DEVANAGARI SIGN VIRAMA"
+      ],
+      "count": 2
+    },
+    {
+      "hex": "e0a583",
+      "glyph": "ृ",
+      "unicode": [
+        "U+0943"
+      ],
+      "names": [
+        "DEVANAGARI VOWEL SIGN VOCALIC R"
+      ],
+      "count": 42
+    },
+    {
+      "hex": "e0a586",
+      "glyph": "ॆ",
+      "unicode": [
+        "U+0946"
+      ],
+      "names": [
+        "DEVANAGARI VOWEL SIGN SHORT E"
+      ],
+      "count": 1
+    },
+    {
+      "hex": "e0a58a",
+      "glyph": "ॊ",
+      "unicode": [
+        "U+094A"
+      ],
+      "names": [
+        "DEVANAGARI VOWEL SIGN SHORT O"
+      ],
+      "count": 37
+    },
+    {
+      "hex": "e0a590",
+      "glyph": "ॐ",
+      "unicode": [
+        "U+0950"
+      ],
+      "names": [
+        "DEVANAGARI OM"
+      ],
+      "count": 862
+    },
+    {
+      "hex": "e0a5a6",
+      "glyph": "०",
+      "unicode": [
+        "U+0966"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT ZERO"
+      ],
+      "count": 654
+    },
+    {
+      "hex": "e0a5a7",
+      "glyph": "१",
+      "unicode": [
+        "U+0967"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT ONE"
+      ],
+      "count": 3193
+    },
+    {
+      "hex": "e0a5a8",
+      "glyph": "२",
+      "unicode": [
+        "U+0968"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT TWO"
+      ],
+      "count": 2047
+    },
+    {
+      "hex": "e0a5a9",
+      "glyph": "३",
+      "unicode": [
+        "U+0969"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT THREE"
+      ],
+      "count": 1841
+    },
+    {
+      "hex": "e0a5aa",
+      "glyph": "४",
+      "unicode": [
+        "U+096A"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT FOUR"
+      ],
+      "count": 1445
+    },
+    {
+      "hex": "e0a5ab",
+      "glyph": "५",
+      "unicode": [
+        "U+096B"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT FIVE"
+      ],
+      "count": 1187
+    },
+    {
+      "hex": "e0a5ac",
+      "glyph": "६",
+      "unicode": [
+        "U+096C"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT SIX"
+      ],
+      "count": 1061
+    },
+    {
+      "hex": "e0a5ad",
+      "glyph": "७",
+      "unicode": [
+        "U+096D"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT SEVEN"
+      ],
+      "count": 938
+    },
+    {
+      "hex": "e0a5ae",
+      "glyph": "८",
+      "unicode": [
+        "U+096E"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT EIGHT"
+      ],
+      "count": 766
+    },
+    {
+      "hex": "e0a5af",
+      "glyph": "९",
+      "unicode": [
+        "U+096F"
+      ],
+      "names": [
+        "DEVANAGARI DIGIT NINE"
+      ],
+      "count": 745
+    },
+    {
+      "hex": "e2808c",
+      "glyph": "‌",
+      "unicode": [
+        "U+200C"
+      ],
+      "names": [
+        "ZERO WIDTH NON-JOINER"
+      ],
+      "count": 2
+    },
+    {
+      "hex": "e28094",
+      "glyph": "—",
+      "unicode": [
+        "U+2014"
+      ],
+      "names": [
+        "EM DASH"
+      ],
+      "count": 12
+    },
+    {
+      "hex": "eaa3b3",
+      "glyph": "ꣳ",
+      "unicode": [
+        "U+A8F3"
+      ],
+      "names": [
+        "DEVANAGARI SIGN CANDRABINDU VIRAMA"
+      ],
+      "count": 356
+    }
+  ],
+  "work_breakdown": [
+    {
+      "work_index": 0,
+      "slug": "isha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/isha/",
+      "records": 18,
+      "reasons": {
+        "R01": 27,
+        "R03": 2,
+        "R08": 2
+      }
+    },
+    {
+      "work_index": 1,
+      "slug": "kena",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/kena/",
+      "records": 35,
+      "reasons": {
+        "R01": 38,
+        "R03": 2,
+        "R06": 2,
+        "R08": 1
+      }
+    },
+    {
+      "work_index": 2,
+      "slug": "katha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/katha/",
+      "records": 120,
+      "reasons": {
+        "R01": 186,
+        "R03": 11,
+        "R08": 2
+      }
+    },
+    {
+      "work_index": 3,
+      "slug": "prashna",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/prashna/",
+      "records": 67,
+      "reasons": {
+        "R01": 82,
+        "R08": 1
+      }
+    },
+    {
+      "work_index": 4,
+      "slug": "mundaka",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/mundaka/",
+      "records": 64,
+      "reasons": {
+        "R01": 330,
+        "R03": 8,
+        "R08": 1
+      }
+    },
+    {
+      "work_index": 5,
+      "slug": "mandukya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/mandukya/",
+      "records": 12,
+      "reasons": {
+        "R01": 15,
+        "R07": 1,
+        "R08": 1
+      }
+    },
+    {
+      "work_index": 6,
+      "slug": "taittiriya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/taittiriya/",
+      "records": 31,
+      "reasons": {
+        "R01": 46,
+        "R06": 12,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 7,
+      "slug": "aitareya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/aitareya/",
+      "records": 33,
+      "reasons": {
+        "R01": 38,
+        "R06": 1
+      }
+    },
+    {
+      "work_index": 8,
+      "slug": "chandogya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/chandogya/",
+      "records": 631,
+      "reasons": {
+        "R01": 658,
+        "R03": 1,
+        "R06": 98,
+        "R07": 326,
+        "R08": 1
+      }
+    },
+    {
+      "work_index": 9,
+      "slug": "brihadaranyaka",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/brihadaranyaka/",
+      "records": 442,
+      "reasons": {
+        "R01": 1160,
+        "R02": 1486,
+        "R03": 21,
+        "R06": 21,
+        "R10": 7
+      }
+    },
+    {
+      "work_index": 10,
+      "slug": "brahma",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/brahma/",
+      "records": 6,
+      "reasons": {
+        "R01": 4,
+        "R08": 1,
+        "R10": 1
+      }
+    },
+    {
+      "work_index": 11,
+      "slug": "kaivalya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/kaivalya/",
+      "records": 31,
+      "reasons": {
+        "R01": 43,
+        "R03": 4,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 12,
+      "slug": "jabala",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/jabala/",
+      "records": 15,
+      "reasons": {
+        "R01": 15,
+        "R03": 1,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 13,
+      "slug": "shvetashvatara",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/shvetashvatara/",
+      "records": 113,
+      "reasons": {
+        "R01": 172,
+        "R08": 1,
+        "R09": 2
+      }
+    },
+    {
+      "work_index": 14,
+      "slug": "hamsa",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/hamsa/",
+      "records": 24,
+      "reasons": {
+        "R01": 33,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 15,
+      "slug": "aruneya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/aruneya/",
+      "records": 8,
+      "reasons": {
+        "R01": 5,
+        "R06": 2,
+        "R08": 8,
+        "R09": 1
+      }
+    },
+    {
+      "work_index": 16,
+      "slug": "garbha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/garbha/",
+      "records": 9,
+      "reasons": {
+        "R01": 4,
+        "R03": 7,
+        "R08": 5,
+        "R09": 1
+      }
+    },
+    {
+      "work_index": 17,
+      "slug": "narayana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/narayana/",
+      "records": 6,
+      "reasons": {
+        "R01": 7,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 18,
+      "slug": "paramahamsa",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/paramahamsa/",
+      "records": 7,
+      "reasons": {
+        "R01": 4,
+        "R08": 4,
+        "R09": 5
+      }
+    },
+    {
+      "work_index": 19,
+      "slug": "amritabindu",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/amritabindu/",
+      "records": 24,
+      "reasons": {
+        "R01": 35,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 20,
+      "slug": "amritanada",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/amritanada/",
+      "records": 42,
+      "reasons": {
+        "R01": 69,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 21,
+      "slug": "atharvashiras",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/atharvashiras/",
+      "records": 43,
+      "reasons": {
+        "R01": 62,
+        "R03": 5,
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 22,
+      "slug": "atharvashikha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/atharvashikha/",
+      "records": 5,
+      "reasons": {
+        "R01": 3,
+        "R07": 2,
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 23,
+      "slug": "maitrayani",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/maitrayani/",
+      "records": 104,
+      "reasons": {
+        "R01": 139,
+        "R03": 12,
+        "R06": 23,
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 24,
+      "slug": "kaushitaki-brahmana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/kaushitaki-brahmana/",
+      "records": 57,
+      "reasons": {
+        "R01": 68,
+        "R03": 6,
+        "R06": 2,
+        "R08": 4,
+        "R09": 14
+      }
+    },
+    {
+      "work_index": 25,
+      "slug": "brihajjabala",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/brihajjabala/",
+      "records": 155,
+      "reasons": {
+        "R01": 210,
+        "R07": 2,
+        "R08": 8,
+        "R09": 1
+      }
+    },
+    {
+      "work_index": 26,
+      "slug": "nrisimha-tapani",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/nrisimha-tapani/",
+      "records": 125,
+      "reasons": {
+        "R01": 175,
+        "R03": 49,
+        "R04": 372,
+        "R08": 15,
+        "R09": 3,
+        "R10": 62
+      }
+    },
+    {
+      "work_index": 27,
+      "slug": "kalagnirudra",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/kalagnirudra/",
+      "records": 13,
+      "reasons": {
+        "R01": 11,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 28,
+      "slug": "maitreyi",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/maitreyi/",
+      "records": 80,
+      "reasons": {
+        "R01": 117,
+        "R08": 5,
+        "R09": 1
+      }
+    },
+    {
+      "work_index": 29,
+      "slug": "subala",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/subala/",
+      "records": 86,
+      "reasons": {
+        "R01": 80,
+        "R08": 7,
+        "R09": 1
+      }
+    },
+    {
+      "work_index": 30,
+      "slug": "kshurika",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/kshurika/",
+      "records": 28,
+      "reasons": {
+        "R01": 41,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 31,
+      "slug": "mantrika",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/mantrika/",
+      "records": 22,
+      "reasons": {
+        "R01": 29,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 32,
+      "slug": "sarvasara",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/sarvasara/",
+      "records": 24,
+      "reasons": {
+        "R01": 33,
+        "R03": 1,
+        "R08": 4,
+        "R09": 5
+      }
+    },
+    {
+      "work_index": 33,
+      "slug": "niralamba",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/niralamba/",
+      "records": 44,
+      "reasons": {
+        "R01": 67,
+        "R03": 5,
+        "R06": 4,
+        "R08": 5,
+        "R09": 1
+      }
+    },
+    {
+      "work_index": 34,
+      "slug": "shuka-rahasya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/shuka-rahasya/",
+      "records": 60,
+      "reasons": {
+        "R01": 101,
+        "R08": 9
+      }
+    },
+    {
+      "work_index": 35,
+      "slug": "vajrasuchika",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/vajrasuchika/",
+      "records": 13,
+      "reasons": {
+        "R01": 9,
+        "R03": 9,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 36,
+      "slug": "tejobindu",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/tejobindu/",
+      "records": 479,
+      "reasons": {
+        "R01": 887,
+        "R03": 3,
+        "R08": 5,
+        "R09": 3
+      }
+    },
+    {
+      "work_index": 37,
+      "slug": "nadabindu",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/nadabindu/",
+      "records": 59,
+      "reasons": {
+        "R01": 103,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 38,
+      "slug": "dhyanabindu",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/dhyanabindu/",
+      "records": 121,
+      "reasons": {
+        "R01": 210,
+        "R03": 17,
+        "R04": 12,
+        "R06": 51,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 39,
+      "slug": "brahmavidya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/brahmavidya/",
+      "records": 112,
+      "reasons": {
+        "R01": 222,
+        "R08": 4,
+        "R10": 2
+      }
+    },
+    {
+      "work_index": 40,
+      "slug": "yogatattva",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/yogatattva/",
+      "records": 147,
+      "reasons": {
+        "R01": 321,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 41,
+      "slug": "atmabodha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/atmabodha/",
+      "records": 44,
+      "reasons": {
+        "R01": 61,
+        "R03": 1,
+        "R08": 5,
+        "R10": 3
+      }
+    },
+    {
+      "work_index": 42,
+      "slug": "narada-parivrajaka",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/narada-parivrajaka/",
+      "records": 246,
+      "reasons": {
+        "R01": 463,
+        "R03": 1,
+        "R06": 8,
+        "R08": 12
+      }
+    },
+    {
+      "work_index": 43,
+      "slug": "trishikhi-brahmana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/trishikhi-brahmana/",
+      "records": 180,
+      "reasons": {
+        "R01": 427,
+        "R03": 5,
+        "R06": 2,
+        "R08": 4,
+        "R10": 2
+      }
+    },
+    {
+      "work_index": 44,
+      "slug": "sita",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/sita/",
+      "records": 39,
+      "reasons": {
+        "R01": 62,
+        "R03": 9,
+        "R07": 1,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 45,
+      "slug": "yoga-chudamani",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/yoga-chudamani/",
+      "records": 124,
+      "reasons": {
+        "R01": 255,
+        "R03": 5,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 46,
+      "slug": "nirvana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/nirvana/",
+      "records": 11,
+      "reasons": {
+        "R01": 2,
+        "R03": 11,
+        "R06": 11,
+        "R08": 3,
+        "R10": 1
+      }
+    },
+    {
+      "work_index": 47,
+      "slug": "mandala-brahmana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/mandala-brahmana/",
+      "records": 97,
+      "reasons": {
+        "R01": 94,
+        "R03": 10,
+        "R06": 26,
+        "R08": 4,
+        "R10": 39
+      }
+    },
+    {
+      "work_index": 48,
+      "slug": "dakshinamurti",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/dakshinamurti/",
+      "records": 36,
+      "reasons": {
+        "R01": 57,
+        "R03": 5,
+        "R08": 5,
+        "R10": 1
+      }
+    },
+    {
+      "work_index": 49,
+      "slug": "sharabha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/sharabha/",
+      "records": 37,
+      "reasons": {
+        "R01": 61,
+        "R03": 5,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 50,
+      "slug": "skanda",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/skanda/",
+      "records": 19,
+      "reasons": {
+        "R01": 21,
+        "R08": 2
+      }
+    },
+    {
+      "work_index": 51,
+      "slug": "tripadvibhuti-mahanarayana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/tripadvibhuti-mahanarayana/",
+      "records": 18,
+      "reasons": {
+        "R01": 18,
+        "R03": 1,
+        "R06": 8,
+        "R08": 153
+      }
+    },
+    {
+      "work_index": 52,
+      "slug": "advayataraka",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/advayataraka/",
+      "records": 2,
+      "reasons": {
+        "R01": 3,
+        "R03": 1,
+        "R08": 3
+      }
+    },
+    {
+      "work_index": 53,
+      "slug": "rama-rahasya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/rama-rahasya/",
+      "records": 156,
+      "reasons": {
+        "R01": 262,
+        "R03": 1,
+        "R07": 2,
+        "R08": 8
+      }
+    },
+    {
+      "work_index": 54,
+      "slug": "rama-tapani",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/rama-tapani/",
+      "records": 247,
+      "reasons": {
+        "R01": 358,
+        "R03": 20,
+        "R05": 2,
+        "R07": 1,
+        "R08": 57
+      }
+    },
+    {
+      "work_index": 55,
+      "slug": "vasudeva",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/vasudeva/",
+      "records": 3,
+      "reasons": {
+        "R03": 3,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 56,
+      "slug": "mudgala",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/mudgala/",
+      "records": 38,
+      "reasons": {
+        "R01": 34,
+        "R08": 4,
+        "R10": 8
+      }
+    },
+    {
+      "work_index": 57,
+      "slug": "shandilya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/shandilya/",
+      "records": 83,
+      "reasons": {
+        "R01": 363,
+        "R03": 10,
+        "R07": 2,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 58,
+      "slug": "paingala",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/paingala/",
+      "records": 32,
+      "reasons": {
+        "R01": 94,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 59,
+      "slug": "bhikshuka",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/bhikshuka/",
+      "records": 1,
+      "reasons": {
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 60,
+      "slug": "maha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/maha/",
+      "records": 548,
+      "reasons": {
+        "R01": 1275,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 61,
+      "slug": "shariraka",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/shariraka/",
+      "records": 13,
+      "reasons": {
+        "R01": 8,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 62,
+      "slug": "yoga-shikha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/yoga-shikha/",
+      "records": 396,
+      "reasons": {
+        "R01": 895,
+        "R03": 1,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 63,
+      "slug": "turiyatita-avadhuta",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/turiyatita-avadhuta/",
+      "records": 3,
+      "reasons": {
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 64,
+      "slug": "sannyasa",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/sannyasa/",
+      "records": 111,
+      "reasons": {
+        "R01": 206,
+        "R08": 9
+      }
+    },
+    {
+      "work_index": 65,
+      "slug": "paramahamsa-parivrajaka",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/paramahamsa-parivrajaka/",
+      "records": 1,
+      "reasons": {
+        "R08": 9,
+        "R09": 84
+      }
+    },
+    {
+      "work_index": 66,
+      "slug": "akshamalika",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/akshamalika/",
+      "records": 4,
+      "reasons": {
+        "R08": 43
+      }
+    },
+    {
+      "work_index": 67,
+      "slug": "avyakta",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/avyakta/",
+      "records": 8,
+      "reasons": {
+        "R01": 6,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 68,
+      "slug": "ekakshara",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/ekakshara/",
+      "records": 15,
+      "reasons": {
+        "R01": 17,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 69,
+      "slug": "annapurna",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/annapurna/",
+      "records": 347,
+      "reasons": {
+        "R01": 719,
+        "R07": 2,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 70,
+      "slug": "surya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/surya/",
+      "records": 7,
+      "reasons": {
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 71,
+      "slug": "akshi",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/akshi/",
+      "records": 52,
+      "reasons": {
+        "R01": 90,
+        "R08": 14
+      }
+    },
+    {
+      "work_index": 72,
+      "slug": "adhyatma",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/adhyatma/",
+      "records": 74,
+      "reasons": {
+        "R01": 129,
+        "R03": 1,
+        "R08": 4,
+        "R09": 1
+      }
+    },
+    {
+      "work_index": 73,
+      "slug": "kundika",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/kundika/",
+      "records": 34,
+      "reasons": {
+        "R01": 47,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 74,
+      "slug": "savitri",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/savitri/",
+      "records": 22,
+      "reasons": {
+        "R01": 21,
+        "R03": 13,
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 75,
+      "slug": "atma",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/atma/",
+      "records": 33,
+      "reasons": {
+        "R01": 53,
+        "R07": 2,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 76,
+      "slug": "pashupatabrahma",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/pashupatabrahma/",
+      "records": 51,
+      "reasons": {
+        "R01": 83,
+        "R07": 2,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 77,
+      "slug": "parabrahma",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/parabrahma/",
+      "records": 18,
+      "reasons": {
+        "R01": 21,
+        "R07": 2,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 78,
+      "slug": "avadhuta",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/avadhuta/",
+      "records": 36,
+      "reasons": {
+        "R01": 55,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 79,
+      "slug": "tripura-tapini",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/tripura-tapini/",
+      "records": 32,
+      "reasons": {
+        "R01": 38,
+        "R03": 5,
+        "R06": 6,
+        "R07": 2,
+        "R08": 9,
+        "R10": 2
+      }
+    },
+    {
+      "work_index": 80,
+      "slug": "devi",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/devi/",
+      "records": 36,
+      "reasons": {
+        "R01": 55,
+        "R06": 1,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 81,
+      "slug": "tripura",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/tripura/",
+      "records": 19,
+      "reasons": {
+        "R01": 23,
+        "R03": 14,
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 82,
+      "slug": "katharudra",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/katharudra/",
+      "records": 49,
+      "reasons": {
+        "R01": 75,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 83,
+      "slug": "bhavana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/bhavana/",
+      "records": 39,
+      "reasons": {
+        "R01": 65,
+        "R07": 1,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 84,
+      "slug": "rudra-hridaya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/rudra-hridaya/",
+      "records": 54,
+      "reasons": {
+        "R01": 95,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 85,
+      "slug": "yoga-kundalini",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/yoga-kundalini/",
+      "records": 177,
+      "reasons": {
+        "R01": 315,
+        "R06": 3,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 86,
+      "slug": "bhasma-jabala",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/bhasma-jabala/",
+      "records": 5,
+      "reasons": {
+        "R01": 1,
+        "R07": 2,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 87,
+      "slug": "rudraksha-jabala",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/rudraksha-jabala/",
+      "records": 47,
+      "reasons": {
+        "R01": 66,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 88,
+      "slug": "ganapati",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/ganapati/",
+      "records": 20,
+      "reasons": {
+        "R01": 19,
+        "R07": 2,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 89,
+      "slug": "darshana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/darshana/",
+      "records": 243,
+      "reasons": {
+        "R01": 382,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 90,
+      "slug": "tarasara",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/tarasara/",
+      "records": 19,
+      "reasons": {
+        "R01": 16,
+        "R06": 6,
+        "R08": 15
+      }
+    },
+    {
+      "work_index": 91,
+      "slug": "mahavakya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/mahavakya/",
+      "records": 3,
+      "reasons": {
+        "R07": 2,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 92,
+      "slug": "panchabrahma",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/panchabrahma/",
+      "records": 42,
+      "reasons": {
+        "R01": 63,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 93,
+      "slug": "pranagnihotra",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/pranagnihotra/",
+      "records": 16,
+      "reasons": {
+        "R01": 10,
+        "R08": 6
+      }
+    },
+    {
+      "work_index": 94,
+      "slug": "gopala-tapani",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/gopala-tapani/",
+      "records": 108,
+      "reasons": {
+        "R01": 119,
+        "R07": 3,
+        "R08": 45
+      }
+    },
+    {
+      "work_index": 95,
+      "slug": "krishna",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/krishna/",
+      "records": 58,
+      "reasons": {
+        "R01": 42,
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 96,
+      "slug": "yajnavalkya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/yajnavalkya/",
+      "records": 36,
+      "reasons": {
+        "R01": 57,
+        "R03": 1,
+        "R08": 4
+      }
+    },
+    {
+      "work_index": 97,
+      "slug": "varaha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/varaha/",
+      "records": 269,
+      "reasons": {
+        "R01": 512,
+        "R08": 6,
+        "R09": 2
+      }
+    },
+    {
+      "work_index": 98,
+      "slug": "shatyayaniya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/shatyayaniya/",
+      "records": 45,
+      "reasons": {
+        "R01": 65,
+        "R03": 8,
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 99,
+      "slug": "hayagriva",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/hayagriva/",
+      "records": 17,
+      "reasons": {
+        "R01": 9,
+        "R03": 1,
+        "R08": 12
+      }
+    },
+    {
+      "work_index": 100,
+      "slug": "dattatreya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/dattatreya/",
+      "records": 1,
+      "reasons": {
+        "R01": 5,
+        "R03": 5,
+        "R04": 48,
+        "R08": 10,
+        "R10": 137
+      }
+    },
+    {
+      "work_index": 101,
+      "slug": "garuda",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/garuda/",
+      "records": 37,
+      "reasons": {
+        "R01": 9,
+        "R03": 4,
+        "R08": 9
+      }
+    },
+    {
+      "work_index": 102,
+      "slug": "kali-santarana",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/kali-santarana/",
+      "records": 10,
+      "reasons": {
+        "R01": 3,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 103,
+      "slug": "jabali",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/jabali/",
+      "records": 3,
+      "reasons": {
+        "R01": 4,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 104,
+      "slug": "saubhagyalakshmi",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/saubhagyalakshmi/",
+      "records": 32,
+      "reasons": {
+        "R01": 33,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 105,
+      "slug": "sarasvati-rahasya",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/sarasvati-rahasya/",
+      "records": 57,
+      "reasons": {
+        "R01": 112,
+        "R06": 3,
+        "R08": 7
+      }
+    },
+    {
+      "work_index": 106,
+      "slug": "bahvricha",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/bahvricha/",
+      "records": 11,
+      "reasons": {
+        "R01": 9,
+        "R03": 1,
+        "R08": 5
+      }
+    },
+    {
+      "work_index": 107,
+      "slug": "muktika",
+      "source": "https://vedicscriptures.github.io/docs/upanishads/muktika/",
+      "records": 142,
+      "reasons": {
+        "R01": 263,
+        "R08": 8
+      }
+    }
+  ],
+  "index_integrity": "ok",
+  "source_recovery": 8328,
+  "phoneme_postings_overlap_markers": 0,
+  "projection_guard_sha256": "5c9f21268de033644b98f1880e4ab1adadb8534d8e279ab1957cfb085046b443",
+  "ledger_sha256": {
+    "positions-01.csv": "7a0f52166ee164fb22146755d07c2472779ba9efd296f1db9ca7a62a0fae1938",
+    "positions-02.csv": "ef2783b3331ea0aed05265e5b6120c3d6d6cc612832f37b12dc04ef82bcaccae",
+    "positions-03.csv": "5a85ea99e3bf38954cd915bd12d4e67fd426bd8c172569640001ec6cc53f88ae",
+    "positions-04.csv": "830f4d5f0b7fcc5a77098a90300f98e6a038423b17a241027a2fd7e39911b812"
+  }
+}
