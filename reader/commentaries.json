@@ -1,0 +1,1252 @@
+{
+  "schema": 1,
+  "scope": "work",
+  "source": {
+    "author": "Upaniṣadbrahmayogin",
+    "author_sa": "उपनिषद्ब्रह्मयोगिन्",
+    "title": "108 Upaniṣads with the commentary of Upaniṣadbrahmayogin",
+    "publisher": "Adyar Library, Madras",
+    "index_edition": "Daśopaniṣads, vol. II (1936)",
+    "index_title_sa": "अष्टोत्तरशतोपनिषदाम् ईशादिक्रमसूची",
+    "pdf": "https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf",
+    "sha256": "16230f2b6775ca1b5ef11224fe08e86bb08c663635bb2492e1fc00594d92921b",
+    "alternate": "https://archive.org/details/108UpanishadsWithUpanishadBrahmamCommentary_201506",
+    "verification": "Original printed Sanskrit master index inspected; printed start-page locators transcribed. The combined scan page numbers identify the index and volume entry, not the individual printed pages. No passage-by-passage alignment or full commentary transcription asserted."
+  },
+  "volumes": {
+    "m1": {
+      "title": "Daśopaniṣads, vol. I",
+      "scan_page": 1
+    },
+    "m2": {
+      "title": "Daśopaniṣads, vol. II",
+      "scan_page": 515
+    },
+    "y": {
+      "title": "Yoga Upaniṣads",
+      "scan_page": 1142
+    },
+    "g": {
+      "title": "Sāmānya Vedānta Upaniṣads",
+      "scan_page": 1749
+    },
+    "v": {
+      "title": "Vaiṣṇava Upaniṣads",
+      "scan_page": 2309
+    },
+    "s": {
+      "title": "Śaiva Upaniṣads",
+      "scan_page": 2746
+    },
+    "n": {
+      "title": "Saṃnyāsa Upaniṣads",
+      "scan_page": 3160
+    },
+    "a": {
+      "title": "Śākta Upaniṣads",
+      "scan_page": 3434
+    }
+  },
+  "works": {
+    "isha": {
+      "number": 1,
+      "volume": "m1",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 1,
+          "part": "Work"
+        }
+      ]
+    },
+    "kena": {
+      "number": 2,
+      "volume": "m1",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 23,
+          "part": "Work"
+        }
+      ]
+    },
+    "katha": {
+      "number": 3,
+      "volume": "m1",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 57,
+          "part": "Work"
+        }
+      ]
+    },
+    "prashna": {
+      "number": 4,
+      "volume": "m1",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 129,
+          "part": "Work"
+        }
+      ]
+    },
+    "mundaka": {
+      "number": 5,
+      "volume": "m1",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 169,
+          "part": "Work"
+        }
+      ]
+    },
+    "mandukya": {
+      "number": 6,
+      "volume": "m1",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 212,
+          "part": "Work"
+        }
+      ]
+    },
+    "taittiriya": {
+      "number": 7,
+      "volume": "m1",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 323,
+          "part": "Work"
+        }
+      ]
+    },
+    "aitareya": {
+      "number": 8,
+      "volume": "m1",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 386,
+          "part": "Work"
+        }
+      ]
+    },
+    "chandogya": {
+      "number": 9,
+      "volume": "m2",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 1,
+          "part": "Work"
+        }
+      ]
+    },
+    "brihadaranyaka": {
+      "number": 10,
+      "volume": "m2",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 226,
+          "part": "Work"
+        }
+      ]
+    },
+    "brahma": {
+      "number": 11,
+      "volume": "n",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 177,
+          "part": "Work"
+        }
+      ]
+    },
+    "kaivalya": {
+      "number": 12,
+      "volume": "s",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 46,
+          "part": "Work"
+        }
+      ]
+    },
+    "jabala": {
+      "number": 13,
+      "volume": "n",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 38,
+          "part": "Work"
+        }
+      ]
+    },
+    "shvetashvatara": {
+      "number": 14,
+      "volume": "s",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 175,
+          "part": "Work"
+        }
+      ]
+    },
+    "hamsa": {
+      "number": 15,
+      "volume": "y",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 559,
+          "part": "Work"
+        }
+      ]
+    },
+    "aruneya": {
+      "number": 16,
+      "volume": "n",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 9,
+          "part": "Work"
+        }
+      ]
+    },
+    "garbha": {
+      "number": 17,
+      "volume": "g",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 168,
+          "part": "Work"
+        }
+      ]
+    },
+    "narayana": {
+      "number": 18,
+      "volume": "v",
+      "master_scan_page": 526,
+      "locations": [
+        {
+          "printed_page": 167,
+          "part": "Work"
+        }
+      ]
+    },
+    "paramahamsa": {
+      "number": 19,
+      "volume": "n",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 171,
+          "part": "Work"
+        }
+      ]
+    },
+    "amritabindu": {
+      "number": 20,
+      "volume": "y",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 26,
+          "part": "Work"
+        }
+      ]
+    },
+    "amritanada": {
+      "number": 21,
+      "volume": "y",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 11,
+          "part": "Work"
+        }
+      ]
+    },
+    "atharvashiras": {
+      "number": 22,
+      "volume": "s",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 20,
+          "part": "Work"
+        }
+      ]
+    },
+    "atharvashikha": {
+      "number": 23,
+      "volume": "s",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 10,
+          "part": "Work"
+        }
+      ]
+    },
+    "maitrayani": {
+      "number": 24,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 388,
+          "part": "Work"
+        }
+      ]
+    },
+    "kaushitaki-brahmana": {
+      "number": 25,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 111,
+          "part": "Work"
+        }
+      ]
+    },
+    "brihajjabala": {
+      "number": 26,
+      "volume": "s",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 87,
+          "part": "Work"
+        }
+      ]
+    },
+    "nrisimha-tapani": {
+      "number": 27,
+      "volume": "v",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 174,
+          "part": "Pūrva"
+        },
+        {
+          "printed_page": 223,
+          "part": "Uttara"
+        }
+      ]
+    },
+    "kalagnirudra": {
+      "number": 28,
+      "volume": "s",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 39,
+          "part": "Work"
+        }
+      ]
+    },
+    "maitreyi": {
+      "number": 29,
+      "volume": "n",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 193,
+          "part": "Work"
+        }
+      ]
+    },
+    "subala": {
+      "number": 30,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 460,
+          "part": "Work"
+        }
+      ]
+    },
+    "kshurika": {
+      "number": 31,
+      "volume": "y",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 36,
+          "part": "Work"
+        }
+      ]
+    },
+    "mantrika": {
+      "number": 32,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 225,
+          "part": "Work"
+        }
+      ]
+    },
+    "sarvasara": {
+      "number": 33,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 444,
+          "part": "Work"
+        }
+      ]
+    },
+    "niralamba": {
+      "number": 34,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 181,
+          "part": "Work"
+        }
+      ]
+    },
+    "shuka-rahasya": {
+      "number": 35,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 429,
+          "part": "Work"
+        }
+      ]
+    },
+    "vajrasuchika": {
+      "number": 36,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 416,
+          "part": "Work"
+        }
+      ]
+    },
+    "tejobindu": {
+      "number": 37,
+      "volume": "y",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 45,
+          "part": "Work"
+        }
+      ]
+    },
+    "nadabindu": {
+      "number": 38,
+      "volume": "y",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 214,
+          "part": "Work"
+        }
+      ]
+    },
+    "dhyanabindu": {
+      "number": 39,
+      "volume": "y",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 186,
+          "part": "Work"
+        }
+      ]
+    },
+    "brahmavidya": {
+      "number": 40,
+      "volume": "y",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 249,
+          "part": "Work"
+        }
+      ]
+    },
+    "yogatattva": {
+      "number": 41,
+      "volume": "y",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 363,
+          "part": "Work"
+        }
+      ]
+    },
+    "atmabodha": {
+      "number": 42,
+      "volume": "g",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 98,
+          "part": "Work"
+        }
+      ]
+    },
+    "narada-parivrajaka": {
+      "number": 43,
+      "volume": "n",
+      "master_scan_page": 527,
+      "locations": [
+        {
+          "printed_page": 55,
+          "part": "Work"
+        }
+      ]
+    },
+    "trishikhi-brahmana": {
+      "number": 44,
+      "volume": "y",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 116,
+          "part": "Work"
+        }
+      ]
+    },
+    "sita": {
+      "number": 45,
+      "volume": "a",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 89,
+          "part": "Work"
+        }
+      ]
+    },
+    "yoga-chudamani": {
+      "number": 46,
+      "volume": "y",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 337,
+          "part": "Work"
+        }
+      ]
+    },
+    "nirvana": {
+      "number": 47,
+      "volume": "n",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 134,
+          "part": "Work"
+        }
+      ]
+    },
+    "mandala-brahmana": {
+      "number": 48,
+      "volume": "y",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 273,
+          "part": "Work"
+        }
+      ]
+    },
+    "dakshinamurti": {
+      "number": 49,
+      "volume": "s",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 70,
+          "part": "Work"
+        }
+      ]
+    },
+    "sharabha": {
+      "number": 50,
+      "volume": "s",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 166,
+          "part": "Work"
+        }
+      ]
+    },
+    "skanda": {
+      "number": 51,
+      "volume": "g",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 508,
+          "part": "Work"
+        }
+      ]
+    },
+    "tripadvibhuti-mahanarayana": {
+      "number": 52,
+      "volume": "v",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 86,
+          "part": "Work"
+        }
+      ]
+    },
+    "advayataraka": {
+      "number": 53,
+      "volume": "y",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 1,
+          "part": "Work"
+        }
+      ]
+    },
+    "rama-rahasya": {
+      "number": 54,
+      "volume": "v",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 344,
+          "part": "Work"
+        }
+      ]
+    },
+    "rama-tapani": {
+      "number": 55,
+      "volume": "v",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 305,
+          "part": "Pūrva"
+        },
+        {
+          "printed_page": 326,
+          "part": "Uttara"
+        }
+      ]
+    },
+    "vasudeva": {
+      "number": 56,
+      "volume": "v",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 375,
+          "part": "Work"
+        }
+      ]
+    },
+    "mudgala": {
+      "number": 57,
+      "volume": "g",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 378,
+          "part": "Work"
+        }
+      ]
+    },
+    "shandilya": {
+      "number": 58,
+      "volume": "y",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 518,
+          "part": "Work"
+        }
+      ]
+    },
+    "paingala": {
+      "number": 59,
+      "volume": "g",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 192,
+          "part": "Work"
+        }
+      ]
+    },
+    "bhikshuka": {
+      "number": 60,
+      "volume": "n",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 190,
+          "part": "Work"
+        }
+      ]
+    },
+    "maha": {
+      "number": 61,
+      "volume": "g",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 234,
+          "part": "Work"
+        }
+      ]
+    },
+    "shariraka": {
+      "number": 62,
+      "volume": "g",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 423,
+          "part": "Work"
+        }
+      ]
+    },
+    "yoga-shikha": {
+      "number": 63,
+      "volume": "y",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 390,
+          "part": "Work"
+        }
+      ]
+    },
+    "turiyatita-avadhuta": {
+      "number": 64,
+      "volume": "n",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 51,
+          "part": "Work"
+        }
+      ]
+    },
+    "sannyasa": {
+      "number": 65,
+      "volume": "n",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 236,
+          "part": "Work"
+        }
+      ]
+    },
+    "paramahamsa-parivrajaka": {
+      "number": 66,
+      "volume": "n",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 161,
+          "part": "Work"
+        }
+      ]
+    },
+    "akshamalika": {
+      "number": 67,
+      "volume": "s",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 1,
+          "part": "Work"
+        }
+      ]
+    },
+    "avyakta": {
+      "number": 68,
+      "volume": "v",
+      "master_scan_page": 528,
+      "locations": [
+        {
+          "printed_page": 1,
+          "part": "Work"
+        }
+      ]
+    },
+    "ekakshara": {
+      "number": 69,
+      "volume": "g",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 106,
+          "part": "Work"
+        }
+      ]
+    },
+    "annapurna": {
+      "number": 70,
+      "volume": "g",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 26,
+          "part": "Work"
+        }
+      ]
+    },
+    "surya": {
+      "number": 71,
+      "volume": "g",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 502,
+          "part": "Work"
+        }
+      ]
+    },
+    "akshi": {
+      "number": 72,
+      "volume": "g",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 1,
+          "part": "Work"
+        }
+      ]
+    },
+    "adhyatma": {
+      "number": 73,
+      "volume": "g",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 12,
+          "part": "Work"
+        }
+      ]
+    },
+    "kundika": {
+      "number": 74,
+      "volume": "n",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 27,
+          "part": "Work"
+        }
+      ]
+    },
+    "savitri": {
+      "number": 75,
+      "volume": "g",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 455,
+          "part": "Work"
+        }
+      ]
+    },
+    "atma": {
+      "number": 76,
+      "volume": "g",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 90,
+          "part": "Work"
+        }
+      ]
+    },
+    "pashupatabrahma": {
+      "number": 77,
+      "volume": "y",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 227,
+          "part": "Work"
+        }
+      ]
+    },
+    "parabrahma": {
+      "number": 78,
+      "volume": "n",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 149,
+          "part": "Work"
+        }
+      ]
+    },
+    "avadhuta": {
+      "number": 79,
+      "volume": "n",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 1,
+          "part": "Work"
+        }
+      ]
+    },
+    "tripura-tapini": {
+      "number": 80,
+      "volume": "a",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 11,
+          "part": "Work"
+        }
+      ]
+    },
+    "devi": {
+      "number": 81,
+      "volume": "a",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 53,
+          "part": "Work"
+        }
+      ]
+    },
+    "tripura": {
+      "number": 82,
+      "volume": "a",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 1,
+          "part": "Work"
+        }
+      ]
+    },
+    "katharudra": {
+      "number": 83,
+      "volume": "n",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 17,
+          "part": "Work"
+        }
+      ]
+    },
+    "bhavana": {
+      "number": 84,
+      "volume": "a",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 68,
+          "part": "Work"
+        }
+      ]
+    },
+    "rudra-hridaya": {
+      "number": 85,
+      "volume": "s",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 148,
+          "part": "Work"
+        }
+      ]
+    },
+    "yoga-kundalini": {
+      "number": 86,
+      "volume": "y",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 307,
+          "part": "Work"
+        }
+      ]
+    },
+    "bhasma-jabala": {
+      "number": 87,
+      "volume": "s",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 129,
+          "part": "Work"
+        }
+      ]
+    },
+    "rudraksha-jabala": {
+      "number": 88,
+      "volume": "s",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 156,
+          "part": "Work"
+        }
+      ]
+    },
+    "ganapati": {
+      "number": 89,
+      "volume": "s",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 58,
+          "part": "Work"
+        }
+      ]
+    },
+    "darshana": {
+      "number": 90,
+      "volume": "y",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 152,
+          "part": "Work"
+        }
+      ]
+    },
+    "tarasara": {
+      "number": 91,
+      "volume": "v",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 78,
+          "part": "Work"
+        }
+      ]
+    },
+    "mahavakya": {
+      "number": 92,
+      "volume": "y",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 301,
+          "part": "Work"
+        }
+      ]
+    },
+    "panchabrahma": {
+      "number": 93,
+      "volume": "s",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 79,
+          "part": "Work"
+        }
+      ]
+    },
+    "pranagnihotra": {
+      "number": 94,
+      "volume": "g",
+      "master_scan_page": 529,
+      "locations": [
+        {
+          "printed_page": 217,
+          "part": "Work"
+        }
+      ]
+    },
+    "gopala-tapani": {
+      "number": 95,
+      "volume": "v",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 41,
+          "part": "Pūrva"
+        },
+        {
+          "printed_page": 58,
+          "part": "Uttara"
+        }
+      ]
+    },
+    "krishna": {
+      "number": 96,
+      "volume": "v",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 21,
+          "part": "Work"
+        }
+      ]
+    },
+    "yajnavalkya": {
+      "number": 97,
+      "volume": "n",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 213,
+          "part": "Work"
+        }
+      ]
+    },
+    "varaha": {
+      "number": 98,
+      "volume": "y",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 464,
+          "part": "Work"
+        }
+      ]
+    },
+    "shatyayaniya": {
+      "number": 99,
+      "volume": "n",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 222,
+          "part": "Work"
+        }
+      ]
+    },
+    "hayagriva": {
+      "number": 100,
+      "volume": "v",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 383,
+          "part": "Work"
+        }
+      ]
+    },
+    "dattatreya": {
+      "number": 101,
+      "volume": "v",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 159,
+          "part": "Work"
+        }
+      ]
+    },
+    "garuda": {
+      "number": 102,
+      "volume": "v",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 32,
+          "part": "Work"
+        }
+      ]
+    },
+    "kali-santarana": {
+      "number": 103,
+      "volume": "v",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 16,
+          "part": "Work"
+        }
+      ]
+    },
+    "jabali": {
+      "number": 104,
+      "volume": "s",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 65,
+          "part": "Work"
+        }
+      ]
+    },
+    "saubhagyalakshmi": {
+      "number": 105,
+      "volume": "a",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 105,
+          "part": "Work"
+        }
+      ]
+    },
+    "sarasvati-rahasya": {
+      "number": 106,
+      "volume": "a",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 74,
+          "part": "Work"
+        }
+      ]
+    },
+    "bahvricha": {
+      "number": 107,
+      "volume": "a",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 61,
+          "part": "Work"
+        }
+      ]
+    },
+    "muktika": {
+      "number": 108,
+      "volume": "g",
+      "master_scan_page": 530,
+      "locations": [
+        {
+          "printed_page": 345,
+          "part": "Work"
+        }
+      ]
+    }
+  }
+}

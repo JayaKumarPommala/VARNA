@@ -6,7 +6,7 @@
 @media(max-width:850px){.layout{display:block}.rail{height:auto;max-height:80dvh;border-right:0;border-bottom:1px solid var(--line);padding:10px 16px}.brandrow{display:flex;justify-content:space-between;align-items:center}.brand{margin:0}.brandmark{width:39px;height:39px;font-size:24px}.brand b{font-size:21px}.ready #mobile{display:block}.ready .rail:not(.open) nav,.ready .rail:not(.open) footer{display:none}.top{top:60px}.page{scroll-margin-top:115px}nav{margin-top:10px}}
 @media(max-width:600px){:root{--gap:15px}.cards,.layers{grid-template-columns:1fr}.hero{padding:22px}.hero-copy{max-width:100%}.hero h1{font-size:2.6rem}.wordmark{display:none}.metrics{gap:8px}.metric{padding:15px}.metric b{font-size:27px}.top{gap:5px}.actions button{padding:5px 7px}.tablewrap{max-width:100%;overflow-x:auto}table{min-width:420px}.source{text-align:left}}
 @media print{.rail,.top,.skip,#notice{display:none!important}.layout{display:block}main{padding:0}.page[hidden]{display:block!important}.hero{color:#111;background:white}.hero *{color:#111!important}.wordmark{display:none}a{color:#111}.page+.page{page-break-before:always}.tablewrap{overflow:visible}table{min-width:0}body{background:white;font-size:11pt}tr,.card{break-inside:avoid}}
-</style></head><body><a class="skip" href="#reading">Skip to content</a><div class="layout"><aside class="rail" id="rail"><div class="brandrow"><a class="brand" href="#overview"><span class="brandmark" lang="sa">व</span><span><b>VARṆA</b><small>Phonetic encoding · v0.2</small></span></a><button id="mobile" aria-expanded="false" aria-controls="nav">☰ Menu</button></div><nav id="nav" aria-label="Documentation"><label class="search-label" for="search">Find a topic or Sanskrit term</label><input id="search" type="search" placeholder="e.g. Yama, नासिक्य, TLV"><div id="groups"><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Start here</button><div class="links"><a href="#overview" data-section="overview">Overview</a><a href="#documents" data-section="documents">All documents</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Current candidate</button><div class="links"><a href="#core" data-section="core">6-bit core &amp; grammar</a><a href="#evidence" data-section="evidence">Original Sanskrit evidence</a><a href="#nasal" data-section="nasal">Yama &amp; Nāsikya</a><a href="#framing" data-section="framing">Container &amp; extensions</a><a href="#validation" data-section="validation">Validation &amp; vectors</a><a href="#release" data-section="release">Release gates</a><a href="#reference" data-section="reference">Reference codec &amp; tests</a><a href="#adapters" data-section="adapters">Script &amp; Vedic adapters</a><a href="#gate1" data-section="gate1">Śākhā evidence matrix</a><a href="#compiled" data-section="compiled">Compiled codec &amp; benchmarks</a><a href="#rc2" data-section="rc2">RC2 release-gate report</a><a href="#integration" data-section="integration">Engine integration &amp; master TLV registry</a><a href="#corpus" data-section="corpus">Corpus resolution audit</a><a href="#notation" data-section="notation">Praṇava &amp; Vedic nasal notation</a><a href="#residual" data-section="residual">Residual markers &amp; pluta audit</a><a href="#final-evidence" data-section="final-evidence">Final residual evidence audit</a><a href="#locus" data-section="locus">Upaniṣads reader &amp; locus</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Research history</button><div class="links"><a href="#review" data-section="review">Design review</a><a href="#audit" data-section="audit">Validation &amp; phonetic audit</a><a href="#v01" data-section="v01">Historical draft v0.1</a></div></div></div><p class="noresult" id="noresult" hidden>No matching topic. <button id="clear">Clear search</button></p></nav><footer><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">GitHub · source branch ↗</a><br>Research candidate · executable RC1</footer></aside><div class="maincol"><header class="top"><div id="crumb">VARṆA / Overview</div><div class="actions"><button id="copy">Copy link</button><button id="print">Print all</button></div><div class="progress" id="progress"></div></header><main id="reading" tabindex="-1"><section id="overview" class="page" data-title="Overview" tabindex="-1"><div class="hero"><div class="hero-copy"><div class="eyebrow">Sanskrit phonetic encoding · Research candidate 0.2</div><h1>VARṆA <span lang="sa">वर्ण</span></h1><p>One compact binary representation for Sanskrit, with a separate Vedic recitation layer. Preserve the phonetic text, school-specific distinctions and original source without making any script or ASCII encoding the computational core.</p></div><div class="wordmark" aria-hidden="true">व</div></div>
+</style></head><body><a class="skip" href="#reading">Skip to content</a><div class="layout"><aside class="rail" id="rail"><div class="brandrow"><a class="brand" href="#overview"><span class="brandmark" lang="sa">व</span><span><b>VARṆA</b><small>Phonetic encoding · v0.2</small></span></a><button id="mobile" aria-expanded="false" aria-controls="nav">☰ Menu</button></div><nav id="nav" aria-label="Documentation"><label class="search-label" for="search">Find a topic or Sanskrit term</label><input id="search" type="search" placeholder="e.g. Yama, नासिक्य, TLV"><div id="groups"><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Start here</button><div class="links"><a href="#overview" data-section="overview">Overview</a><a href="#documents" data-section="documents">All documents</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Current candidate</button><div class="links"><a href="#core" data-section="core">6-bit core &amp; grammar</a><a href="#evidence" data-section="evidence">Original Sanskrit evidence</a><a href="#nasal" data-section="nasal">Yama &amp; Nāsikya</a><a href="#framing" data-section="framing">Container &amp; extensions</a><a href="#validation" data-section="validation">Validation &amp; vectors</a><a href="#release" data-section="release">Release gates</a><a href="#reference" data-section="reference">Reference codec &amp; tests</a><a href="#adapters" data-section="adapters">Script &amp; Vedic adapters</a><a href="#gate1" data-section="gate1">Śākhā evidence matrix</a><a href="#compiled" data-section="compiled">Compiled codec &amp; benchmarks</a><a href="#rc2" data-section="rc2">RC2 release-gate report</a><a href="#integration" data-section="integration">Engine integration &amp; master TLV registry</a><a href="#corpus" data-section="corpus">Corpus resolution audit</a><a href="#notation" data-section="notation">Praṇava &amp; Vedic nasal notation</a><a href="#residual" data-section="residual">Residual markers &amp; pluta audit</a><a href="#final-evidence" data-section="final-evidence">Final residual evidence audit</a><a href="#locus" data-section="locus">Upaniṣads reader &amp; locus</a><a href="#commentaries" data-section="commentaries">108-work commentary register</a></div></div><div class="group"><button type="button" class="group-toggle" aria-expanded="true">Research history</button><div class="links"><a href="#review" data-section="review">Design review</a><a href="#audit" data-section="audit">Validation &amp; phonetic audit</a><a href="#v01" data-section="v01">Historical draft v0.1</a></div></div></div><p class="noresult" id="noresult" hidden>No matching topic. <button id="clear">Clear search</button></p></nav><footer><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">GitHub · source branch ↗</a><br>Research candidate · executable RC1</footer></aside><div class="maincol"><header class="top"><div id="crumb">VARṆA / Overview</div><div class="actions"><button id="copy">Copy link</button><button id="print">Print all</button></div><div class="progress" id="progress"></div></header><main id="reading" tabindex="-1"><section id="overview" class="page" data-title="Overview" tabindex="-1"><div class="hero"><div class="hero-copy"><div class="eyebrow">Sanskrit phonetic encoding · Research candidate 0.2</div><h1>VARṆA <span lang="sa">वर्ण</span></h1><p>One compact binary representation for Sanskrit, with a separate Vedic recitation layer. Preserve the phonetic text, school-specific distinctions and original source without making any script or ASCII encoding the computational core.</p></div><div class="wordmark" aria-hidden="true">व</div></div>
 <div class="callout"><strong>Candidate, not a frozen standard.</strong><span>v0.2 is wire-incompatible with v0.1. The Python reference and independent C++ codec are implemented and differentially tested. The provisional adapter supports 25 format entries. RC2 adds origin and accent-state metadata, archival identities, and a broader corpus check. Full script and scholarly conformance remain outstanding.</span></div>
 <div class="metrics"><a class="metric" href="#core"><b>6</b><span>Bits per native segment</span></a><a class="metric" href="#core"><b>64</b><span>Native IDs unchanged</span></a><a class="metric" href="#nasal"><b>20</b><span>Ordinary Yama realizations</span></a><a class="metric" href="#validation"><b>22/22</b><span>Error statuses tested</span></a></div>
 <h2>Explore the specification</h2><div class="cards">
@@ -26,7 +26,8 @@
 <a class="card" href="#residual"><h3>Residual markers &amp; pluta audit</h3><p>681 final markers, 380 additional structural roles and 22 source-backed duration annotations.</p><span>Read residual audit →</span></a>
 <a class="card" href="#final-evidence"><h3>Final residual evidence audit</h3><p>All 1,557 positions classified, 42 contextual vocalic-ṛ collations, 34 verified durations, and two parallel kampa readings.</p><span>Read final evidence →</span></a>
 <a class="card" href="reader/index.html"><h3>108 Upaniṣads reader</h3><p>8,328 source passages, chapter navigation, Vedic evidence and native search.</p><span>Open reader →</span></a>
-<a class="card" href="#documents"><h3>Document archive</h3><p>All fifteen VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
+<a class="card" href="#commentaries"><h3>Complete commentary register</h3><p>108 works, 111 indexed Sanskrit commentary starts across eight Adyar Library volumes.</p><span>Read source register →</span></a>
+<a class="card" href="#documents"><h3>Document archive</h3><p>All sixteen VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
 <h2>Separation of concerns</h2><div class="layers"><div><strong>Canonical core</strong><small>Native six-bit segment stream</small></div><div><strong>Grammar</strong><small>Pāṇinian rules and masks</small></div><div><strong>Vedic realization</strong><small>Svara, Yama, Nāsikya, timing</small></div><div><strong>Source fidelity</strong><small>Śākhā, edition and archived bytes</small></div></div><p>ITRANS, SLP1, IAST and Unicode are interoperability adapters, not core dependencies. Khagola's astronomical wire format stays unchanged.</p></section>
 <section id="core" class="page" data-title="6-bit core &amp; grammar" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Download original Markdown ↓</a></p><h1 id="varṇa-v02--candidate-specification-and-yamanāsikya-audit">VARṆA v0.2 — Candidate specification and Yama/Nāsikya audit</h1>
 <blockquote>
@@ -3700,12 +3701,833 @@ python -m tests.independent_oracle</code></pre>
 <li>Sanskrit source and upstream IAST are displayed without rewriting. Projection text, packed native stream, markers, guards and final audit annotations are separate. Coordinates use zero-based work/record/position; byte offsets are into the UTF-8 projection. The reader does not claim per-token byte alignment for ordinary unmarked tokens.</li>
 <li>Search supports Sanskrit literal, IAST literal, native ID sequence, existing Pāṇinian masks, and evidence roles/states/IDs. The native search uses an out-of-band barrier sentinel in a temporary search view only; no native IDs change and no phrase can bridge an unresolved or suppressed position.</li>
 <li>Vedic accent-state features are displayed as encoded. The 34 verified duration marks, two parallel kampa witnesses and other final evidence rows remain annotations, not automatically promoted accents. Missing source accents and unresolved signs are not interpreted as a recitation state.</li>
-<li>Commentary and parallel source references are drawn from the existing final evidence audit, including Śrīnivāsatīrtha, Madhva and Śaṅkara. A reference without a collated full commentary is explicitly labeled as a link. No full commentary corpus is claimed, no commentary text is invented, and no missing accents are inferred.</li>
+<li>The <a href="#commentaries">complete 108-work commentary register</a> adds 111 original printed start-page locators across eight Adyar Library volumes of Upaniṣadbrahmayogin’s Sanskrit commentary. Every passage displays its work-level edition separately; <code>LocusIndex.commentary_references(slug, n=None)</code> exposes the same metadata. Locus-specific commentary and parallel source references are drawn from the existing final evidence audit, including Śrīnivāsatīrtha, Madhva and Śaṅkara. A reference without a collated full commentary is explicitly labeled as a link. No full commentary corpus is claimed, no commentary text is invented, and no missing accents are inferred.</li>
 <li><code>integration.varna_locus.LocusIndex</code> provides hash-checked read-only work and locus lookup and literal, native, mask and evidence search. Native bytes and existing masks are taken from the unchanged reference adapter and bridge. Neither Khagola code nor its astronomical wire is touched.</li>
 </ul>
 <p>To rebuild from a clean checkout of the pinned public source, run <code>python -m integration.varna_locus /path/to/upanishads</code>. The builder fails closed on marker or guard mismatches. The static reader uses deterministic gzip shards (browser DecompressionStream) and can be served directly by GitHub Pages; local testing uses <code>python -m http.server</code> from the repository root. The generated <code>reader/catalog.json</code> contains per-shard gzip hashes, exact counts, and the existing masks.</p>
 </section>
-<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 27,097 bytes</summary><code>d954ab6b4e716347ffa1f9ed0dccaddd7b25ffd42e1c92984a9febe9bfbcf825</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article><article class="card"><small>Executable reference</small><h3>Reference codec &amp; tests</h3><p>VARNA_v0.2_Reference_Codec.md</p><div class="doc-actions"><a href="#reference">Read online</a><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,460 bytes</summary><code>0015ae1b085d207dd300a49267cbafa52e64fa7d39225a42540d66fbea13dd49</code></details></article><article class="card"><small>Executable reference</small><h3>Script &amp; Vedic adapters</h3><p>VARNA_v0.2_Adapter_Specification.md</p><div class="doc-actions"><a href="#adapters">Read online</a><a href="docs/VARNA_v0.2_Adapter_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 15,278 bytes</summary><code>2eb9616508a76490f848ba60f5858e57c2673bc37cd70e72ce626f658c9b2444</code></details></article><article class="card"><small>Research review</small><h3>Śākhā evidence matrix</h3><p>VARNA_v0.2_Gate1_Evidence_Register.md</p><div class="doc-actions"><a href="#gate1">Read online</a><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 40,405 bytes</summary><code>8ee1925c285f1af92dcabae9c7d2a8e24f1dc0465d8254ce7b14d6cf49787965</code></details></article><article class="card"><small>Executable reference</small><h3>Compiled codec &amp; benchmarks</h3><p>VARNA_v0.2_Compiled_Codec.md</p><div class="doc-actions"><a href="#compiled">Read online</a><a href="docs/VARNA_v0.2_Compiled_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 7,874 bytes</summary><code>e062138b6ce7664ebc8d66c515779f87ad2e131cb105180bfaede13b3e9552ff</code></details></article><article class="card"><small>Executable reference</small><h3>RC2 release-gate report</h3><p>VARNA_v0.2_RC2_Closure.md</p><div class="doc-actions"><a href="#rc2">Read online</a><a href="docs/VARNA_v0.2_RC2_Closure.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 13,885 bytes</summary><code>6162b43730d25f05fc5ccaf610e3abd3beb7f240eb651dd29196209d1548b4c3</code></details></article><article class="card"><small>Executable reference</small><h3>Engine integration &amp; master TLV registry</h3><p>VARNA_v0.2_Engine_Integration.md</p><div class="doc-actions"><a href="#integration">Read online</a><a href="docs/VARNA_v0.2_Engine_Integration.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,858 bytes</summary><code>a732f942ed658c95218de96176487948ebe2e021eac58dd26bc0025048b9bf10</code></details></article><article class="card"><small>Executable reference</small><h3>Corpus resolution audit</h3><p>VARNA_v0.2_Corpus_Resolution_Audit.md</p><div class="doc-actions"><a href="#corpus">Read online</a><a href="docs/VARNA_v0.2_Corpus_Resolution_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,892 bytes</summary><code>adb07702d010e5a6768fe063ca2fe9f075076ab06fa371703dea96ea15aa4828</code></details></article><article class="card"><small>Executable reference</small><h3>Praṇava &amp; Vedic nasal notation</h3><p>VARNA_v0.2_Notation_Audit.md</p><div class="doc-actions"><a href="#notation">Read online</a><a href="docs/VARNA_v0.2_Notation_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 7,149 bytes</summary><code>d49383759097e19a9d6937751120cff2a35529b460ff9fd008d4ca60ffb72b40</code></details></article><article class="card"><small>Executable reference</small><h3>Residual markers &amp; pluta audit</h3><p>VARNA_v0.2_Residual_Audit.md</p><div class="doc-actions"><a href="#residual">Read online</a><a href="docs/VARNA_v0.2_Residual_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,637 bytes</summary><code>cbefa92404c9b1757af3417813d7593421175d8a111150ceef19f2ea82d74698</code></details></article><article class="card"><small>Executable reference</small><h3>Final residual evidence audit</h3><p>VARNA_v0.2_Final_Evidence_Audit.md</p><div class="doc-actions"><a href="#final-evidence">Read online</a><a href="docs/VARNA_v0.2_Final_Evidence_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,055 bytes</summary><code>534e4d6b982c19e9126e55d1664646a9c2c08f46002ec9e18e58f9d0df866bb2</code></details></article><article class="card"><small>Research review</small><h3>108 Upaniṣads reader &amp; locus research</h3><p>VARNA_v0.2_Upanishad_Reader.md</p><div class="doc-actions"><a href="#locus">Read online</a><a href="docs/VARNA_v0.2_Upanishad_Reader.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 3,749 bytes</summary><code>9c288a9e11871232452c28a02434fe797737a3115253b1de7b6f8e1b2887407a</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
+<section id="commentaries" class="page" data-title="108 Upaniṣads commentary register" tabindex="-1"><p class="source"><a href="docs/VARNA_v0.2_Upanishad_Commentary_Register.md" download>Download original Markdown ↓</a></p><h1 id="sanskrit-commentary-register--all-108-upaniṣads">Sanskrit commentary register — all 108 Upaniṣads</h1>
+<p><strong>Coverage: 108/108 works; 111 indexed commentary starts across eight volumes.</strong> The Adyar Library Sanskrit edition of Upaniṣadbrahmayogin’s commentary supplies a work-level witness for every work in the Muktikā catalogue. Three works have separately indexed pūrva and uttara parts.</p>
+<p><a href="reader/index.html">Open the reader</a> · <a href="reader/commentaries.json">Machine-readable register</a> · <a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf">Combined Sanskrit facsimile</a> · <a href="https://archive.org/details/108UpanishadsWithUpanishadBrahmamCommentary_201506">Alternate scan catalogue</a></p>
+<h2 id="source-and-scope">Source and scope</h2>
+<p>The 1936 Daśopaniṣads volume II master index, <strong>अष्टोत्तरशतोपनिषदाम् ईशादिक्रमसूची</strong>, was inspected in the combined facsimile (PDF pages 526–530). The table below transcribes each printed volume and start page and maps the original index order to the existing 108-work reader catalogue. The index is an original printed Sanskrit witness, not an inferred title match. The scan includes the Sanskrit text and commentary attributed to Upaniṣadbrahmayogin.</p>
+<p>The printed page numbers are not PDF viewer page numbers. Each link opens the relevant master-index scan page; volume links open that volume in the combined scan. The alternate scan uses a different layout. SHA-256 of the inspected combined PDF: <code>16230f2b6775ca1b5ef11224fe08e86bb08c663635bb2492e1fc00594d92921b</code>. The facsimile itself is linked, not redistributed.</p>
+<p>This is a complete <strong>work-level reference register</strong>, not a full digital transcription or verse-by-verse collation. The reader exposes this edition for every passage, while preserving previously verified locus-specific commentary and parallel-witness references separately. Do not interpret a work-level citation as proof of a specific reading or accent. The Sanskrit source, archived payloads, native IDs, masks, and Khagola wire remain unchanged.</p>
+<h2 id="volumes">Volumes</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Volume</th>
+<th>Combined scan entry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Daśopaniṣads, vol. I</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=1">PDF page 1</a></td>
+</tr>
+<tr class="even">
+<td>Daśopaniṣads, vol. II</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=515">PDF page 515</a></td>
+</tr>
+<tr class="odd">
+<td>Yoga Upaniṣads</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=1142">PDF page 1142</a></td>
+</tr>
+<tr class="even">
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=1749">PDF page 1749</a></td>
+</tr>
+<tr class="odd">
+<td>Vaiṣṇava Upaniṣads</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=2309">PDF page 2309</a></td>
+</tr>
+<tr class="even">
+<td>Śaiva Upaniṣads</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=2746">PDF page 2746</a></td>
+</tr>
+<tr class="odd">
+<td>Saṃnyāsa Upaniṣads</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=3160">PDF page 3160</a></td>
+</tr>
+<tr class="even">
+<td>Śākta Upaniṣads</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=3434">PDF page 3434</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="complete-reference-table">Complete reference table</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">No.</th>
+<th>Upaniṣad</th>
+<th>Volume</th>
+<th>Printed start page(s)</th>
+<th>Original index</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td><a href="reader/index.html#isha/1">ईशोपनिषत्</a></td>
+<td>Daśopaniṣads, vol. I</td>
+<td>1</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td><a href="reader/index.html#kena/1">केनोपनिषद्</a></td>
+<td>Daśopaniṣads, vol. I</td>
+<td>23</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td><a href="reader/index.html#katha/1">कठोपनिषद्</a></td>
+<td>Daśopaniṣads, vol. I</td>
+<td>57</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td><a href="reader/index.html#prashna/1">प्रश्नोपनिषत्</a></td>
+<td>Daśopaniṣads, vol. I</td>
+<td>129</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td><a href="reader/index.html#mundaka/1">मुण्डकोपनिषद्</a></td>
+<td>Daśopaniṣads, vol. I</td>
+<td>169</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td><a href="reader/index.html#mandukya/1">माण्डूक्योपनिषत्</a></td>
+<td>Daśopaniṣads, vol. I</td>
+<td>212</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td><a href="reader/index.html#taittiriya/1">तैत्तिरीयोपनिषत्</a></td>
+<td>Daśopaniṣads, vol. I</td>
+<td>323</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td><a href="reader/index.html#aitareya/1">ऐतरेयोपनिषद्</a></td>
+<td>Daśopaniṣads, vol. I</td>
+<td>386</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td><a href="reader/index.html#chandogya/1">छान्दोग्योपनिषद्</a></td>
+<td>Daśopaniṣads, vol. II</td>
+<td>1</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td><a href="reader/index.html#brihadaranyaka/1">बृहदारण्यकोपनिषत्</a></td>
+<td>Daśopaniṣads, vol. II</td>
+<td>226</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td><a href="reader/index.html#brahma/1">ब्रह्मोपनिषद्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>177</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td><a href="reader/index.html#kaivalya/1">कैवल्योपनिषद्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>46</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td><a href="reader/index.html#jabala/1">जाबालोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>38</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td><a href="reader/index.html#shvetashvatara/1">श्वेताश्वतरोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>175</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td><a href="reader/index.html#hamsa/1">हंसोपनिषद्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>559</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td><a href="reader/index.html#aruneya/1">आरुणेयोपनिषद्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>9</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td><a href="reader/index.html#garbha/1">गर्भोपनिषद्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>168</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td><a href="reader/index.html#narayana/1">नारायणाथर्वशिरउपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>167</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=526">PDF 526</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td><a href="reader/index.html#paramahamsa/1">परमहंसोपनिषद्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>171</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td><a href="reader/index.html#amritabindu/1">अमृतबिन्दूपनिषद्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>26</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td><a href="reader/index.html#amritanada/1">अमृतनादोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>11</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td><a href="reader/index.html#atharvashiras/1">अथर्वशिरउपनिषद्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>20</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td><a href="reader/index.html#atharvashikha/1">अथर्वशिखउपनिषद्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>10</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td><a href="reader/index.html#maitrayani/1">मैत्रायण्युपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>388</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td><a href="reader/index.html#kaushitaki-brahmana/1">कौषीतकिब्राह्मणोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>111</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td><a href="reader/index.html#brihajjabala/1">बृहज्जाबालोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>87</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27</td>
+<td><a href="reader/index.html#nrisimha-tapani/1">नृसिंहतापन्युपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>Pūrva 174; Uttara 223</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td><a href="reader/index.html#kalagnirudra/1">कालाग्निरुद्रोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>39</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">29</td>
+<td><a href="reader/index.html#maitreyi/1">मैत्रेय्युपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>193</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td><a href="reader/index.html#subala/1">सुबालोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>460</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td><a href="reader/index.html#kshurika/1">क्षुरिकोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>36</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">32</td>
+<td><a href="reader/index.html#mantrika/1">मान्त्रिकोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>225</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">33</td>
+<td><a href="reader/index.html#sarvasara/1">सर्वसारोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>444</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34</td>
+<td><a href="reader/index.html#niralamba/1">निरालम्बोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>181</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">35</td>
+<td><a href="reader/index.html#shuka-rahasya/1">शुकरहस्योपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>429</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">36</td>
+<td><a href="reader/index.html#vajrasuchika/1">वज्रसूच्युपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>416</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">37</td>
+<td><a href="reader/index.html#tejobindu/1">तेजोबिन्दूपनिषद्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>45</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">38</td>
+<td><a href="reader/index.html#nadabindu/1">नादबिन्दूपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>214</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">39</td>
+<td><a href="reader/index.html#dhyanabindu/1">ध्यानबिन्दूपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>186</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40</td>
+<td><a href="reader/index.html#brahmavidya/1">ब्रह्मविद्योपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>249</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">41</td>
+<td><a href="reader/index.html#yogatattva/1">योगतत्त्वोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>363</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">42</td>
+<td><a href="reader/index.html#atmabodha/1">आत्मबोधोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>98</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">43</td>
+<td><a href="reader/index.html#narada-parivrajaka/1">नारदपरिव्राजकोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>55</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=527">PDF 527</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">44</td>
+<td><a href="reader/index.html#trishikhi-brahmana/1">त्रिशिखिब्राह्मणोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>116</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">45</td>
+<td><a href="reader/index.html#sita/1">सीतोपनिषत्</a></td>
+<td>Śākta Upaniṣads</td>
+<td>89</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">46</td>
+<td><a href="reader/index.html#yoga-chudamani/1">योगचूडामण्युपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>337</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">47</td>
+<td><a href="reader/index.html#nirvana/1">निर्वाणोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>134</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">48</td>
+<td><a href="reader/index.html#mandala-brahmana/1">मण्डलब्राह्मणोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>273</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">49</td>
+<td><a href="reader/index.html#dakshinamurti/1">दक्षिणामूर्त्युपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>70</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50</td>
+<td><a href="reader/index.html#sharabha/1">शरभोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>166</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">51</td>
+<td><a href="reader/index.html#skanda/1">स्कन्दोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>508</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52</td>
+<td><a href="reader/index.html#tripadvibhuti-mahanarayana/1">त्रिपाद्विभूतिमहानारायणोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>86</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">53</td>
+<td><a href="reader/index.html#advayataraka/1">अद्वयतारकोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>1</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">54</td>
+<td><a href="reader/index.html#rama-rahasya/1">रामरहस्योपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>344</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">55</td>
+<td><a href="reader/index.html#rama-tapani/1">रामतापिन्युपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>Pūrva 305; Uttara 326</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">56</td>
+<td><a href="reader/index.html#vasudeva/1">वासुदेवोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>375</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">57</td>
+<td><a href="reader/index.html#mudgala/1">मुद्गलोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>378</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">58</td>
+<td><a href="reader/index.html#shandilya/1">शाण्डिल्योपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>518</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">59</td>
+<td><a href="reader/index.html#paingala/1">पैङ्गलोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>192</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">60</td>
+<td><a href="reader/index.html#bhikshuka/1">भिक्षुकोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>190</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">61</td>
+<td><a href="reader/index.html#maha/1">महोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>234</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">62</td>
+<td><a href="reader/index.html#shariraka/1">शारीरकोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>423</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">63</td>
+<td><a href="reader/index.html#yoga-shikha/1">योगशिखोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>390</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">64</td>
+<td><a href="reader/index.html#turiyatita-avadhuta/1">तुरीयातीतोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>51</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">65</td>
+<td><a href="reader/index.html#sannyasa/1">संन्यासोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>236</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">66</td>
+<td><a href="reader/index.html#paramahamsa-parivrajaka/1">परमहंसपरिव्राजकोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>161</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">67</td>
+<td><a href="reader/index.html#akshamalika/1">अक्षमालिकोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>1</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">68</td>
+<td><a href="reader/index.html#avyakta/1">अव्यक्तोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>1</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=528">PDF 528</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">69</td>
+<td><a href="reader/index.html#ekakshara/1">एकाक्षरोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>106</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">70</td>
+<td><a href="reader/index.html#annapurna/1">अन्नपूर्णोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>26</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">71</td>
+<td><a href="reader/index.html#surya/1">सूर्योपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>502</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">72</td>
+<td><a href="reader/index.html#akshi/1">अक्ष्युपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>1</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">73</td>
+<td><a href="reader/index.html#adhyatma/1">अध्यात्मोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>12</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">74</td>
+<td><a href="reader/index.html#kundika/1">कुण्डिकोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>27</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">75</td>
+<td><a href="reader/index.html#savitri/1">सावित्र्युपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>455</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">76</td>
+<td><a href="reader/index.html#atma/1">आत्मोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>90</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">77</td>
+<td><a href="reader/index.html#pashupatabrahma/1">पाशुपतब्रह्मोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>227</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">78</td>
+<td><a href="reader/index.html#parabrahma/1">परब्रह्मोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>149</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">79</td>
+<td><a href="reader/index.html#avadhuta/1">अवधूतोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>1</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">80</td>
+<td><a href="reader/index.html#tripura-tapini/1">त्रिपुरातापिन्युपनिषत्</a></td>
+<td>Śākta Upaniṣads</td>
+<td>11</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">81</td>
+<td><a href="reader/index.html#devi/1">देव्युपनिषत्</a></td>
+<td>Śākta Upaniṣads</td>
+<td>53</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">82</td>
+<td><a href="reader/index.html#tripura/1">त्रिपुरोपनिषत्</a></td>
+<td>Śākta Upaniṣads</td>
+<td>1</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">83</td>
+<td><a href="reader/index.html#katharudra/1">कठरुद्रोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>17</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">84</td>
+<td><a href="reader/index.html#bhavana/1">भावोपनिषत्</a></td>
+<td>Śākta Upaniṣads</td>
+<td>68</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">85</td>
+<td><a href="reader/index.html#rudra-hridaya/1">रुद्रहृदयोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>148</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">86</td>
+<td><a href="reader/index.html#yoga-kundalini/1">योगकुण्डल्युपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>307</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">87</td>
+<td><a href="reader/index.html#bhasma-jabala/1">भस्मजाबालोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>129</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">88</td>
+<td><a href="reader/index.html#rudraksha-jabala/1">रुद्राक्षजाबालोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>156</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">89</td>
+<td><a href="reader/index.html#ganapati/1">गणपत्यथर्वशीर्षोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>58</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">90</td>
+<td><a href="reader/index.html#darshana/1">दर्शनोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>152</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">91</td>
+<td><a href="reader/index.html#tarasara/1">तारसारोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>78</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">92</td>
+<td><a href="reader/index.html#mahavakya/1">महावाक्योपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>301</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">93</td>
+<td><a href="reader/index.html#panchabrahma/1">पञ्चब्रह्मोपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>79</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">94</td>
+<td><a href="reader/index.html#pranagnihotra/1">प्राणाग्निहोत्रोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>217</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=529">PDF 529</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">95</td>
+<td><a href="reader/index.html#gopala-tapani/1">गोपालतापिन्युपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>Pūrva 41; Uttara 58</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">96</td>
+<td><a href="reader/index.html#krishna/1">कृष्णोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>21</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">97</td>
+<td><a href="reader/index.html#yajnavalkya/1">याज्ञवल्क्योपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>213</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">98</td>
+<td><a href="reader/index.html#varaha/1">वराहोपनिषत्</a></td>
+<td>Yoga Upaniṣads</td>
+<td>464</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">99</td>
+<td><a href="reader/index.html#shatyayaniya/1">शाट्यायनीयोपनिषत्</a></td>
+<td>Saṃnyāsa Upaniṣads</td>
+<td>222</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td><a href="reader/index.html#hayagriva/1">हयग्रीवोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>383</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">101</td>
+<td><a href="reader/index.html#dattatreya/1">दत्तात्रेयोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>159</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">102</td>
+<td><a href="reader/index.html#garuda/1">गरुडोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>32</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">103</td>
+<td><a href="reader/index.html#kali-santarana/1">कलिसन्तरणोपनिषत्</a></td>
+<td>Vaiṣṇava Upaniṣads</td>
+<td>16</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">104</td>
+<td><a href="reader/index.html#jabali/1">जाबाल्युपनिषत्</a></td>
+<td>Śaiva Upaniṣads</td>
+<td>65</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">105</td>
+<td><a href="reader/index.html#saubhagyalakshmi/1">सौभाग्यलक्ष्म्युपनिषत्</a></td>
+<td>Śākta Upaniṣads</td>
+<td>105</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">106</td>
+<td><a href="reader/index.html#sarasvati-rahasya/1">सरस्वतीरहस्योपनिषत्</a></td>
+<td>Śākta Upaniṣads</td>
+<td>74</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">107</td>
+<td><a href="reader/index.html#bahvricha/1">बह्वृचोपनिषत्</a></td>
+<td>Śākta Upaniṣads</td>
+<td>61</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">108</td>
+<td><a href="reader/index.html#muktika/1">मुक्तिकोपनिषत्</a></td>
+<td>Sāmānya Vedānta Upaniṣads</td>
+<td>345</td>
+<td><a href="https://vedpuran.net/wp-content/uploads/2014/02/108-upanishads-with-upanishad-brahmam-commentary.pdf#page=530">PDF 530</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="documents" class="page" data-title="All documents" tabindex="-1"><h1>Document archive</h1><p>The current specification and reference supplement are updated; earlier reviews are preserved. The current candidate supersedes earlier wire proposals; reviews are retained as research history.</p><div class="cards"><article class="card"><small>Current candidate</small><h3>Candidate specification</h3><p>VARNA_v0.2_Candidate_Specification.md</p><div class="doc-actions"><a href="#core">Read online</a><a href="docs/VARNA_v0.2_Candidate_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 27,097 bytes</summary><code>d954ab6b4e716347ffa1f9ed0dccaddd7b25ffd42e1c92984a9febe9bfbcf825</code></details></article><article class="card"><small>Research review</small><h3>Design review</h3><p>VARNA_v0.2_Design_Review.md</p><div class="doc-actions"><a href="#review">Read online</a><a href="docs/VARNA_v0.2_Design_Review.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,898 bytes</summary><code>c753f5dac4e0b3429e153f4466ba7c7e92da782aa7cb75cb98040bac789592a2</code></details></article><article class="card"><small>Research review</small><h3>Validation &amp; phonetic audit</h3><p>VARNA_v0.2_Validation_and_Phonetic_Audit.md</p><div class="doc-actions"><a href="#audit">Read online</a><a href="docs/VARNA_v0.2_Validation_and_Phonetic_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,748 bytes</summary><code>b91ddd86e46494535700e3663293006294bc2137b8abeaf9d8015f7d10b637cd</code></details></article><article class="card"><small>Historical · wire-incompatible</small><h3>Historical draft v0.1</h3><p>VARNA_Binary_Encoding_v0.1.md</p><div class="doc-actions"><a href="#v01">Read online</a><a href="docs/VARNA_Binary_Encoding_v0.1.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,112 bytes</summary><code>b1b9fc3d1ab4266b758d5ff2b6f63b911ca886a2ee26aa3675090f8d6c62696d</code></details></article><article class="card"><small>Executable reference</small><h3>Reference codec &amp; tests</h3><p>VARNA_v0.2_Reference_Codec.md</p><div class="doc-actions"><a href="#reference">Read online</a><a href="docs/VARNA_v0.2_Reference_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,460 bytes</summary><code>0015ae1b085d207dd300a49267cbafa52e64fa7d39225a42540d66fbea13dd49</code></details></article><article class="card"><small>Executable reference</small><h3>Script &amp; Vedic adapters</h3><p>VARNA_v0.2_Adapter_Specification.md</p><div class="doc-actions"><a href="#adapters">Read online</a><a href="docs/VARNA_v0.2_Adapter_Specification.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 15,278 bytes</summary><code>2eb9616508a76490f848ba60f5858e57c2673bc37cd70e72ce626f658c9b2444</code></details></article><article class="card"><small>Research review</small><h3>Śākhā evidence matrix</h3><p>VARNA_v0.2_Gate1_Evidence_Register.md</p><div class="doc-actions"><a href="#gate1">Read online</a><a href="docs/VARNA_v0.2_Gate1_Evidence_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 40,405 bytes</summary><code>8ee1925c285f1af92dcabae9c7d2a8e24f1dc0465d8254ce7b14d6cf49787965</code></details></article><article class="card"><small>Executable reference</small><h3>Compiled codec &amp; benchmarks</h3><p>VARNA_v0.2_Compiled_Codec.md</p><div class="doc-actions"><a href="#compiled">Read online</a><a href="docs/VARNA_v0.2_Compiled_Codec.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 7,874 bytes</summary><code>e062138b6ce7664ebc8d66c515779f87ad2e131cb105180bfaede13b3e9552ff</code></details></article><article class="card"><small>Executable reference</small><h3>RC2 release-gate report</h3><p>VARNA_v0.2_RC2_Closure.md</p><div class="doc-actions"><a href="#rc2">Read online</a><a href="docs/VARNA_v0.2_RC2_Closure.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 13,885 bytes</summary><code>6162b43730d25f05fc5ccaf610e3abd3beb7f240eb651dd29196209d1548b4c3</code></details></article><article class="card"><small>Executable reference</small><h3>Engine integration &amp; master TLV registry</h3><p>VARNA_v0.2_Engine_Integration.md</p><div class="doc-actions"><a href="#integration">Read online</a><a href="docs/VARNA_v0.2_Engine_Integration.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,858 bytes</summary><code>a732f942ed658c95218de96176487948ebe2e021eac58dd26bc0025048b9bf10</code></details></article><article class="card"><small>Executable reference</small><h3>Corpus resolution audit</h3><p>VARNA_v0.2_Corpus_Resolution_Audit.md</p><div class="doc-actions"><a href="#corpus">Read online</a><a href="docs/VARNA_v0.2_Corpus_Resolution_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,892 bytes</summary><code>adb07702d010e5a6768fe063ca2fe9f075076ab06fa371703dea96ea15aa4828</code></details></article><article class="card"><small>Executable reference</small><h3>Praṇava &amp; Vedic nasal notation</h3><p>VARNA_v0.2_Notation_Audit.md</p><div class="doc-actions"><a href="#notation">Read online</a><a href="docs/VARNA_v0.2_Notation_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 7,149 bytes</summary><code>d49383759097e19a9d6937751120cff2a35529b460ff9fd008d4ca60ffb72b40</code></details></article><article class="card"><small>Executable reference</small><h3>Residual markers &amp; pluta audit</h3><p>VARNA_v0.2_Residual_Audit.md</p><div class="doc-actions"><a href="#residual">Read online</a><a href="docs/VARNA_v0.2_Residual_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 8,637 bytes</summary><code>cbefa92404c9b1757af3417813d7593421175d8a111150ceef19f2ea82d74698</code></details></article><article class="card"><small>Executable reference</small><h3>Final residual evidence audit</h3><p>VARNA_v0.2_Final_Evidence_Audit.md</p><div class="doc-actions"><a href="#final-evidence">Read online</a><a href="docs/VARNA_v0.2_Final_Evidence_Audit.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 11,055 bytes</summary><code>534e4d6b982c19e9126e55d1664646a9c2c08f46002ec9e18e58f9d0df866bb2</code></details></article><article class="card"><small>Research review</small><h3>108 Upaniṣads reader &amp; locus research</h3><p>VARNA_v0.2_Upanishad_Reader.md</p><div class="doc-actions"><a href="#locus">Read online</a><a href="docs/VARNA_v0.2_Upanishad_Reader.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 4,118 bytes</summary><code>c0d18dcee1816dc8c3f7dc9e795fa5679b8ce87965151443e2b176e9e249db24</code></details></article><article class="card"><small>Research review</small><h3>108 Upaniṣads commentary register</h3><p>VARNA_v0.2_Upanishad_Commentary_Register.md</p><div class="doc-actions"><a href="#commentaries">Read online</a><a href="docs/VARNA_v0.2_Upanishad_Commentary_Register.md" download>Markdown ↓</a></div><details><summary>SHA-256 · 30,205 bytes</summary><code>5debdf988ab815980913f6a625a420f680b649b024795371a75edddb5c0d2e0d</code></details></article></div><p><a href="https://github.com/JayaKumarPommala/VARNA/tree/varna-v0.2">Browse the GitHub branch ↗</a></p></section></main></div></div><div id="notice" role="status" aria-live="polite"></div>
 <script>
 (()=>{const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-section]')],rail=document.getElementById('rail'),search=document.getElementById('search'),menu=document.getElementById('mobile'),notice=document.getElementById('notice');document.querySelectorAll('table').forEach(t=>{const d=document.createElement('div');d.className='tablewrap';t.before(d);d.append(t);});document.body.classList.add('ready');function route(){const hash=decodeURIComponent(location.hash.slice(1)); const id=pages.some(x=>x.id===hash)?hash:'overview';pages.forEach(x=>x.hidden=x.id!==id);nav.forEach(x=>x.dataset.section===id?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));document.getElementById('crumb').textContent='VARṆA / '+pages.find(x=>x.id===id).dataset.title;window.scrollTo(0,0);rail.classList.remove('open');menu.setAttribute('aria-expanded','false');progress();}function progress(){const range=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(range>0?Math.min(100,scrollY/range*100):0)+'%';}function filter(){const q=search.value.trim().normalize('NFC').toLowerCase();let count=0;nav.forEach(a=>{const p=pages.find(x=>x.id===a.dataset.section);const hit=!q||(a.textContent+' '+p.textContent).normalize('NFC').toLowerCase().includes(q);a.hidden=!hit;if(hit)count++;});document.querySelectorAll('.group').forEach(g=>{g.hidden=![...g.querySelectorAll('a')].some(a=>!a.hidden);if(q){g.querySelector('.links').hidden=false;g.querySelector('button').setAttribute('aria-expanded','true');}});document.getElementById('noresult').hidden=count>0;}document.querySelectorAll('.group-toggle').forEach(b=>b.addEventListener('click',()=>{let open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));b.nextElementSibling.hidden=open;}));search.addEventListener('input',filter);document.getElementById('clear').addEventListener('click',()=>{search.value='';filter();search.focus();});menu.addEventListener('click',()=>{menu.setAttribute('aria-expanded',String(rail.classList.toggle('open')));});nav.forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))route();}));document.getElementById('copy').addEventListener('click',async()=>{const url=location.href.split('#')[0]+'#'+pages.find(p=>!p.hidden).id;try{await navigator.clipboard.writeText(url);notice.textContent='Link copied';}catch{prompt('Copy this link:',url);return;}setTimeout(()=>notice.textContent='',2000);});document.getElementById('print').addEventListener('click',()=>window.print());addEventListener('hashchange',route);addEventListener('scroll',progress,{passive:true});route();})();
 </script></body></html>

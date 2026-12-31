@@ -71,6 +71,22 @@ class LocusIndex:
         r=self.work(slug)['records'][n-1]
         if digest(r['sa'].encode())!=r['sha256']: raise ValueError('source digest mismatch')
         return r
+    def commentary_references(self,slug,n=None):
+        """Return work-level edition and optional separately verified locus links."""
+        if slug not in self.works: raise KeyError(slug)
+        reg=load(self.root/'commentaries.json')
+        entry=reg['works'][slug]
+        result={'scope':'work','source':reg['source'],'volume':reg['volumes'][entry['volume']],
+                'entry':entry,'locus_specific':[]}
+        if n is not None:
+            r=self.locus(slug,n); refs=load(self.root/'evidence-sources.json')
+            links={}
+            for e in r['evidence']:
+                key=e['evidence']
+                for label,url in refs.get(key,refs.get(key.split(':')[0],[])):
+                    if re.search(r'commentary|bhāṣya|khaṇḍārtha',label,re.I): links[url]=label
+            result['locus_specific']=[{'label':label,'url':url} for url,label in links.items()]
+        return result
     @staticmethod
     def searchable(record):
         t=bytearray(base64.b64decode(record['ids']))
