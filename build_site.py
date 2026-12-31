@@ -10,12 +10,13 @@ files=[
 ("audit","Validation & phonetic audit","VARNA_v0.2_Validation_and_Phonetic_Audit.md"),
 ("v01","Historical draft v0.1","VARNA_Binary_Encoding_v0.1.md"),
 ("reference","Reference codec & tests","VARNA_v0.2_Reference_Codec.md"),
-("adapters","Script & Vedic adapters","VARNA_v0.2_Adapter_Specification.md")]
+("adapters","Script & Vedic adapters","VARNA_v0.2_Adapter_Specification.md"),
+("gate1","Śākhā evidence matrix","VARNA_v0.2_Gate1_Evidence_Register.md")]
 candidate_ids=['core','evidence','nasal','framing','validation','release']
 candidate_labels=['6-bit core & grammar','Original Sanskrit evidence','Yama & Nāsikya','Container & extensions','Validation & vectors','Release gates']
 def render(md):
     result=subprocess.run(['pandoc','--from=gfm','--to=html','--wrap=none','--no-highlight'],input=md,text=True,capture_output=True,check=True)
-    return re.sub(r'href="(?:\.\./)?((?:reference|tests)/[^"]+)"', r'href="\1"', result.stdout).replace('href="VARNA_v0.2_Reference_Codec.md"', 'href="#reference"').replace('href="VARNA_v0.2_Adapter_Specification.md"', 'href="#adapters"')
+    return re.sub(r'href="(?:\.\./)?((?:reference|tests)/[^"]+)"', r'href="\1"', result.stdout).replace('href="VARNA_v0.2_Reference_Codec.md"', 'href="#reference"').replace('href="VARNA_v0.2_Adapter_Specification.md"', 'href="#adapters"').replace('href="VARNA_v0.2_Gate1_Evidence_Register.md"', 'href="#gate1"').replace('href="gate1-evidence.json"', 'href="docs/gate1-evidence.json"')
 def esc(s): return html.escape(s,quote=True)
 pages=[]
 menus=[]
@@ -33,10 +34,11 @@ overview='''<div class="hero"><div class="hero-copy"><div class="eyebrow">Sanskr
 <a class="card" href="#validation"><h3>Conformance</h3><p>Validation precedence, test vectors, and explicit distinctions between proposed and executed checks.</p><span>Inspect vectors →</span></a>
 <a class="card" href="#reference"><h3>Reference encoder & validator</h3><p>20 Yama coordinates, 100 stop/nasal cases, 22 error statuses and runnable Python reference.</p><span>Read test results →</span></a>
 <a class="card" href="#adapters"><h3>Script and Vedic adapters</h3><p>25 formats, 625 common-word ordered pairs and 361 explicit Vedic-bar pairs; exact Archive recovery.</p><span>Explore adapter coverage →</span></a>
-<a class="card" href="#documents"><h3>Document archive</h3><p>All six VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
+<a class="card" href="#gate1"><h3>Śākhā evidence matrix</h3><p>52 rule rows, Sanskrit and commentary witnesses, and exact unresolved gates.</p><span>Inspect Gate 1 →</span></a>
+<a class="card" href="#documents"><h3>Document archive</h3><p>All seven VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
 <h2>Separation of concerns</h2><div class="layers"><div><strong>Canonical core</strong><small>Native six-bit segment stream</small></div><div><strong>Grammar</strong><small>Pāṇinian rules and masks</small></div><div><strong>Vedic realization</strong><small>Svara, Yama, Nāsikya, timing</small></div><div><strong>Source fidelity</strong><small>Śākhā, edition and archived bytes</small></div></div><p>ITRANS, SLP1, IAST and Unicode are interoperability adapters, not core dependencies. Khagola's astronomical wire format stays unchanged.</p>'''
 page('overview','Overview',overview)
-navs=[('Start here',[('overview','Overview'),('documents','All documents')]),('Current candidate',list(zip(candidate_ids,candidate_labels))+[('reference','Reference codec & tests'),('adapters','Script & Vedic adapters')]),('Research history',[(x[0],x[1]) for x in files[1:4]])]
+navs=[('Start here',[('overview','Overview'),('documents','All documents')]),('Current candidate',list(zip(candidate_ids,candidate_labels))+[('reference','Reference codec & tests'),('adapters','Script & Vedic adapters'),('gate1','Śākhā evidence matrix')]),('Research history',[(x[0],x[1]) for x in files[1:4]])]
 content=(docs/files[0][2]).read_text()
 parts=re.split(r'(?m)(?=^## )',content)
 assert len(parts)==7

@@ -143,3 +143,5 @@ Freeze gates remain in the recommended order:
 5. Add independent compiled codec and compare raw bytes, original source recovery, and primary statuses for all historical and current vectors, including invalid inputs and resource limits. Expand the attested fixture corpus across all schools before freezing.
 
 No tag or license grant. License remains unconfirmed at the owner's explicit direction. Khagola's code and astronomical wire format remain untouched.
+
+**Gate 1 evidence update:** [Śākhā-specific Nāsikya and Dvirvacana Yama matrix](VARNA_v0.2_Gate1_Evidence_Register.md) tracks 52 separate profile/rule rows and explicitly distinguishes scholarly evidence from the unchanged RC1 executable registry. No profile 128 wire change or inferred Kāṇva permission.

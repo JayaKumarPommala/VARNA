@@ -28,6 +28,12 @@ Run `python -m unittest tests.test_codec -v` or `python -m reference --help` wit
 - 25 formats, 625 common-format ordered pairs, 361 explicit Vedic-bar pairs, 125 exact source-byte recovery cases. Unsupported target features or unresolved script distinctions fail closed; retain the original Archive sidecar.
 - Run `python -m unittest tests.test_codec tests.test_adapters -v` or `python -m reference.adapters --help`.
 
+## Gate 1 — Śākhā evidence matrix
+
+- [Original Sanskrit and commentary audit](docs/VARNA_v0.2_Gate1_Evidence_Register.md) · [52-row JSON register](docs/gate1-evidence.json).
+- 4 explicit permissions, 1 exclusion, 3 commentary-only attestations, 44 no assertions. These are evidence states, not new executable allocations. Gate remains open.
+- Run `python -m unittest discover -v` for full regression including matrix and profile 128 checks.
+
 ## Static site
 
 `index.html` is a standalone static file with embedded CSS and JavaScript. No server, external libraries, or build is needed to read it. The layout follows the project's ResearchPapers navigation style. To regenerate from the Markdown sources, install Pandoc and run `python3 build_site.py`. GitHub Pages can publish the root of the `varna-v0.2` branch.

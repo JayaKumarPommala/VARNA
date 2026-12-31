@@ -1,0 +1,43 @@
+"""Gate 1 evidence coverage and current RC1 fail-closed checks; synthetic."""
+import json
+import unittest
+from pathlib import Path
+from reference.codec import Document, Feature, TLV, nasal_tlv, encode_unchecked, decode, validate, uleb, RULES
+
+class Gate1Tests(unittest.TestCase):
+    def test_evidence_matrix(self):
+        data=json.loads((Path(__file__).parents[1]/'docs/gate1-evidence.json').read_text())
+        rows=data['rows']
+        keys={'nasikya','yama_insert','yama_modify','yama_dvirvacana'}
+        self.assertEqual(len(rows),52)
+        self.assertEqual({(r['profile_id'],r['rule_key']) for r in rows},{(p,k) for p in (*range(1,13),128) for k in keys})
+        self.assertEqual(sum(data['counts'].values()),52)
+        for r in rows:
+            p,k=r['profile_id'],r['rule_key']
+            if r['ruling_state']!='NO_ASSERTION':
+                self.assertTrue(r['primary_locator'])
+                self.assertNotEqual(r['authority_tier'],'none')
+            with self.subTest(profile=p,rule=k):
+                kind=2 if k=='nasikya' else 1
+                relation={'nasikya':1,'yama_insert':1,'yama_modify':2,'yama_dvirvacana':3}[k]
+                origin=46 if kind==2 else 0
+                rid={(4,'nasikya'):2,(4,'yama_insert'):1,(11,'yama_insert'):4}.get((p,k),0)
+                if rid: self.assertIn(rid,RULES)
+                doc=Document((origin,19),(Feature(0,tlvs=(nasal_tlv(kind,relation,origin,1,p,rid,1),)),),mode=1 if p==128 else 0,profile=p,source=b'opaque' if p==128 else None)
+                want=0 if rid else 11 if (p,k)==(2,'nasikya') else 14
+                self.assertEqual(int(validate(encode_unchecked(doc))),want)
+
+    def test_profile_128(self):
+        self.assertEqual(uleb(128),bytes.fromhex('80 01'))
+        original='अ॒'.encode()
+        doc=Document((25,),mode=1,profile=128,source=original)
+        self.assertEqual(decode(encode_unchecked(doc)).source,original)
+        self.assertEqual(int(validate(encode_unchecked(Document((25,),profile=128)))),14)
+        for provenance in (0,1):
+            t=nasal_tlv(2,1,46,1,128,0,provenance)
+            self.assertEqual(t.payload,bytes.fromhex('02 01 2E 01 80 01 00')+bytes([provenance]))
+            d=Document((46,19),(Feature(0,tlvs=(t,)),),mode=1,profile=128,source=original)
+            self.assertEqual(int(validate(encode_unchecked(d))),14)
+        bad=TLV(11,bytes.fromhex('02 01 2E 01 80'))
+        d=Document((46,19),(Feature(0,tlvs=(bad,)),),mode=1,profile=128,source=original)
+        self.assertEqual(int(validate(encode_unchecked(d))),16)
