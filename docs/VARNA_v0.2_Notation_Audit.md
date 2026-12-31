@@ -71,3 +71,5 @@ The 1,218 signs have additional search classifications, **not** newly resolved u
 All 64 IDs, nine Pāṇinian masks, Khagola's astronomical wire and the RC2 reference/compiled codecs are unchanged. No license grant is added.
 
 [Regression report](../integration/notation-audit/regression.json): 42 Python test methods passed (upstream integrations enabled), 12,993 Python–C++ differential checks passed with zero mismatches, and reference source hashes matched the frozen baseline.
+
+[Follow-up: all 681 remaining original markers](VARNA_v0.2_Residual_Audit.md) now have a focused audit, with 380 additional structural roles and 22 verified pluta annotations.

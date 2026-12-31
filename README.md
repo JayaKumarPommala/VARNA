@@ -66,3 +66,7 @@ Khagola's astronomical wire format is unchanged. The owner has directed that lic
 ## RC2 praṇava and nasal-sign audit
 
 - [1,218-position notation audit](docs/VARNA_v0.2_Notation_Audit.md) · [results](integration/notation-audit/results.json) · [ledger](integration/notation-audit/positions.csv). Separate search for ॐ and ꣳ contexts; no new inferred phonemes.
+
+## RC2 residual marker and pluta audit
+
+- [681-position final audit](docs/VARNA_v0.2_Residual_Audit.md) · [results](integration/residual-audit/results.json) · [ledger](integration/residual-audit/positions.csv). 380 additional structural roles and 22 separately indexed source-backed durations. No native rewrites.

@@ -1,0 +1,37 @@
+{
+  "baseline": "a1dd5e321b286d2872f427f63de8dd7612870465",
+  "positions": 681,
+  "original": {
+    "R06": 290,
+    "R07": 1,
+    "R10": 265,
+    "R09": 125
+  },
+  "roles": {
+    "chant_number": 97,
+    "confirmed_pluta": 22,
+    "dotted_run": 62,
+    "enumerated_number": 27,
+    "heading_colon": 37,
+    "ordinary_candrabindu": 1,
+    "other_rra": 3,
+    "reference_number": 19,
+    "reference_range": 66,
+    "rra_vocalic_r_sequence": 84,
+    "section_number": 64,
+    "separator_dot": 142,
+    "unresolved_colon": 3,
+    "unresolved_dot": 2,
+    "unresolved_number": 14,
+    "written_short_e": 1,
+    "written_short_o": 37
+  },
+  "new_structural_roles": 380,
+  "verified_pluta_annotations": 22,
+  "new_inferred_native_phonemes": 0,
+  "native_postings": 1294776,
+  "source_frames_unchanged": 8328,
+  "prior_tables_identical": true,
+  "integrity": "ok",
+  "ledger_sha256": "7dba2e1db9362b960e7253e640d7bc5aca9337dc570179fd3f1aceaa5426160e"
+}
