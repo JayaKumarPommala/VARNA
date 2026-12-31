@@ -22,7 +22,8 @@ files=[
 ("locus","108 Upaniṣads reader & locus research","VARNA_v0.2_Upanishad_Reader.md"),
 ("commentaries","108 Upaniṣads commentary register","VARNA_v0.2_Upanishad_Commentary_Register.md"),
 ("slices","Edition-scoped reading slices","VARNA_v0.2_Locus_Slices.md"),
-("knowledge","Morphology, semantics & knowledge graph","VARNA_v0.2_Knowledge_Index.md")]
+("knowledge","Morphology, semantics & knowledge graph","VARNA_v0.2_Knowledge_Index.md"),
+("expansion","Expanded grammar & Sanskrit commentaries","VARNA_v0.2_Knowledge_Expansion.md")]
 candidate_ids=['core','evidence','nasal','framing','validation','release']
 candidate_labels=['6-bit core & grammar','Original Sanskrit evidence','Yama & Nāsikya','Container & extensions','Validation & vectors','Release gates']
 def render(md):
@@ -57,10 +58,10 @@ overview='''<div class="hero"><div class="hero-copy"><div class="eyebrow">Sanskr
 <a class="card" href="#commentaries"><h3>Complete commentary register</h3><p>108 works, 111 indexed Sanskrit commentary starts across eight Adyar Library volumes.</p><span>Read source register →</span></a>
 <a class="card" href="#slices"><h3>Edition-scoped reading slices</h3><p>8,604 reading slices, exact citation and marker search, byte-preserving SQLite index.</p><span>Read API and verification →</span></a>
 <a class="card" href="reader/knowledge/index.html"><h3>Knowledge research index</h3><p>122,058 source spans, grammatical candidates, concepts and evidence-linked relationships.</p><span>Open research index →</span></a>
-<a class="card" href="#documents"><h3>Document archive</h3><p>All eighteen VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
+<a class="card" href="#expansion"><h3>Expanded grammar &amp; original Sanskrit commentaries</h3><p>44,882 candidate-bearing occurrences and 1,202 commentary sections from eight works.</p><span>Explore expansion →</span></a><a class="card" href="#documents"><h3>Document archive</h3><p>All nineteen VARṆA Markdown documents, including earlier drafts and research reviews.</p><span>Browse documents →</span></a></div>
 <h2>Separation of concerns</h2><div class="layers"><div><strong>Canonical core</strong><small>Native six-bit segment stream</small></div><div><strong>Grammar</strong><small>Pāṇinian rules and masks</small></div><div><strong>Vedic realization</strong><small>Svara, Yama, Nāsikya, timing</small></div><div><strong>Source fidelity</strong><small>Śākhā, edition and archived bytes</small></div></div><p>ITRANS, SLP1, IAST and Unicode are interoperability adapters, not core dependencies. Khagola's astronomical wire format stays unchanged.</p>'''
 page('overview','Overview',overview)
-navs=[('Start here',[('overview','Overview'),('documents','All documents')]),('Current candidate',list(zip(candidate_ids,candidate_labels))+[('reference','Reference codec & tests'),('adapters','Script & Vedic adapters'),('gate1','Śākhā evidence matrix'),('compiled','Compiled codec & benchmarks'),('rc2','RC2 release-gate report'),('integration','Engine integration & master TLV registry'),('corpus','Corpus resolution audit'),('notation','Praṇava & Vedic nasal notation'),('residual','Residual markers & pluta audit'),('final-evidence','Final residual evidence audit'),('locus','Upaniṣads reader & locus'),('commentaries','108-work commentary register'),('slices','Reading slices & citation index'),('knowledge','Morphology, semantics & graph')]),('Research history',[(x[0],x[1]) for x in files[1:4]])]
+navs=[('Start here',[('overview','Overview'),('documents','All documents')]),('Current candidate',list(zip(candidate_ids,candidate_labels))+[('reference','Reference codec & tests'),('adapters','Script & Vedic adapters'),('gate1','Śākhā evidence matrix'),('compiled','Compiled codec & benchmarks'),('rc2','RC2 release-gate report'),('integration','Engine integration & master TLV registry'),('corpus','Corpus resolution audit'),('notation','Praṇava & Vedic nasal notation'),('residual','Residual markers & pluta audit'),('final-evidence','Final residual evidence audit'),('locus','Upaniṣads reader & locus'),('commentaries','108-work commentary register'),('slices','Reading slices & citation index'),('knowledge','Morphology, semantics & graph'),('expansion','Expanded grammar & Sanskrit commentary')]),('Research history',[(x[0],x[1]) for x in files[1:4]])]
 content=(docs/files[0][2]).read_text()
 parts=re.split(r'(?m)(?=^## )',content)
 assert len(parts)==7

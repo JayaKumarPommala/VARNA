@@ -82,3 +82,7 @@ Khagola's astronomical wire format is unchanged. The owner has directed that lic
 ## Knowledge research index
 
 [Open morphology, concepts and graph search](reader/knowledge/index.html) · [Specification and coverage](docs/VARNA_v0.2_Knowledge_Index.md). All 108 works indexed; 122,058 written lexical occurrences, 18,560 candidate-bearing occurrences, 53 editorial concepts. Unresolved forms remain searchable without inferred analyses.
+
+### Expanded grammatical and commentary research
+
+[Expanded search](reader/knowledge/index.html) · [Original Sanskrit commentary search](reader/knowledge/commentary/index.html) · [Coverage, methods and limits](docs/VARNA_v0.2_Knowledge_Expansion.md). The additive expansion covers 44,882 of 122,058 written occurrences with candidates; 77,176 remain open. Eight works have 1,202 source-anchored commentary sections. Commentary data licensing is separate; the software license remains unconfirmed.
