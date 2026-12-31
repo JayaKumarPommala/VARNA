@@ -21,6 +21,12 @@ The current specification, reference supplement and adapter report are updated; 
 
 Run `python -m unittest tests.test_codec -v` or `python -m reference --help` with Python 3.10+.
 
+## Independent compiled RC1 codec
+
+- [C++17 codec and performance report](docs/VARNA_v0.2_Compiled_Codec.md) · [implementation](compiled/codec.cpp) · [C ABI](compiled/codec.h).
+- [Differential results](compiled/conformance.json) · [benchmark measurements](compiled/benchmark-results.json). Native implementation is independent of Python; ctypes is only a harness.
+- Run `python -m compiled.check` (requires a C++17 compiler and OpenSSL libcrypto development headers). The existing Python codec remains the reference; TLV 13 and Rule 06 are still provisional, not registered.
+
 ## Script and transliteration adapters
 
 - [Adapter specification and test report](docs/VARNA_v0.2_Adapter_Specification.md)
