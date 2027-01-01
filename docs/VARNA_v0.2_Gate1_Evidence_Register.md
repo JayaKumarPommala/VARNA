@@ -297,3 +297,13 @@ further identify exceptions for r/h and stops following ūṣman/antastha.
 Do not reduce IV.101 to a blanket stop+nasal rule. Weber comparison,
 independent Kāṇva authorization, exception precedence and the full relation-3
 registry promotion remain open. Rule 06 remains unallocated.
+
+### Production review — direct facsimile constraints
+
+The supplied Madras volume, printed p.321 (PDF p.325), explicitly limits the VIII.35 exclusion to Mādhyandina. Anantabhaṭṭa ends the gloss: **माध्यन्दिनानामिति ग्रहणात् काण्वादेर्न निषेधः**. That is a statement of non-exclusion, not a positive post-ha conditioning rule for Kāṇva. Printed p.316 (PDF p.320), VIII.23, Uvaṭa refers to the Ṛk tradition: **अयमृक्शाखायां प्रसिद्धः**. Together these do not justify activating Kāṇva rule permissions. This is a re-verification of the preceding audit, not a new rule.
+
+The uploaded Whitney volume (SHA-256 `e74cc1d3953e6440bc38f4721e8d436a1ecf662df23718e479ed477b883bc003`) supplies new direct commentary evidence at printed p.389 (PDF p.278), XXI.12. The original Sanskrit appears in Roman transcription in the footnote: *prathamasparśāt prathamanāsikyaḥ; dvitīyād dvitīyaḥ; evam anyatrāpi*. This corroborates four stop-column classes, not twenty independent core symbols. Whitney also explicitly cross-references XIV.24 on duplication in these groups. The [TITUS mūla](https://titus.uni-frankfurt.de/texte/etcs/ind/aind/ved/yvs/tp/tpt.htm) has XIV.23–24 as *savarṇasavargīyaparaḥ* / *nānuttama uttamaparaḥ*; XIV.25–28 introduces alternative authorities. The cross-rule context matters: this is not a blanket permission to materialize a doubled yama in every stop/nasal pair.
+
+The supplied scan jumps directly from printed p.389 (PDF p.278) to printed p.391 (PDF p.279); thus the XXI.14 mūla and its full original commentary beginning on printed p.390 are not available in this scan. The continuation on p.391 explicitly distinguishes nasalization of ha in the commentator's analysis from the editor's interposed transition analysis, and records variant G and M manuscript readings. This is direct evidence of analytical divergence, not proof of a universal nasalized-ha rule. The existing restricted relation-1 rule is retained; no new relation or slot-63 ID is allocated. Exact phonetic/acoustic realization remains undetermined. The full p.390 and independent branch witness are still needed to resolve this issue.
+
+No additional executable rule IDs, pitch mapping, or permanent slot-63 codes were assigned. This review does not certify a complete Śikṣā/Prātiśākhya collation.

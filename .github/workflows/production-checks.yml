@@ -1,0 +1,31 @@
+name: VARNA production checks
+on:
+  push:
+    branches: [varna-v0.2]
+  pull_request:
+    branches: [varna-v0.2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native build dependencies
+        run: sudo apt-get update && sudo apt-get install -y g++ libssl-dev
+      - name: Self-contained regression (external evidence tests not included)
+        run: python -m tests.run_public_regression
+      - name: Differential codec
+        run: python -m compiled.check
+      - name: Native C bridge
+        run: |
+          gcc -std=c11 -Wall -Wextra -c integration/check_native.c -o /tmp/bridge.o
+          g++ -std=c++17 -O2 compiled/codec.cpp /tmp/bridge.o -lcrypto -o /tmp/bridge
+          /tmp/bridge
+      - name: ASan, UBSan and LeakSanitizer (eight threads)
+        run: python -m tests.production_stress --sanitize

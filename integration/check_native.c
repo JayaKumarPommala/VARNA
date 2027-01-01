@@ -19,5 +19,19 @@ int main(void) {
         Result v=varna_bitengine_view(raw,r.size,out,sizeof out);
         assert(!v.status&&v.size==n&&!memcmp(t,out,n)); checks++;
     }
+    /* An Archive barrier must reject without publishing even a partial view. */
+    uint8_t opaque[]={25,57,25}, source[]={0xff};
+    uint64_t map[]={1,1,0,1};
+    VDoc archived={opaque,3,0,0,1,128,1,source,1,map,1};
+    Result a=varna_encode(&archived,0,raw,sizeof raw);assert(!a.status);
+    memset(out,0xa7,sizeof out);
+    Result v=varna_bitengine_view(raw,a.size,out,sizeof out);
+    assert(v.status==19&&v.level==12);
+    for(unsigned i=0;i<sizeof out;i++)assert(out[i]==0xa7);
+    checks++;
+    v=varna_bitengine_view(raw,a.size,out,2);
+    assert(v.status==22&&v.size==3);
+    for(unsigned i=0;i<sizeof out;i++)assert(out[i]==0xa7);
+    checks++;
     printf("%u native numeric checks passed\n",checks);
 }

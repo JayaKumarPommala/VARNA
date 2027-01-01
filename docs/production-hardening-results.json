@@ -1,0 +1,93 @@
+{
+  "baseline": "822c4cf5c833502dd3f0ec40a7a0ff48fe890830",
+  "full_regression": {
+    "panini_commit": "aba3c2da1f81c2dd813bb7a90798413067a68b8c",
+    "heritage_sha256": "b47f05f5f91552284e71caf7d808415b9b1776087aeb778cddf001bf10f07955",
+    "khagola_library_sha256": "d8c71250177657c5ea9cd38d8d84b4f6946fe44f2d6df1aa0c5708a78056994f",
+    "tests": 126,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unexpected_successes": 0,
+    "passed": 126,
+    "success": true
+  },
+  "frozen_baseline_separate_test": {
+    "tests": 1,
+    "passed": 1,
+    "files": 117
+  },
+  "differential": {
+    "checks": 12993,
+    "groups": {
+      "22_statuses": 22,
+      "golden_status_frames": 22,
+      "100_yama": 100,
+      "valid_exact_roundtrip": 1668,
+      "gate1_exact_frames": 13,
+      "worked_vectors": 10,
+      "52_gate1": 52,
+      "45_shaunaka": 45,
+      "rc2_metadata": 171,
+      "all_slots_padding": 704,
+      "seeded_valid": 400,
+      "feature_archive_nested": 20,
+      "truncation": 736,
+      "single_bit_mutation": 5888,
+      "adapter_common_archives": 25,
+      "adapter_accent_archives": 19,
+      "attested_verse_archive": 1,
+      "byte_recovery_archives": 125,
+      "random_tlv": 1300,
+      "header_mutation_crc_repaired": 300,
+      "standalone_encode": 832,
+      "standalone_decode": 2208
+    },
+    "statuses": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "mismatches": 0
+  },
+  "native_bridge_checks": 4155,
+  "khagola_comparisons": 648,
+  "native_optimized": {
+    "workers": 8,
+    "mutation_iterations": 160000,
+    "receipt_cycles": 8000,
+    "segments_per_receipt": 10000,
+    "elapsed_ms": 740
+  },
+  "native_asan_ubsan": {
+    "workers": 8,
+    "mutation_iterations": 160000,
+    "receipt_cycles": 8000,
+    "segments_per_receipt": 10000,
+    "elapsed_ms": 11470
+  },
+  "leak_sanitizer": "local run failed to initialize (ptrace); disabled in ASan/UBSan rerun; hosted workflow requires leak check",
+  "bitengine_repo": "connector 404; isolated C bridge only",
+  "scholarly_gate": "not complete; no unsupported rule promotion",
+  "license": "unconfirmed"
+}

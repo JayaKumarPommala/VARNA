@@ -18,7 +18,7 @@ class Record(C.Structure):
 class Doc(C.Structure):
     _fields_=[('tokens',P),('n',U),('records',C.POINTER(Record)),('count',U),('mode',C.c_int),('profile',U),('archive',C.c_int),('source',P),('source_len',U),('maps',C.POINTER(U)),('map_count',U)]
 def build(path):
-    run([os.environ.get('CXX','g++'),'-std=c++17','-O3','-DNDEBUG','-fPIC','-shared',str(Path(__file__).with_name('codec.cpp')),'-lcrypto','-o',str(path)],check=True)
+    run([os.environ.get('CXX','g++'),'-std=c++17','-O3','-DNDEBUG','-fPIC','-shared',str(Path(__file__).with_name('codec.cpp')),str(Path(__file__).with_name('integrity.cpp')),'-lcrypto','-o',str(path)],check=True)
 def buf(raw): return (B*len(raw)).from_buffer_copy(raw)
 def options(limits=None,require_unique=None,target_features=None):
     names=('tokens','records','bytes','depth','candidates','components','points')

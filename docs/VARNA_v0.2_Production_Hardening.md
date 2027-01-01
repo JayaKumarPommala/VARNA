@@ -1,0 +1,46 @@
+# VARṆA RC2 — production hardening and release gates
+
+**Status: bounded production candidate.** Neither a complete scholarly standard nor a general production certification. The 64 native IDs, nine raw Pāṇinian masks, binary RC2 format, stored reader corpus and Khagola wire are unchanged. Software licensing remains unconfirmed at the owner's instruction.
+
+## Native full-frame integrity (additive C ABI)
+
+`compiled/integrity.h` and `compiled/integrity.cpp` implement the existing Python detached receipt contract with OpenSSL SHA-256, HMAC-SHA256 and constant-time digest comparison. The new entry points are `varna_seal_frame_v1` and `varna_verify_frame_v1`. Link both `compiled/codec.cpp` and `compiled/integrity.cpp` with libcrypto using C++17. The original codec ABI and error codes 0–22 are unaffected.
+
+- Receipt fields: byte length, 32 digest bytes, 32 authentication bytes, and authenticated flag. Struct memory layout is **not** a portable serialization format. Python's hexadecimal digests map directly to these raw 32-byte arrays.
+- HMAC domain and message: existing NUL-terminated domain `VARNA-RC2-frame-receipt-v1`, 64-bit big-endian frame length, 32-bit big-endian context length, context bytes, digest bytes. Use at least 32 secret random key bytes. Context max 4096 bytes, frame max 16 MB, default codec ceilings. An unkeyed receipt must come from independently trusted storage.
+- Receipt return values: 0 success; 1 invalid argument or receipt mismatch; 2 cryptographic API failure; 3 codec failure (original codec Result with status and level). No receipt publication on failure. When verifying, receipt authentication and entire-frame digest are checked before structural validation; no silent downgrade from HMAC.
+- Buffer ownership remains with caller. Keep frame, receipt and key immutable during calls, avoid aliasing input/output, and use a distinct result/receipt per concurrent invocation. This API does not provide a key store, key rotation, freshness, or replay database; bind expected unique record/version in context and independently enforce freshness. Authenticity does not establish scholarly correctness.
+- Existing decoders can still process unsealed RC2 frames. Production consumers must explicitly call verification before accepting untrusted input. No changes to archived bytes or the wire header.
+
+## Native bridge atomicity
+
+The prior C numeric bridge decoded straight into caller output and only then rejected an opaque token (57). The new bridge queries capacity, decodes into private bounded scratch storage, checks barriers, and only then publishes the output. Insufficient capacity and opaque barriers leave the caller buffer untouched; successful results retain the same numeric output. This adds a validation pass and allocation, so the historical codec timing is not a measurement of the revised bridge. The independently tested Java view and C ABI still are not an in-tree BitEngine integration: the repository connector returned 404.
+
+## Regression automation and compatibility
+
+- `tests/run_full_regression.py` resolves either the Pāṇini checkout root or package parent before validating the pinned revision. It requires all four dependency paths, rejects skips, and reports exact dependency hashes. The initial invocation with a checkout root exposed a package-path defect and two errors; the runner was fixed before the final run.
+- `tests/run_public_regression.py` names the ten external tests excluded from hosted CI. Every other test must run; unexpected skips, errors or missing exclusion IDs fail. This is deliberately a public subset, not a substitute for the complete dependency-required release gate.
+- `tests/frozen-baseline.json` pins unchanged public reader data, code and registry bytes to the previous verified tree. `tests/test_frozen_baseline.py` verifies this; native differential tests independently verify wire identities and all status codes.
+- `tests/production_stress.py` builds a native eight-thread harness; mutation iterations include random bytes, truncations, bit flips, multi-byte corruption and repaired header CRC. For every frame it checks agreement between validation and re-encoding, exact valid-frame output, and atomic failure. It also seals, authenticates, and tampers with 10,000-token frames in each thread. This is a finite deterministic stress run, not exhaustive fuzzing or a long-duration service test.
+- The proposed hosted CI workflow runs the public subset, differential tests, C bridge, and ASan/UBSan/LeakSanitizer. Local LeakSanitizer failed to initialize due to ptrace restrictions; ASan/UBSan was rerun with leak detection disabled. No leak-free claim or hosted CI pass is made without actual execution.
+
+## Scholarly gate disposition
+
+See the [Sanskrit and facsimile register](VARNA_v0.2_Gate1_Evidence_Register.md), latest production review. Direct reinspection confirms the Kāṇva non-exclusion, not positive authorization. Taittirīya XXI.12 original commentary confirms stop-column ordering; XXI.14 remains analytically divergent and the supplied scan omits printed p.390. Rule 06 requires the complete cross-rule exception and branch-specific authorization; the school-specific pitch profiles must be checked against actual notation systems. Permanent extension IDs remain unallocated where phonetic independence is not established. No synthetic matrix is represented as an attested chant.
+
+The morphology and commentary evidence layers still have open candidate counts, rather than silently resolving all written occurrences. Existing 108-work source coverage is not equivalent to fully transcribed original commentaries or selected morphological readings. No files or citations were invented to close these items. The user can evaluate new evidence through the separate research register without migrating the wire.
+
+## Executed production-hardening run
+
+| Verification | Result |
+|---|---|
+| Dependency-required regression (all external tests included) | 126/126, zero skips/errors/failures |
+| Frozen baseline test (run separately after discovery) | 1/1; 117 protected files identical |
+| Python/C++ differential | 12,993, zero mismatches; statuses 0–22 |
+| C bridge numeric and atomic failure checks | 4,155 |
+| Actual pinned Khagola direct-versus-bridge | 648/648 |
+| Optimized native stress | 160,000 mutation iterations; 8,000 receipt cycles; eight threads |
+| ASan/UBSan stress | same counts, no ASan/UBSan findings; leak detection disabled due to ptrace |
+| Native Python receipt interoperability | all four tests passed (included in full suite) |
+
+[Machine-readable executed results](production-hardening-results.json). Optimized stress took 740 ms and ASan/UBSan 11,470 ms in this particular bounded harness (not a sustained service benchmark). A receipt cycle seals, verifies, then verifies a tampered frame and restores the original. Each cycle uses 10,000 tokens. No new core codec implementation change or regression status reassignment was necessary.

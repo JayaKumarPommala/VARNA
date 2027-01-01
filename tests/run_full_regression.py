@@ -30,6 +30,12 @@ def preflight():
         path=Path(value).resolve(strict=True)
         paths[key]=path
     panini=paths['VARNA_PANINI_PATH']
+    # Accept the checkout root or the actual Python package parent.
+    if not (panini/'sanskrit_engine').is_dir():
+        panini=panini/'sanskrit-engine'
+    if not (panini/'sanskrit_engine'/'__init__.py').is_file():
+        raise ValueError('Pāṇini package parent not found')
+    os.environ['VARNA_PANINI_PATH']=str(panini)
     if subprocess.check_output(['git','-C',str(panini),'rev-parse','HEAD'],text=True).strip()!=PANINI:
         raise ValueError('Pāṇini revision mismatch')
     subprocess.run(['git','-C',str(panini),'diff','--quiet','HEAD','--'],check=True)
