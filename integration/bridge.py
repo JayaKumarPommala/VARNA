@@ -5,8 +5,8 @@ from types import MappingProxyType
 import sqlite3
 import unicodedata
 
-from reference.codec import CodecError, Reader, decode, pack_tokens
-from reference.adapters import roman, names, semis
+from reference.codec import CodecError, Reader, VOWELS, decode, pack_tokens
+from reference.adapters import roman, names, semis, script, scripts
 
 MASKS = MappingProxyType({
     'ac':0x0000007AAA000000, 'hal':0x00007F8001FFFFFF,
@@ -77,21 +77,83 @@ class SearchIndex:
     def close(self): self.db.close()
     @staticmethod
     def _legacy_vowel_guards(d):
-        # Previously persisted adapter-rc1 archives are immutable. Suppress only
-        # directly evidenced phantom a before an opaque dependent vowel sign.
+        # Preserve historical frames but suppress source-evidenced false vowels.
+        # Do not infer a vowel from a malformed cluster or an independent letter.
         guarded=set()
         if d.source is not None:
             for i,n,b,l in d.source_map:
-                if not (i>=2 and n==1 and d.tokens[i-1]==25 and d.tokens[i]==57): continue
+                if not (i>=2 and n==1 and d.tokens[i-1] in VOWELS and d.tokens[i]==57): continue
                 if d.tokens[i-2] not in (*range(25),*range(39,47),51,52): continue
                 try: raw=d.source[b:b+l].decode('utf-8')
                 except UnicodeDecodeError: continue
+                if not raw: continue
                 preceding=d.source[max(0,b-4):b].decode('utf-8',errors='ignore')[-1:]
-                label=unicodedata.name(preceding,'') if preceding else ''
-                # An explicitly written independent a is not the implicit vowel.
-                if raw and 'VOWEL SIGN' in unicodedata.name(raw[0],'') and label.rpartition(' LETTER ')[2] in (*names,*semis,'LLA'):
+                before=unicodedata.name(preceding,'') if preceding else ''
+                first=unicodedata.name(raw[0],'')
+                consonant=before.rpartition(' LETTER ')[2] in (*names,*semis,'LLA')
+                # Original RC1 guard applies across supported Indic scripts.
+                if d.tokens[i-1]==25 and 'VOWEL SIGN' in first and consonant:
                     guarded.add(i-1)
+                # RC1/RC2 also emitted the first *explicit* vowel of a
+                # conflicting Devanagari suffix. Require direct adjacent
+                # source evidence, including NFD clusters that overlap a sign.
+                elif d.tokens[i-1]!=25:
+                    vowel_sign=lambda ch: unicodedata.name(ch,'').startswith('DEVANAGARI VOWEL SIGN ')
+                    virama=lambda ch: ch=='्'
+                    if ((preceding and vowel_sign(preceding) and (vowel_sign(raw[0]) or virama(raw[0])))
+                        or (consonant and before.startswith('DEVANAGARI LETTER ')
+                            and vowel_sign(raw[0]) and len(raw)>1
+                            and (vowel_sign(raw[1]) or virama(raw[1])))):
+                        guarded.add(i-1)
         return guarded
+
+    @staticmethod
+    def _exact_context(d):
+        """Unresolved accent attachments and registered cross-token feature spans."""
+        unknown=set(); edges=set(); unresolved=set()
+        for f in d.features:
+            for tlv in f.tlvs:
+                if tlv.type==5 and tlv.payload[0]==2 and d.tokens[f.index]==57:
+                    # An undecoded mark after a vowel or its coda cannot prove
+                    # an exact accent reading, even if an earlier mark parsed.
+                    unresolved.add(f.index)
+                elif tlv.type==11:
+                    r=Reader(tlv.payload); r.take(3)
+                    edges.add((f.index,f.index+r.var()))
+                elif tlv.type==3 and tlv.payload[1]==1:
+                    edges.add((f.index,f.index+1))
+        # Historical adapters did not tag every unknown Unicode combining
+        # mark. Require literal source-cluster evidence in that case, not
+        # a guessed accent value. An unrelated punctuation mark is not one.
+        if d.source is not None:
+            for i,n,b,l in d.source_map:
+                if n!=1 or i==0 or d.tokens[i]!=57 or i in unresolved: continue
+                prev=d.tokens[i-1]
+                if prev not in VOWELS and prev not in (47,48,49,50): continue
+                try: raw=unicodedata.normalize('NFD',d.source[b:b+l].decode('utf-8'))
+                except UnicodeDecodeError: continue
+                if not raw or not unicodedata.category(raw[-1]).startswith('M'): continue
+                if unicodedata.category(raw[0]).startswith('M'):
+                    unresolved.add(i); continue
+                # Source maps may encompass the whole inherited NFD cluster.
+                glyphs={unicodedata.normalize('NFD',m[prev]) for m in roman.values() if prev in m}
+                for fmt in scripts:
+                    sc=script(fmt)
+                    for mapping in (sc.independent,sc.dependent,sc.signs):
+                        if mapping.get(prev): glyphs.add(mapping[prev])
+                    if prev==25 and i>=2 and sc.cons.get(d.tokens[i-2]):
+                        glyphs.add(sc.cons[d.tokens[i-2]])
+                if any(g and raw.startswith(g) and raw[len(g):]
+                       and all(unicodedata.category(c).startswith('M') for c in raw[len(g):])
+                       for g in glyphs):
+                    unresolved.add(i)
+        for i in unresolved:
+            j=i-1
+            while j>=0 and d.tokens[j] in (47,48,49,50): j-=1
+            if j>=0 and d.tokens[j] in VOWELS:
+                unknown.update(range(j,i))
+        return unknown,edges
+
     def add(self, locator, raw, *, receipt=None, key=None, context=b'', verified_bundle=None):
         if self.require_receipt or receipt is not None:
             from vrc_engine.integrity import verify_frame
@@ -127,7 +189,8 @@ class SearchIndex:
         return Frame(row[0])
     def find(self, query, *, exact_features=False, exact_profile=False):
         """Return (source ID, start, end) in token coordinates, never padding bits.
-        Default explicitly means base-token matching; feature-exact compares annotations.
+        Default means base-token matching. Feature-exact additionally rejects
+        unresolved adjacent accent marks and clipped registered feature spans.
         """
         q=Frame(query); t=q.tokens(); d=q.document()
         if not t: raise ValueError('empty query')
@@ -135,18 +198,23 @@ class SearchIndex:
             raise CodecError(19,12,'query contains unresolved analysis')
         if d.features and not exact_features:
             raise CodecError(15,12,'annotated query requires exact_features=True')
-        cached_sid=None; source=None; guards=set()
+        cached_sid=None; source=None; guards=set(); unknown=set(); edges=set()
+        needs_guards=any(x in VOWELS for x in t)
         for sid,start in self.db.execute('SELECT source_id,pos FROM varna_token WHERE token=? ORDER BY source_id,pos',(t[0],)):
             rows=self.db.execute('SELECT token FROM varna_token WHERE source_id=? AND pos>=? AND pos<? ORDER BY pos',(sid,start,start+len(t)))
             if tuple(x[0] for x in rows)!=t: continue
-            if exact_profile or exact_features or 25 in t:
+            if exact_profile or exact_features or needs_guards:
                 if cached_sid!=sid:
                     source=self.frame(sid).document(unique=False)
-                    guards=self._legacy_vowel_guards(source) if 25 in t else set()
+                    guards=self._legacy_vowel_guards(source) if needs_guards else set()
+                    if exact_features: unknown,edges=self._exact_context(source)
                     cached_sid=sid
-                if 25 in t and any(start<=i<start+len(t) for i in guards): continue
+                if guards and any(start<=i<start+len(t) for i in guards): continue
                 if exact_profile and source.profile!=d.profile: continue
             if exact_features:
+                end=start+len(t)
+                if any(start<=i<end for i in unknown): continue
+                if any((start<=a<end)!=(start<=b<end) for a,b in edges): continue
                 from dataclasses import replace
                 f=source.features
                 if tuple(replace(x,index=x.index-start) for x in f if start<=x.index<start+len(t))!=d.features: continue

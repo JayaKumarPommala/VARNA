@@ -5,12 +5,14 @@ import gzip
 import json
 from pathlib import Path
 from reference.adapters import ingest
+from integration.bridge import SearchIndex
 
 def audit():
     root=Path(__file__).resolve().parents[1]
     counts=dict(works=0,records=0,unchanged_records=0,guarded_records=0,
                 old_positions=0,fresh_positions=0,suppressed_inherent_a=0,
-                preserved_opaque_markers=0,exact_source_recoveries=0)
+                preserved_opaque_markers=0,exact_source_recoveries=0,
+                legacy_guard_records_verified=0,legacy_guard_positions_verified=0)
     for path in sorted((root/'reader/data').glob('*.json.gz')):
         work=json.loads(gzip.decompress(path.read_bytes()))
         counts['works']+=1
@@ -22,6 +24,11 @@ def audit():
                     raise AssertionError((path.name,r['n'],g))
             expected=bytes(t for i,t in enumerate(old) if i not in guards)
             pb=r['projection'].encode()
+            historical=ingest(pb,'devanagari',_revision='adapter-rc1').document()
+            if bytes(historical.tokens)!=old or SearchIndex._legacy_vowel_guards(historical)!=set(guards):
+                raise AssertionError((path.name,r['n'],'historical search guard mismatch'))
+            counts['legacy_guard_records_verified']+=1
+            counts['legacy_guard_positions_verified']+=len(guards)
             d=ingest(pb,'devanagari').document()
             if bytes(d.tokens)!=expected or d.source!=pb:
                 raise AssertionError((path.name,r['n'],'unexpected fresh projection'))

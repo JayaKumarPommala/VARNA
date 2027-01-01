@@ -38,7 +38,7 @@ The pinned Khagola source is [engine/svm at 9f2374e](https://github.com/JayaKuma
 - [Native numeric bridge](../integration/bitengine.h): varna_bitengine_view and varna_mask_contains; discard output on any error. No new container format.
 - [Java packed view](../integration/BitEngineView.java): counted validated primary stream from RC2; standalone source-mode self-test using Java 21.
 - [Integration tests](../tests/test_integration.py) and [native test](../integration/check_native.c).
-- [Search corpus audit](../integration/check_corpus.py). Search stores complete frames and indexes only known, non-opaque token positions. Opaque units and all TLV 5 ambiguity spans are barriers: search hits cannot cross them, but other known spans in the same record remain searchable. Feature-exact matching compares the annotations anchored within a hit; it is not an assertion of full external recitation context or an acoustic match.
+- [Search corpus audit](../integration/check_corpus.py). Search stores complete frames and indexes only known, non-opaque token positions. Opaque units and all TLV 5 ambiguity spans are barriers: search hits cannot cross them, but other known spans in the same record remain searchable. Feature-exact matching compares the annotations anchored within a hit, rejects a hit intersecting an unresolved adjacent accent mark, and requires both endpoints of a registered cross-token feature inside the hit. It is not an assertion of full external recitation context or an acoustic match. Use exact_profile=True independently to require the same stored śākhā profile.
 
 Run from repository root: python -m unittest discover -v; python -m compiled.check; java integration/BitEngineView.java. Build the RC2 shared library using compiled.binding.build, and link integration/check_native.c against that library. Run Python integration with VARNA_UPSTREAM=1 and PYTHONPATH pointing to the pinned Sanskrit package; VARNA_KHAGOLA_LIB points to the compiled pinned Khagola library. The external check tests are skipped by default if those prerequisites are absent. Upstream files were used locally for tests, not copied or redistributed into this repository; downstream repositories themselves are unchanged.
 
@@ -54,3 +54,13 @@ Run from repository root: python -m unittest discover -v; python -m compiled.che
 ### Corpus resolution follow-up
 
 See [the complete corpus resolution audit](VARNA_v0.2_Corpus_Resolution_Audit.md) for the additive exact-source marker index and all 18,709 barrier positions. Native phrase-search semantics remain strict; the additive projection guard removes 38 false inherent-a postings without rewriting RC2 frames.
+
+## Search precision and immutable historical projections
+
+The live Python SearchIndex blocks historical phantom dependent vowels at insert and query time. Besides the original inherent-a guard, explicitly conflicting Devanāgarī dependent vowel signs or a dependent vowel plus virāma in a historical source span suppress the disputed vowel posting. This also protects already-persisted stale postings without migrating the SQLite schema or changing the source frame. It does not assert a replacement vowel or apply an undocumented equivalent rule to other scripts.
+
+Feature-exact search now refuses an unresolved accent attachment immediately after a vowel or its coda. It uses the explicit cause-2 ambiguity TLV where present, or direct source-cluster evidence of an opaque combining mark (including overlapping NFD clusters). A separated marker or an unrelated punctuation cluster is not treated as an attached vowel accent. Base-only search can still find known vowels; these are not claims about their accent.
+
+For TLV 11 nasal realizations and TLV 3 relation-1 inter-segment timing, feature-exact hits must contain both endpoints. A hit only on the dependent token is not annotation-exact. Complete annotated spans remain searchable; base-only searches remain available. Exact-feature matching is structural, not acoustic or a substitute for independent textual collation. An empty feature tuple does not prove an explicitly unmarked accent; use explicit TLV 15 states for that distinction. The exact-profile option remains independent.
+
+Regression tests: [search precision](../tests/test_search_precision.py). The full historical corpus comparison in [projection precision](../tests/projection_precision.py) checks the legacy guard set against the independently stored guard ledger in every record, not only the number of removed positions.

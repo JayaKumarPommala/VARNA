@@ -7,5 +7,7 @@
   "fresh_positions": 1313485,
   "suppressed_inherent_a": 38,
   "preserved_opaque_markers": 18709,
-  "exact_source_recoveries": 8328
+  "exact_source_recoveries": 8328,
+  "legacy_guard_records_verified": 8328,
+  "legacy_guard_positions_verified": 38
 }

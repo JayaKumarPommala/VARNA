@@ -140,3 +140,9 @@ Accuracy takes precedence over coverage and benchmark speed. A successful round 
 - The precision comparison is an additional hosted CI step. It asserts the entire expected sequence per record, not just aggregate totals.
 
 Limits: these checks demonstrate native-ID and explicit-mark correctness for the stated fixtures and equivalence to the audited corpus baseline, not a measured corpus-wide lexical/morphological precision rate. Unsupported script distinctions, unresolved śākhā accents and scholarly rule gates remain blocked. No changes to the 64 native IDs, Pāṇinian masks, Khagola wire, historical corpus frames or unconfirmed license.
+
+### Strict search follow-up
+
+Historical stale vowel postings, adjacent unresolved marks and clipped registered feature spans are covered by three new regression methods. The historical corpus gate now replays adapter-rc1 and asserts the exact bridge guard positions for every record against the existing guard ledger; fresh projection must still equal the audited corrected sequence. See [search precision](VARNA_v0.2_Engine_Integration.md#search-precision-and-immutable-historical-projections).
+
+Executed corpus check: 8,328/8,328 historical guard sets agree exactly with the ledger, totaling 38 suppressed positions in 32 records; 0 additional or missing guards, 18,709 opaque markers retained, 8,328 exact projection recoveries. [Machine-readable results](projection-precision-results.json).
