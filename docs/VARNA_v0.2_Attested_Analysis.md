@@ -182,3 +182,36 @@ The pinned Heritage XML and Pāṇini revision were rechecked against the 17,981
 The 855 newly candidate-bearing occurrences span 761 distinct forms, with 700 compound and 4,534 external sandhi candidate records. Coverage is now 104,932 of 122,058 written occurrences (85.97%), leaving 11,321 clean and 5,805 marked occurrences, total 17,126. The 1,530 marked occurrences may overlap earlier marked witnesses and do not alter strict coverage. Examination counts include repeated forms across passes, and limited examinations are not unique forms. These counts measure candidate availability, not morphological accuracy or completed philological resolution.
 
 Rebuild: `python -m integration.heritage_loop SOURCE_XML_GZ PINNED_PANINI_REPO`. Apply `integration.heritage_loop.db(OUT, COPY_PATH)` to a copy of the preceding SQLite index. The static reader verifies the parent and shard hashes, presents the new candidate trees and leaves marked barriers intact. The four scholarly gates, local commentary coverage (47 works; 61 external references), 64 IDs, nine masks, canonical frames, Khagola and project licensing remain unchanged. Further expansion requires authoritative contextual evidence; increasing search bounds alone is not a proof of a preferred reading.
+
+## Same-work contextual witness audit
+
+[Context witness ledger](../reader/knowledge/context-witness/manifest.json) is a separate read-only layer on the preceding iterative residual queue. It compares exact native token strings with eight clean phonemes on each side, within the same Upaniṣad and a single source record; it does not cross marked corpus tokens, punctuation, unresolved barriers, or excluded source units. Only ordinary whitespace is ignored. The matched target must start and end at whole written units in the witness. Source licensing, tier, checksum, record number and UTF-8 byte span are retained; no source transcription is copied into this layer.
+
+| Evidence audit | Count |
+|---|---:|
+| Source collections | 4 |
+| Works with available local witness shards | 47 |
+| Witness records inspected | 8,287 |
+| Residual occurrences with sufficient clean flanks and same-work pattern | 4,512 |
+| Exact contextual matches (distinct corpus occurrences) | 531 |
+| Occurrences with internal written boundaries in a witness | 88 |
+| Stored source locators | 549 |
+
+The 531 matches corroborate written sequences; the 88 show explicit spacing in a separate edition, not necessarily a grammatical pada division. Neither count is added to strict candidate coverage. The evidence refers to the previous residual ledger and can overlap new generated sandhi candidates. The 61 external commentary references remain separate; the audit does not claim newly transcribed commentaries. Rebuild with `python -m integration.context_witness PINNED_PANINI_REPO`; use `integration.context_witness.db(OUT, COPY_PATH)` to append the pointer table.
+
+
+## Conditioned external sandhi and eight-member compound pass
+
+The [sandhi manifest](../reader/knowledge/heritage/sandhi/manifest.json) pins the iterative parent, the Heritage XML, the unchanged Pāṇini commit and the original Aṣṭādhyāyī rule-table checksum. Added boundary candidates include final m and r retained before a vowel, conditional ru-to-r before a voiced sound after specified non-a vowels (8.2.66), nasal doubling after a short vowel (8.3.32), visarga-to-s before specified stops and place assimilation (8.3.15, 8.3.34, 8.4.40–41), and optional final anusvāra parasavarṇa (8.3.23, 8.4.58–59). Conditions are stored in the replay junction, with the conditioning vowel included where required; the lexical and syntactic conditions remain hypothetical, not proven by surface replay. Full original Sanskrit sūtras are retained in the manifest. The 8-member pass includes internal compound trees as well as external segmentation. No change to the core Pāṇini engine or phoneme inventory.
+
+| Max members | Form examinations | New clean candidate-bearing occurrences | Additional marked candidate occurrences | Limited examinations |
+|---:|---:|---:|---:|---:|
+| 2 | 11,304 | 688 | 0 | 0 |
+| 3 | 10,787 | 1,017 | 130 | 39 |
+| 4 | 9,910 | 541 | 105 | 1,418 |
+| 6 | 9,337 | 439 | 83 | 2,960 |
+| 8 | 8,857 | 211 | 43 | 2,490 |
+
+The new layer adds 2,896 clean occurrences across 2,395 forms (8 compound and 10,967 external candidate records), reaching 107,828/122,058 (88.34%). Remaining: 8,425 clean and 5,805 marked, total 14,230. The 361 marked occurrence hypotheses are new relative to both preceding Heritage marked layers, not necessarily new relative to DCS evidence; no promotion. Bounds: 80 native segments, up to eight member leaves, eight retained candidates, and 6,000 DP states per mode and form. Repeated examinations and limits are pass events, not unique forms. Stops after first candidate-bearing pass per form; this is not an exhaustive grammatical analysis.
+
+Rebuild with `python -m integration.heritage_sandhi SOURCE_XML_GZ PINNED_PANINI_REPO` and append `integration.heritage_sandhi.db(OUT, COPY_PATH)`. The source remains separate under LGPL-LR. No change to canonical RC2 frames, 64 IDs, nine masks, Khagola or scholarly gates. The reader shows generated candidate trees and exact contextual witness pointers separately.
