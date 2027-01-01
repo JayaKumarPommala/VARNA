@@ -18,6 +18,8 @@ jobs:
           python-version: '3.12'
       - name: Native build dependencies
         run: sudo apt-get update && sudo apt-get install -y g++ libssl-dev
+      - name: Python research-test dependency
+        run: python -m pip install lxml==6.1.1
       - name: Self-contained regression (external evidence tests not included)
         run: python -m tests.run_public_regression
       - name: Differential codec

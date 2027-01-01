@@ -26,10 +26,12 @@ def flatten(suite):
 
 def main():
     suite=unittest.defaultTestLoader.discover(str(Path(__file__).parent))
+    if unittest.defaultTestLoader.errors:
+        raise RuntimeError("Test discovery failed:\n" + "\n".join(unittest.defaultTestLoader.errors))
     all_tests=list(flatten(suite))
     excluded={t.id() for t in all_tests if t.id() in EXTERNAL}
     if excluded!=EXTERNAL:
-        raise RuntimeError('External test inventory changed')
+        raise RuntimeError(f'External test inventory changed: missing {sorted(EXTERNAL - excluded)}')
     print('Public CI subset: 10 named external tests excluded; not a full release result.',flush=True)
     result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(t for t in all_tests if t.id() not in EXTERNAL))
     return 0 if result.wasSuccessful() and not result.skipped and not result.expectedFailures else 1
