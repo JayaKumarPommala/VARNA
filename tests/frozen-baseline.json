@@ -2,7 +2,7 @@
   "remote_baseline": "822c4cf5c833502dd3f0ec40a7a0ff48fe890830",
   "files": {
     "reference/codec.py": "d9b6fc0efd51408c2a9e54b5f2dd670f043b5aabe3ca39c216aa2a30cbbbc95e",
-    "reference/adapters.py": "7a58b1f042ac124012e1cd96b43e5eb753815177640c68e7920eb0a2006f89d3",
+    "reference/adapters.py": "84a24f8572148a48bd67d43b3649d19073c574adf471a8f2aab6c4f7beebba46",
     "compiled/codec.cpp": "746db775b54a0fc217c21d2f055185b7ac074b07eef8bcfcd01b3197f1fe7c56",
     "compiled/codec.h": "91541b3ad2a0a1a1ace00d544bf4d086bdd44af678067fe6450613caab1f2a40",
     "integration/bridge.py": "2adb61f10417539efe3f0e0c9ad65395a18cf6442fab65cc3a6f338099bdea62",
@@ -125,5 +125,7 @@
     "compiled/codec.cpp": "d079991326709d7effb572de427f1afcabf702d126428a46a87b7099c8e9051b",
     "integration/bridge.py": "0c230915938cced94da3c1af69c9c9ba79191396ad9620bc051609ea02522492"
   },
-  "audit_note": "Only four implementation hashes advance after the audited fixes; the 113 other protected hashes remain exactly unchanged. The historical implementation hashes above are retained."
+  "audit_note": "Only four implementation hashes advance after the audited fixes; the 113 other protected hashes remain exactly unchanged. The historical implementation hashes above are retained.",
+  "pre_precision_adapter_rc2_sha256": "7a58b1f042ac124012e1cd96b43e5eb753815177640c68e7920eb0a2006f89d3",
+  "precision_note": "Only the adapter implementation hash advances from the audit-remediation baseline; 116 other protected hashes remain unchanged. RC1 and RC2 adapter replay are retained."
 }

@@ -1,0 +1,11 @@
+{
+  "works": 108,
+  "records": 8328,
+  "unchanged_records": 8296,
+  "guarded_records": 32,
+  "old_positions": 1313523,
+  "fresh_positions": 1313485,
+  "suppressed_inherent_a": 38,
+  "preserved_opaque_markers": 18709,
+  "exact_source_recoveries": 8328
+}

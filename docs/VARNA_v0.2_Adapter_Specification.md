@@ -18,7 +18,7 @@ The standard-library-only module [reference/adapters.py](../reference/adapters.p
 
 New provisional profile 128 = **orthographic archive, śākhā unspecified**. It is accepted only for a top-level Archive, never as a positive school rule or Compute/Interchange profile. This was the adapter-stage change to the numeric codec's registry; the 52-byte header, native IDs and feature wire layout are unchanged. Old RC1 archives and fixtures are still valid. Earlier decoders that do not know profile 128 must reject it; this is not a claim of universal backward compatibility for new archives.
 
-The outer UTF-8 JSON adapter bundle contains a revision (adapter-rc2 for new imports, adapter-rc1 for historical replay), format name, explicit notation, Unicode database version, base64-encoded original VARṆA Archive container, and SHA-256 of the container. On loading, the adapter verifies the digest, validates the inner container, and re-ingests the raw source under the pinned format and notation, checking byte-identical container reconstruction. A differing Unicode database or unsupported revision fails rather than silently substituting a renderer. No external dependency, delta compression, or automatic source-format detection. Archive payload includes original bytes even for canonical spellings. Default adapter caps are provisional (1 MB source, 4096 opaque spans).
+The outer UTF-8 JSON adapter bundle contains a revision (adapter-rc3 for new imports, adapter-rc1 and adapter-rc2 for historical replay), format name, explicit notation, Unicode database version, base64-encoded original VARṆA Archive container, and SHA-256 of the container. On loading, the adapter verifies the digest, validates the inner container, and re-ingests the raw source under the pinned format and notation, checking byte-identical container reconstruction. A differing Unicode database or unsupported revision fails rather than silently substituting a renderer. No external dependency, delta compression, or automatic source-format detection. Archive payload includes original bytes even for canonical spellings. Default adapter caps are provisional (1 MB source, 4096 opaque spans).
 
 The source map is for raw opaque spans, not glyph-to-phoneme alignment for every recognized letter. Unicode normalization maps combining clusters to raw byte ranges; overlapping source spans are allowed when marks belong to one original cluster.
 
@@ -151,3 +151,7 @@ No tag or license grant. License remains unconfirmed at the owner's explicit dir
 ### Audit hardening
 
 Unsupported dependent vowel signs are preserved as opaque ambiguity without inventing inherent a. The previous adapter-rc1 replay remains explicit for source bundles and the frozen corpus coordinates; do not use it as a new phonetic projection. An ordinary source without a dependent sign retains its inherent vowel.
+
+## Precision guard (adapter-rc3)
+
+Incompatible dependent vowel signs or repeated/conflicting virāmas following a known consonant are preserved as a single opaque ambiguity barrier (TLV 5), rather than asserting the first vowel or a vowel-free consonant cluster. The consonant remains known where the script establishes it. Strict rendering rejects the ambiguous span; original source bytes remain recoverable. No 6-bit inventory or container version change.
