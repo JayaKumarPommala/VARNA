@@ -90,7 +90,7 @@ No original reader shard, archive source, corpus projection, registry,
 native ID, mask or astronomical byte was changed. The full audit is now
 also a hosted-CI step and has a fixed stream digest regression guard.
 
-[Source acquisition follow-up](VARNA_v0.2_Gate1_Evidence_Register.md#2027-01-01-source-acquisition-follow-up-no-new-rule-activation)
+[Source acquisition follow-up](VARNA_v0.2_Gate1_Evidence_Register.md)
 records an alternate 1906 Taittirīya commentary edition and 1858 Weber
 volume for direct page collation. Remaining gates are not waived:
 Kāṇva Nāsikya positive authorization; Dvirvacana Rule 06; independent
