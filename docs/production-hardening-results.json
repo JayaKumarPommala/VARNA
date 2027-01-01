@@ -140,5 +140,109 @@
     },
     "scholarly_gate": "open; alternate editions catalogued, relevant pages not collated; no new permissions",
     "bitengine_repo": "absent in accessible repository list"
+  },
+  "implementation_audit_remediation_2027_01_01": {
+    "baseline": "8853960e4f26599ec2b766aee025c4ac27ad89c4",
+    "focused_tests": 64,
+    "targeted_guard_tests": 2,
+    "audit_methods": 9,
+    "differential": {
+      "checks": 12993,
+      "groups": {
+        "22_statuses": 22,
+        "golden_status_frames": 22,
+        "100_yama": 100,
+        "valid_exact_roundtrip": 1668,
+        "gate1_exact_frames": 13,
+        "worked_vectors": 10,
+        "52_gate1": 52,
+        "45_shaunaka": 45,
+        "rc2_metadata": 171,
+        "all_slots_padding": 704,
+        "seeded_valid": 400,
+        "feature_archive_nested": 20,
+        "truncation": 736,
+        "single_bit_mutation": 5888,
+        "adapter_common_archives": 25,
+        "adapter_accent_archives": 19,
+        "attested_verse_archive": 1,
+        "byte_recovery_archives": 125,
+        "random_tlv": 1300,
+        "header_mutation_crc_repaired": 300,
+        "standalone_encode": 832,
+        "standalone_decode": 2208
+      },
+      "statuses": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "mismatches": 0
+    },
+    "native_bridge_checks": 4155,
+    "java_membership_checks": 133120,
+    "java_boundary_checks": 303,
+    "local_asan_ubsan": {
+      "mutations": 160000,
+      "receipt_cycles": 8000,
+      "leak_check": false
+    },
+    "corpus_integrity": {
+      "works": 108,
+      "records": 8328,
+      "positions": 1313523,
+      "raw_bytes": 3419521,
+      "projection_bytes": 3416749,
+      "native_seals": 8328,
+      "python_receipt_matches": 8328,
+      "native_verifications": 8328,
+      "mutated_rejections": 8328,
+      "wrong_locus_rejections": 8328,
+      "packed_matches": 8328,
+      "frame_stream_sha256": "6ba9df57318a4a3971fec242c0585b60042d77500f971536ab3f9a1614692045",
+      "projection_digest": "ae01ff630c2661e76caeb53d332d3f5903ed42835a72e6665653a6c5ffc1f0e5"
+    },
+    "archive_validation_ms_8000": {
+      "before_python": 3457.95,
+      "after_python": 364.48,
+      "after_cpp": 1.7,
+      "single_local_runs": true
+    },
+    "full_external_regression": "blocked: VARNA_PANINI_PATH, VARNA_DCS_PATH, VARNA_HERITAGE_XML, VARNA_KHAGOLA_LIB unavailable in local workspace",
+    "scholarly_gates": "unchanged",
+    "public_regression": {
+      "tests": 127,
+      "passed": 127,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "excluded_external_methods": 10,
+      "elapsed_seconds": 85.456
+    },
+    "frozen_baseline": {
+      "protected_files": 117,
+      "unchanged_hashes": 113,
+      "explicitly_updated_implementation_hashes": 4
+    }
   }
 }

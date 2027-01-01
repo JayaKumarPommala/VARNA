@@ -78,6 +78,7 @@ def classify(d,work):
             if i not in blocked: continue
             if i in rows: raise AssertionError('overlapping source mappings')
             if d.tokens[i]==63: reason='R12'
+            elif s in ('ॊ','ॆ'): reason='R09'
             elif i in ambiguity:
                 reason='R07' if s in ('ꣳ','ँ') else 'R09' if 'ऱ' in s else 'R11'
             elif off in refs and len(s)==1: reason=refs[off]
@@ -160,7 +161,7 @@ def run(corpus,dbpath,outdir):
         for wi,w in enumerate(data):
             wc=Counter()
             for ri,r in enumerate(w['records']):
-                source=r['sanskrit'].encode(); b=ingest(source,'devanagari',profile=128)
+                source=r['sanskrit'].encode(); b=ingest(source,'devanagari',profile=128,_revision='adapter-rc1')
                 sid,rows=idx.add_audited(f'{wi}:{ri}',b.wire,w['slug'])
                 frame=idx.frame(sid); assert frame.raw==b.wire and frame.recover()==source
                 recovery.update(len(source).to_bytes(8,'little')); recovery.update(source)

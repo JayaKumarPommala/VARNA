@@ -102,3 +102,30 @@ commentary reference register is complete at work level, but only 47
 works have local searchable commentary-containing text; 61 have external
 references. A full verse-aligned, licensed commentary transcription is
 not yet established. The owner's software license remains unconfirmed.
+
+## Implementation audit remediation (2027-01-01)
+
+Audited baseline: `8853960e4f26599ec2b766aee025c4ac27ad89c4`. No changes to the 6-bit IDs, nine Pāṇinian masks, TLV IDs, header layout, existing reader shards, or Khagola. This is an engineering hardening revision, not a scholarly release freeze.
+
+| Audit finding | Corrective contract |
+| --- | --- |
+| Native binding integer wrap and field-order mismatch | Check uint64 and fixed-width domains, ordered unique fields, mode and resource ceilings before ctypes conversion. Independent C++ serialization retained. |
+| Contradictory TLV 3 | At most one timing assertion per segment/kind/relation; incompatible inherent durations reject 20. Distinct anchored events and explicitly enumerated TLV 5 alternatives remain possible. |
+| Duplicate TLV 11 | Identity is (anchor, kind, relation, authority, rule), not provenance; duplicate asserted events reject 20. |
+| Phantom inherent a | New adapter-rc2 suppresses the implicit vowel before an unrecognized dependent vowel sign; retains the sign as opaque with explicit ambiguity. Historical adapter-rc1 replay remains available for immutable archive/reader coordinates. |
+| Opaque-map quadratic scan | Sort intervals and sweep once; O(M log M + N) instead of O(NM). Empty or overlapping token ranges reject 13; byte starts are monotone, shared byte extents remain legal for Unicode combining clusters. Raw archive mapping is not a phonetic attestation. |
+| Nested resource growth | Aggregate token, grouped record and TLV budgets across all alternatives; retain per-record component/point and depth limits. |
+| Profile-sensitive search | Opt-in exact_profile; legacy phantom-a positions suppressed at ingestion and lookup, even for pre-existing posting stores. |
+| Integrity / adapter binding | SearchIndex(require_receipt=True) requires a trusted receipt; HMAC requires caller key/context and replay policy. verified_bundle verifies the pinned adapter reconstruction when source-to-token correspondence is asserted. Neither option changes frame layout. |
+
+The historical adapter replay in corpus integrity, locus rebuild and corpus triage is intentionally pinned to adapter-rc1. Existing corpus positions and guard rows are not rewritten by the new default. The public reader remains read-only. The four edited implementation hashes in the frozen manifest are explicitly advanced while keeping the original hashes and all other protected hashes.
+
+Local execution: the original 12,993 differential cases passed at zero mismatches; 64 focused codec/adapter/VRC/integrity tests passed including nine new audit methods; two targeted corpus guard tests passed. C bridge: 4,155 checks. Java: 133,120 membership plus 303 boundary/snapshot checks. Native ASan/UBSan stress: 160,000 mutations and 8,000 receipt cycles (local leak checking disabled; hosted CI retains leak checking). These are local results; the hosted full public suite and dependency-required release gate are tracked separately.
+
+One 8,000-position archive validation measurement changed from 3,457.95 ms to 364.48 ms in Python (single local runs; not a production latency SLA). C++ measured 1.70 ms after the correction. The interval sweep removes the quadratic operation independently of timing noise.
+
+Outstanding non-engineering gates remain failed closed: Kāṇva nāsikya, Rule 06, school pitch mappings, slot-63 mapping and unresolved textual analysis. External BitEngine repository verification and dependency-required tests must be independently rerun before release certification. License remains unconfirmed.
+
+**Corpus replay:** all 108 works and 8,328 records passed native receipt sealing, Python receipt matching, native verification, mutation rejection and wrong-locus rejection. All packed positions matched. Ordered frame digest remains `6ba9df57318a4a3971fec242c0585b60042d77500f971536ab3f9a1614692045`; projection digest remains `ae01ff630c2661e76caeb53d332d3f5903ed42835a72e6665653a6c5ffc1f0e5`. The local full dependency-required command stopped at preflight (the external pinned inputs are not present); no zero-skip claim for that suite. See the machine-readable [results](production-hardening-results.json).
+
+**Self-contained public release regression:** 127/127 passed, zero errors, failures or skips (85.456 s). The runner explicitly excludes 10 external-data methods; those are not represented as tested. The 117-file baseline guard passed (113 preserved hashes and four explicitly advanced code hashes).

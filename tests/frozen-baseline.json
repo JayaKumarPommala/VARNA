@@ -1,11 +1,11 @@
 {
   "remote_baseline": "822c4cf5c833502dd3f0ec40a7a0ff48fe890830",
   "files": {
-    "reference/codec.py": "0cd729b7da90a0be889b7d65ebdd9a7d950900fab7105f52c6c8a126444db452",
-    "reference/adapters.py": "a7f246ddfe1fc30c5e5644306abc15adc2579fa839fcc97071971802a85cbbda",
-    "compiled/codec.cpp": "d079991326709d7effb572de427f1afcabf702d126428a46a87b7099c8e9051b",
+    "reference/codec.py": "d9b6fc0efd51408c2a9e54b5f2dd670f043b5aabe3ca39c216aa2a30cbbbc95e",
+    "reference/adapters.py": "7a58b1f042ac124012e1cd96b43e5eb753815177640c68e7920eb0a2006f89d3",
+    "compiled/codec.cpp": "746db775b54a0fc217c21d2f055185b7ac074b07eef8bcfcd01b3197f1fe7c56",
     "compiled/codec.h": "91541b3ad2a0a1a1ace00d544bf4d086bdd44af678067fe6450613caab1f2a40",
-    "integration/bridge.py": "0c230915938cced94da3c1af69c9c9ba79191396ad9620bc051609ea02522492",
+    "integration/bridge.py": "2adb61f10417539efe3f0e0c9ad65395a18cf6442fab65cc3a6f338099bdea62",
     "docs/rc2-registry.json": "91c821be60fd71be941a3319e17ccdeb0f6ba93ca6d2564ad6a24e7653d65cef",
     "reader/catalog.json": "a60ef44969d6b53b012a2633823818e9204d07e55132ce3bccf9d2127f091952",
     "reader/loci.json.gz": "1861f48f4ff1248d441e998438195d4e561120ba6496701bb086588ce7f4e84a",
@@ -118,5 +118,12 @@
     "reader/data/yoga-kundalini.json.gz": "19f14d2d66ae510feb65e7785f014239ae7ca1c45b62cec78228268f48833e30",
     "reader/data/yoga-shikha.json.gz": "ee7ddfeb1cb881596c340c57b15679fad6ea6e511cb26838fbfd571a38e79c82",
     "reader/data/yogatattva.json.gz": "e0dd811ff8c0592ac4622a51c7b891446172515d4ce40902d1770e00b165074f"
-  }
+  },
+  "pre_audit_8853960_code_sha256": {
+    "reference/codec.py": "0cd729b7da90a0be889b7d65ebdd9a7d950900fab7105f52c6c8a126444db452",
+    "reference/adapters.py": "a7f246ddfe1fc30c5e5644306abc15adc2579fa839fcc97071971802a85cbbda",
+    "compiled/codec.cpp": "d079991326709d7effb572de427f1afcabf702d126428a46a87b7099c8e9051b",
+    "integration/bridge.py": "0c230915938cced94da3c1af69c9c9ba79191396ad9620bc051609ea02522492"
+  },
+  "audit_note": "Only four implementation hashes advance after the audited fixes; the 113 other protected hashes remain exactly unchanged. The historical implementation hashes above are retained."
 }

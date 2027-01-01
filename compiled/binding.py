@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from subprocess import run
 import tempfile
+from reference.codec import CodecError, MAX64, Limits
 U=C.c_uint64
 B=C.c_uint8
 P=C.POINTER(B)
@@ -23,12 +24,38 @@ def buf(raw): return (B*len(raw)).from_buffer_copy(raw)
 def options(limits=None,require_unique=None,target_features=None):
     names=('tokens','records','bytes','depth','candidates','components','points')
     default=(1000000,100000,16000000,8,128,128,4096)
-    vals=[getattr(limits,x,d) for x,d in zip(names,default)]
-    targets=sorted(k for typ,k in (target_features or ()) if typ=='tlv')
+    vals=[_uint(getattr(limits,x,d)) for x,d in zip(names,default)]
+    targets=sorted(_uint(k) for typ,k in (target_features or ()) if typ=='tlv')
     a=(U*len(targets))(*targets)
-    bits=sum(1<<k for typ,k in (target_features or ()) if typ=='bit')
+    bits=sum(1<<_uint(k,63) for typ,k in (target_features or ()) if typ=='bit')
     return Options(*vals,-1 if require_unique is None else int(require_unique),target_features is not None,bits,a,len(targets))
+def _uint(value, maximum=MAX64, level=4):
+    if type(value) is not int or not 0<=value<=maximum:
+        raise CodecError(17,level,'integer does not fit native field')
+    return value
+
 def document(d):
+    # Check before ctypes performs modulo conversion. Keep native serialization independent.
+    _uint(d.profile)
+    if type(d.mode) is not int or d.mode not in (0,1,2):
+        raise CodecError(4,3,'invalid mode')
+    for t in d.tokens:
+        if type(t) is not int or not 0<=t<=63: raise CodecError(8,7,'token outside six bits')
+    prev=-1
+    for f in d.features:
+        if f.index<=prev: raise CodecError(9,8,'feature order')
+        _uint(f.index); prev=f.index
+        keys=[k for k,v in f.fields]
+        if keys!=sorted(set(keys)) or any(type(k) is not int or not 0<=k<=6 for k in keys):
+            raise CodecError(10,10,'invalid field mask')
+        for k,v in f.fields:
+            if k==2 and v!=1: raise CodecError(20,10,'nasal presence value')
+            _uint(v,65535 if k==6 else 255,8)
+        for t in f.tlvs: _uint(t.type)
+    for row in d.source_map:
+        if len(row)!=4: raise CodecError(13,11,'invalid source map shape')
+        for v in row: _uint(v)
+
     keep=[]
     tok=buf(bytes(d.tokens)); source=buf(d.source or b''); maps=(U*(4*len(d.source_map)))(*(k for row in d.source_map for k in row))
     recs=(Record*len(d.features))()
@@ -58,7 +85,16 @@ class Native:
     def validate(self,raw,**kw):
         r=self.validate_fn(buf(raw),len(raw),C.byref(options(**kw)));return r.status,r.level
     def encode(self,d,**kw):
-        obj,keep=document(d);opt=options(**kw);cap=52+len(d.tokens)+len(d.source or b'')+100+40*len(d.source_map)+sum(100+sum(20+len(t.payload) for t in f.tlvs) for f in d.features)
+        try:
+            lim=kw.get('limits') or Limits()
+            if len(d.tokens)>lim.tokens or len(d.features)>lim.records or len(d.source or b'')>lim.bytes or len(d.source_map)>lim.records:
+                raise CodecError(22,4,'encoder resource limits')
+            if sum(len(f.tlvs) for f in d.features)>lim.records: raise CodecError(22,8,'cumulative TLV count')
+            if sum(len(t.payload) for f in d.features for t in f.tlvs)>lim.bytes: raise CodecError(22,4,'cumulative payload size')
+            obj,keep=document(d);opt=options(**kw)
+        except CodecError as e:
+            return (int(e.status),e.level),None
+        cap=52+len(d.tokens)+len(d.source or b'')+100+40*len(d.source_map)+sum(100+sum(20+len(t.payload) for t in f.tlvs) for f in d.features)
         b=(B*cap)();r=self.encode_fn(C.byref(obj),C.byref(opt),b,cap);return (r.status,r.level),bytes(b[:r.size]) if not r.status else None
     def reencode(self,raw,**kw):
         b=(B*len(raw))();r=self.reencode_fn(buf(raw),len(raw),C.byref(options(**kw)),b,len(b));return (r.status,r.level),bytes(b[:r.size]) if not r.status else None

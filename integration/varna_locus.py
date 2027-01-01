@@ -38,7 +38,7 @@ def build(src,out):
             r=load(p); assert r['number']==ri+1
             raw=r['text'].encode(); projection=' '.join(r['text'].split()); pb=projection.encode()
             for h,b in ((rawhash,raw),(phash,pb)): h.update(struct.pack('<Q',len(b))); h.update(b)
-            d=decode(ingest(pb,'devanagari',profile=128).wire,require_unique=False)
+            d=decode(ingest(pb,'devanagari',profile=128,_revision='adapter-rc1').wire,require_unique=False)
             assert d.source==pb
             key=wi,ri; m=classify(d,slug); g=dependent_vowel_guards(d,m)
             assert m==old.get(key,{}),(key,'marker mismatch',m,old.get(key,{}))

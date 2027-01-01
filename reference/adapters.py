@@ -8,7 +8,8 @@ from base64 import b64encode,b64decode
 import json, re, unicodedata as U
 from .codec import Document, Feature, TLV, encode, decode, candidate, ambiguity, CodecError, Limits
 
-REVISION='adapter-rc1'
+REVISION='adapter-rc2'
+LEGACY_REVISION='adapter-rc1'
 NO_SCHOOL=128
 V=set(range(25,39))
 C=set(range(25))|set(range(39,47))|{51,52}
@@ -107,24 +108,26 @@ class Bundle:
     format:str
     notation:str
     wire:bytes
+    revision:str=REVISION
     def document(self): return decode(self.wire,require_unique=False)
     def recover(self): return self.document().source
     def to_bytes(self):
-        return json.dumps({'revision':REVISION,'unicode_version':U.unidata_version,'format':self.format,'notation':self.notation,'archive_b64':b64encode(self.wire).decode(),'archive_sha256':sha256(self.wire).hexdigest()},sort_keys=True,separators=(',',':')).encode()
+        return json.dumps({'revision':self.revision,'unicode_version':U.unidata_version,'format':self.format,'notation':self.notation,'archive_b64':b64encode(self.wire).decode(),'archive_sha256':sha256(self.wire).hexdigest()},sort_keys=True,separators=(',',':')).encode()
     @classmethod
     def from_bytes(cls,raw):
         if len(raw)>24_000_000: raise ValueError('adapter envelope too large')
         o=json.loads(raw); w=b64decode(o['archive_b64'],validate=True)
-        if o['revision']!=REVISION or o.get('unicode_version')!=U.unidata_version or sha256(w).hexdigest()!=o['archive_sha256']: raise ValueError('revision or digest mismatch')
+        if o['revision'] not in (REVISION,LEGACY_REVISION) or o.get('unicode_version')!=U.unidata_version or sha256(w).hexdigest()!=o['archive_sha256']: raise ValueError('revision or digest mismatch')
         f=fmt(o['format']); note=o['notation']
         if note not in ('unresolved','lexical','rigvedic-bars'): raise ValueError('unknown notation')
         d=decode(w,require_unique=False)
         if d.mode!=1 or d.source is None: raise ValueError('not an archive')
         # Verify deterministic parse, binding metadata to source rather than trusting header labels.
-        if ingest(d.source,f,notation=note,profile=d.profile).wire!=w: raise ValueError('archive does not match pinned adapter parsing')
-        return cls(f,note,w)
+        if ingest(d.source,f,notation=note,profile=d.profile,_revision=o['revision']).wire!=w: raise ValueError('archive does not match pinned adapter parsing')
+        return cls(f,note,w,o['revision'])
 
-def ingest(raw,source_format,*,notation='unresolved',profile=NO_SCHOOL):
+def ingest(raw,source_format,*,notation='unresolved',profile=NO_SCHOOL,_revision=REVISION):
+    if _revision not in (REVISION,LEGACY_REVISION): raise ValueError('unknown adapter revision')
     f=fmt(source_format)
     if notation not in ('unresolved','lexical','rigvedic-bars'): raise ValueError('unknown notation')
     if isinstance(raw,str): raw=raw.encode('utf-8')
@@ -148,7 +151,7 @@ def ingest(raw,source_format,*,notation='unresolved',profile=NO_SCHOOL):
     except UnicodeDecodeError:
         if raw: opaque(0,len(raw))
         doc=Document(tuple(toks),mode=1,profile=profile,source=raw,source_map=tuple(maps))
-        return Bundle(f,notation,encode(doc))
+        return Bundle(f,notation,encode(doc),_revision)
     def rng(i,j): return (min(a for a,b in spans[i:j]),max(b for a,b in spans[i:j]))
     def emit(t,i,j): return add(t,*rng(i,j))
     def unknown(i,j,cause=None,reads=()): return opaque(*rng(i,j),cause,reads)
@@ -227,6 +230,13 @@ def ingest(raw,source_format,*,notation='unresolved',profile=NO_SCHOOL):
                     else:
                         dh=match(s,j,dep,dkeys)
                         if dh: vowel,w=dh; end=j+w
+                        elif _revision==REVISION and j<len(s) and 'VOWEL SIGN' in U.name(s[j],''):
+                            # A written but unsupported dependent vowel is not inherent a.
+                            end=j+1
+                            while end<len(s) and 'VOWEL SIGN' in U.name(s[end],''): end+=1
+                            if s[i:j] in sc.ambiguous: unknown(i,end,1)
+                            else: emit(t,i,j); unknown(j,end,1)
+                            i=end; continue
                     if s[i:j] in sc.ambiguous:
                         readings=[(x,) if vowel is None else (x,vowel) for x in sc.ambiguous[s[i:j]]]
                         unknown(i,end,1,readings); i=end; continue
@@ -257,7 +267,7 @@ def ingest(raw,source_format,*,notation='unresolved',profile=NO_SCHOOL):
     if len(maps)>4096: err('adapter opaque span count exceeds provisional limit',22)
     features=tuple(Feature(i,tuple(sorted(fields.get(i,{}).items())),tuple(extra.get(i,()))) for i in sorted(fields.keys()|extra.keys()))
     doc=Document(tuple(toks),features,1,profile,raw,tuple(maps))
-    return Bundle(f,notation,encode(doc))
+    return Bundle(f,notation,encode(doc),_revision)
 
 def signature(doc): return doc.tokens,doc.features
 def render(bundle,target_format,*,notation='unresolved'):

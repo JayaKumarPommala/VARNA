@@ -158,10 +158,13 @@ class Parsed:
 
 # Parse complete bounded records before collecting later semantic faults.
 # A reserved fixed-size mask field has no known framing: stop at discovery.
-def read_records(r,tokens,mode,lim,depth=0,nested=False,profile=0):
+def read_records(r,tokens,mode,lim,depth=0,nested=False,profile=0,budget=None):
+    # Limits are cumulative across the entire ambiguity tree, not per node.
+    if budget is None: budget=[lim.tokens-len(tokens),lim.records,lim.records]
     if depth>lim.depth: fail(22,8,'nesting depth exceeded',r.pos)
     count=r.var() if nested else r.uint(4)
-    if count>lim.records: fail(22,8,'feature count exceeds limit',r.pos)
+    if count>budget[1]: fail(22,8,'cumulative feature count exceeds limit',r.pos)
+    budget[1]-=count
     if count>len(tokens): fail(9,8,'too many records for token count',r.pos)
     records=[]; positions=[]; parsed=Parsed(tokens,(),(),profile=profile); prev=-1
     for _ in range(count):
@@ -179,7 +182,9 @@ def read_records(r,tokens,mode,lim,depth=0,nested=False,profile=0):
             while block.i<len(block.data):
                 tpos=block.pos; typ=block.var(); payload=block.sub(block.var())
                 data=payload.data
-                value=parse_payload(typ,payload,parsed,idx,mode,lim,depth)
+                if not budget[2]: fail(22,8,'cumulative TLV count exceeds limit',tpos)
+                budget[2]-=1
+                value=parse_payload(typ,payload,parsed,idx,mode,lim,depth,budget)
                 info.append((idx,tpos,typ,value)); tlvs.append(TLV(typ,data))
                 if len(tlvs)>lim.records: fail(22,8,'TLV count exceeds limit',tpos)
         records.append(Feature(idx,fields,tuple(tlvs))); positions.append(pos)
@@ -187,7 +192,7 @@ def read_records(r,tokens,mode,lim,depth=0,nested=False,profile=0):
     parsed.features=tuple(records); parsed.positions=tuple(positions)
     return parsed
 
-def parse_payload(typ,r,parsed,idx,mode,lim,depth):
+def parse_payload(typ,r,parsed,idx,mode,lim,depth,budget):
     if typ==11:
         v=(r.byte(),r.byte(),r.byte(),r.var(),r.var(),r.var(),r.byte())
     elif typ==13:
@@ -211,10 +216,11 @@ def parse_payload(typ,r,parsed,idx,mode,lim,depth):
         for _ in range(m):
             c=r.sub(r.var()); bodies.append(c.data)
             prof,n=c.var(),c.var()
-            if n>lim.tokens: fail(22,8,'nested token count exceeds limit',c.pos)
+            if n>budget[0]: fail(22,8,'cumulative token count exceeds limit',c.pos)
+            budget[0]-=n
             tokens=unpack_tokens(c.take(packed_length(n)),n)
             primary_checks(tokens,mode)
-            child=read_records(c,tokens,mode,lim,depth+1,True,prof); c.done()
+            child=read_records(c,tokens,mode,lim,depth+1,True,prof,budget); c.done()
             parsed.children.append(child)
         v=(cause,span,policy,bodies)
     else:
@@ -224,13 +230,18 @@ def parse_payload(typ,r,parsed,idx,mode,lim,depth):
 def semantic_checks(root,mode,source_map,require_unique,target_features,active_profile):
     errors=[]
     def err(code,level,detail,pos=None,idx=None):
-        errors.append(CodecError(code,level,detail,pos,idx))
+        e=CodecError(code,level,detail,pos,idx)
+        key=lambda x:(x.level,x.offset if x.offset is not None else 0,x.index if x.index is not None else -1)
+        if not errors or key(e)<key(errors[0]): errors[:]=[e]
+    # Sort even malformed input so missing-map precedence stays deterministic.
+    intervals=sorted((a,a+n) for a,n,_,_ in source_map if n)
     def check(p,nested=False):
+        cursor=0; covered_until=0
         fmap={f.index:f for f in p.features}
         prof=p.profile if nested else active_profile
         if prof and ((prof not in PROFILE_IDS and not (mode==1 and not nested and prof in ARCHIVE_IDENTITY_ONLY)) or (prof==128 and (mode!=1 or nested))): err(14,11,'unknown or inapplicable profile')
         for i,t in enumerate(p.tokens):
-            f=fmap.get(i,Feature(i)); d=dict(f.fields)
+            f=fmap.get(i); d=dict(f.fields) if f else {}
             if t==63:
                 if 6 not in d: err(18,9,'escape requires extended ID',idx=i)
                 elif d[6] not in (1,2): err(21,9,'unsupported extended ID',idx=i)
@@ -238,7 +249,10 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
                     # Cannot reconstruct surface->base map in RC1; fail closed.
                     err(18,9,'surface mapping not supported; use base + TLV11',idx=i)
             elif 6 in d: err(11,9,'extended ID on native segment',idx=i)
-            if t==57 and (nested or not any(a<=i<a+n for a,n,_,_ in source_map)):
+            if not nested:
+                while cursor<len(intervals) and intervals[cursor][0]<=i:
+                    covered_until=max(covered_until,intervals[cursor][1]); cursor+=1
+            if t==57 and (nested or i>=covered_until):
                 err(18,9,'opaque token requires archive source map',idx=i)
         for f,pos in zip(p.features,p.positions):
             t=p.tokens[f.index]; d=dict(f.fields)
@@ -256,7 +270,7 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
             if target_features is not None:
                 if any(('bit',k) not in target_features for k in d) or any(('tlv',x.type) not in target_features for x in f.tlvs):
                     err(15,12,'target cannot represent feature',pos,f.index)
-        origins_by_index={}; accent_counts={}
+        origins_by_index={}; accent_counts={}; nasal_events=set(); timing_events=set(); inherent_durations={}
         for idx,pos,typ,v in p.semantics:
             if typ==13: origins_by_index.setdefault(idx,[]).append(v)
             elif typ==15: accent_counts[idx]=accent_counts.get(idx,0)+1
@@ -270,6 +284,9 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
             if typ==11:
                 k,rel,s,delta,authority,rule,prov=v
                 if k not in (1,2) or rel>3 or prov>2: err(10,10,'reserved nasal field',pos,idx); continue
+                identity=(idx,k,rel,authority,rule)
+                if identity in nasal_events: err(20,10,'duplicate nasal event regardless of provenance',pos,idx)
+                nasal_events.add(identity)
                 if (k==1 and (s>24 or s%5==4)) or (k==2 and s!=46) or s!=t:
                     err(11,9,'invalid nasal origin',pos,idx)
                 if not delta or delta>=len(p.tokens)-idx or (delta<len(p.tokens)-idx and p.tokens[idx+delta] not in NAPS):
@@ -313,6 +330,13 @@ def semantic_checks(root,mode,source_map,require_unique,target_features,active_p
                 k,rel,flags,num,den,scope,parts=v
                 if k not in (1,2) or rel>2 or flags&0xc0 or ((flags>>2)&7)>5 or scope>1 or any(region not in (1,2,3,4) for region,_,_ in parts):
                     err(10,10,'reserved timing field',pos,idx)
+                identity=(idx,k,rel)
+                if identity in timing_events: err(20,10,'multiple timing assertions for one event',pos,idx)
+                timing_events.add(identity)
+                if rel==0 and den:
+                    if idx in inherent_durations and inherent_durations[idx]!=Fraction(num,den):
+                        err(20,10,'conflicting inherent durations',pos,idx)
+                    inherent_durations[idx]=Fraction(num,den)
                 pairs=[(num,den)]+[(a,b) for _,a,b in parts]
                 if any(max(a,b)>2**32-1 for a,b in pairs): err(17,8,'rational uint32 overflow',pos,idx)
                 elif any(not a or not b or gcd(a,b)!=1 for a,b in pairs): err(20,10,'rational not positive reduced',pos,idx)
@@ -400,7 +424,7 @@ def decode(raw,*,limits=Limits(),require_unique=None,target_features=None):
         if count>limits.records: fail(22,8,'source map exceeds limit',r.pos)
         maps=tuple(tuple(r.var() for _ in range(4)) for _ in range(count)); r.done()
         if digest!=sha256(source).digest(): integrity.append(CodecError(13,11,'source digest mismatch',so))
-        if maps!=tuple(sorted(set(maps))) or any(a>n or b>n-a or c>size or d==0 or d>size-c for a,b,c,d in maps):
+        if maps!=tuple(sorted(set(maps))) or any(a>n or not b or b>n-a or c>size or d==0 or d>size-c for a,b,c,d in maps) or any(a+b>x or c>z for (a,b,c,d),(x,y,z,w) in zip(maps,maps[1:])):
             integrity.append(CodecError(13,11,'invalid source mapping',so))
     if mode in (1,2) and not profile: integrity.append(CodecError(14,11,'profile required by mode',po or 48))
     unique=(mode==0) if require_unique is None else require_unique
@@ -409,8 +433,12 @@ def decode(raw,*,limits=Limits(),require_unique=None,target_features=None):
     return Document(tokens,p.features,mode,profile,source,maps)
 
 def encode(doc,*,limits=Limits()):
-    if len(doc.tokens)>limits.tokens or len(doc.features)>limits.records or (doc.source is not None and len(doc.source)>limits.bytes):
+    if len(doc.tokens)>limits.tokens or len(doc.features)>limits.records or len(doc.source_map)>limits.records or (doc.source is not None and len(doc.source)>limits.bytes):
         fail(22,4,'encoder resource limits')
+    if sum(len(f.tlvs) for f in doc.features)>limits.records:
+        fail(22,8,'encoder cumulative TLV count')
+    if sum(len(t.payload) for f in doc.features for t in f.tlvs)>limits.bytes:
+        fail(22,4,'encoder cumulative TLV bytes')
     if doc.source_map and doc.source is None: fail(4,3,'source map requires source')
     raw=encode_unchecked(doc)
     # An unresolved analysis can be encoded/preserved; uniqueness is a decode policy.

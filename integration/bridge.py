@@ -3,9 +3,10 @@ from dataclasses import dataclass
 from hashlib import sha256
 from types import MappingProxyType
 import sqlite3
+import unicodedata
 
 from reference.codec import CodecError, Reader, decode, pack_tokens
-from reference.adapters import roman
+from reference.adapters import roman, names, semis
 
 MASKS = MappingProxyType({
     'ac':0x0000007AAA000000, 'hal':0x00007F8001FFFFFF,
@@ -58,7 +59,8 @@ class Frame:
 
 class SearchIndex:
     """Persistent token-aligned index. Original complete frame is stored per locator."""
-    def __init__(self, path=':memory:'):
+    def __init__(self, path=':memory:', *, require_receipt=False):
+        self.require_receipt=require_receipt
         self.db=sqlite3.connect(path)
         self.db.execute('PRAGMA foreign_keys=ON')
         self.db.executescript("""
@@ -73,13 +75,37 @@ class SearchIndex:
         CREATE INDEX IF NOT EXISTS varna_posting ON varna_token(token,source_id,pos);
         """)
     def close(self): self.db.close()
-    def add(self, locator, raw):
+    @staticmethod
+    def _legacy_vowel_guards(d):
+        # Previously persisted adapter-rc1 archives are immutable. Suppress only
+        # directly evidenced phantom a before an opaque dependent vowel sign.
+        guarded=set()
+        if d.source is not None:
+            for i,n,b,l in d.source_map:
+                if not (i>=2 and n==1 and d.tokens[i-1]==25 and d.tokens[i]==57): continue
+                if d.tokens[i-2] not in (*range(25),*range(39,47),51,52): continue
+                try: raw=d.source[b:b+l].decode('utf-8')
+                except UnicodeDecodeError: continue
+                preceding=d.source[max(0,b-4):b].decode('utf-8',errors='ignore')[-1:]
+                label=unicodedata.name(preceding,'') if preceding else ''
+                # An explicitly written independent a is not the implicit vowel.
+                if raw and 'VOWEL SIGN' in unicodedata.name(raw[0],'') and label.rpartition(' LETTER ')[2] in (*names,*semis,'LLA'):
+                    guarded.add(i-1)
+        return guarded
+    def add(self, locator, raw, *, receipt=None, key=None, context=b'', verified_bundle=None):
+        if self.require_receipt or receipt is not None:
+            from vrc_engine.integrity import verify_frame
+            raw=verify_frame(raw,receipt,key=key,context=context)
+        if verified_bundle is not None:
+            from reference.adapters import Bundle
+            verified=Bundle.from_bytes(verified_bundle)
+            if verified.wire!=raw: raise ValueError('source bundle/frame mismatch')
         frame=Frame(raw)
         digest=sha256(frame.raw).hexdigest()
         d=frame.document(unique=False)
         # Index only explicit, unambiguous positions; opaque and ambiguity spans
         # are barriers and retain their ordinal coordinates (never collapse gaps).
-        blocked={i for i,t in enumerate(d.tokens) if t==57}
+        blocked={i for i,t in enumerate(d.tokens) if t==57}|self._legacy_vowel_guards(d)
         for f in d.features:
             for tlv in f.tlvs:
                 if tlv.type==5:
@@ -99,7 +125,7 @@ class SearchIndex:
         if row is None: raise KeyError(sid)
         if sha256(row[0]).hexdigest()!=row[1]: raise ValueError('stored frame digest mismatch')
         return Frame(row[0])
-    def find(self, query, *, exact_features=False):
+    def find(self, query, *, exact_features=False, exact_profile=False):
         """Return (source ID, start, end) in token coordinates, never padding bits.
         Default explicitly means base-token matching; feature-exact compares annotations.
         """
@@ -109,12 +135,20 @@ class SearchIndex:
             raise CodecError(19,12,'query contains unresolved analysis')
         if d.features and not exact_features:
             raise CodecError(15,12,'annotated query requires exact_features=True')
+        cached_sid=None; source=None; guards=set()
         for sid,start in self.db.execute('SELECT source_id,pos FROM varna_token WHERE token=? ORDER BY source_id,pos',(t[0],)):
             rows=self.db.execute('SELECT token FROM varna_token WHERE source_id=? AND pos>=? AND pos<? ORDER BY pos',(sid,start,start+len(t)))
             if tuple(x[0] for x in rows)!=t: continue
+            if exact_profile or exact_features or 25 in t:
+                if cached_sid!=sid:
+                    source=self.frame(sid).document(unique=False)
+                    guards=self._legacy_vowel_guards(source) if 25 in t else set()
+                    cached_sid=sid
+                if 25 in t and any(start<=i<start+len(t) for i in guards): continue
+                if exact_profile and source.profile!=d.profile: continue
             if exact_features:
                 from dataclasses import replace
-                f=self.frame(sid).document(unique=False).features
+                f=source.features
                 if tuple(replace(x,index=x.index-start) for x in f if start<=x.index<start+len(t))!=d.features: continue
             yield sid,start,start+len(t)
 

@@ -112,3 +112,7 @@ Khagola remains an independent astronomical engine. The VARṆA reference has no
 
 
 **Adapter milestone:** the [adapter supplement](VARNA_v0.2_Adapter_Specification.md) adds a provisional orthographic-only Archive profile 128 and a separate script/transliteration layer. All original native IDs and reference fixtures remain unchanged. The full script and school audit remains open.
+
+### Audit hardening
+
+Cumulative token, record and TLV budgets apply across the whole ambiguity tree (status 22). Conflicting inherent timing and duplicate nasal events regardless of provenance return 20. Source maps have positive nonoverlapping token spans, monotonic byte starts and bounded nonempty byte extents; normalized clusters may share byte extents. The opaque-coverage check uses a sorted interval sweep. No wire fields or IDs changed.

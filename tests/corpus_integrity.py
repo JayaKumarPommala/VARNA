@@ -43,7 +43,7 @@ def audit(native):
             if hashlib.sha256(src).hexdigest()!=r['sha256']:
                 raise AssertionError((slug,r['n'],'source digest'))
             pb=r['projection'].encode('utf-8')
-            raw=ingest(pb,'devanagari',profile=128).wire
+            raw=ingest(pb,'devanagari',profile=128,_revision='adapter-rc1').wire
             doc=decode(raw,require_unique=False)
             if (doc.source!=pb or bytes(doc.tokens)!=base64.b64decode(r['ids'],validate=True)
                     or pack_tokens(doc.tokens).hex()!=r['packed']):

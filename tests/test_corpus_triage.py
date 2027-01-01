@@ -40,7 +40,7 @@ class CorpusTriage(unittest.TestCase):
             self.assertEqual(idx.frame(sid).raw,b.wire)
             self.assertEqual(len(list(idx.find_marker('ॐ'))),1);idx.close()
     def test_dependent_vowel_guard(self):
-        b=ingest('कॊ', 'devanagari')
+        b=ingest('कॊ', 'devanagari',_revision='adapter-rc1')
         idx=AuditedSearchIndex()
         sid,_=idx.add_audited('r',b.wire,'test')
         self.assertEqual(tuple(idx.db.execute('SELECT pos,token FROM varna_token WHERE source_id=?',(sid,))),((0,0),))
@@ -49,6 +49,15 @@ class CorpusTriage(unittest.TestCase):
         self.assertEqual(len(list(idx.find_marker('ॊ'))),1)
         self.assertEqual(list(idx.find(encode(Document((0,25))))),[])
         idx.close()
+    def test_corrected_dependent_vowel_import(self):
+        b=ingest('कॊ','devanagari'); idx=AuditedSearchIndex()
+        try:
+            sid,rows=idx.add_audited('r',b.wire,'test')
+            self.assertEqual(b.document().tokens,(0,57))
+            self.assertEqual(rows[1][3],'R09')
+            self.assertEqual(list(idx.find(encode(Document((0,25))))),[])
+            self.assertEqual(list(idx.db.execute('SELECT pos FROM varna_projection_guard')),[])
+        finally: idx.close()
     def test_published_position_ledger(self):
         root=Path(__file__).resolve().parents[1]/'integration/corpus-audit'
         r=json.loads((root/'results.json').read_text()); positions=set(); reasons=Counter(); forms=Counter()
