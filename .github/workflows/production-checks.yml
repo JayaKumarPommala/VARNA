@@ -24,10 +24,18 @@ jobs:
         run: python -m tests.run_public_regression
       - name: Differential codec
         run: python -m compiled.check
+      - name: Full public corpus receipt interoperability
+        run: python -m tests.corpus_integrity
       - name: Native C bridge
         run: |
           gcc -std=c11 -Wall -Wextra -c integration/check_native.c -o /tmp/bridge.o
           g++ -std=c++17 -O2 compiled/codec.cpp /tmp/bridge.o -lcrypto -o /tmp/bridge
           /tmp/bridge
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Java boundary and defensive snapshot
+        run: java integration/BitEngineView.java
       - name: ASan, UBSan and LeakSanitizer (eight threads)
         run: python -m tests.production_stress --sanitize

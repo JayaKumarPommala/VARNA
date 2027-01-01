@@ -44,3 +44,61 @@ The morphology and commentary evidence layers still have open candidate counts, 
 | Native Python receipt interoperability | all four tests passed (included in full suite) |
 
 [Machine-readable executed results](production-hardening-results.json). Optimized stress took 740 ms and ASan/UBSan 11,470 ms in this particular bounded harness (not a sustained service benchmark). A receipt cycle seals, verifies, then verifies a tampered frame and restores the original. Each cycle uses 10,000 tokens. No new core codec implementation change or regression status reassignment was necessary.
+
+## 2027-01-01 — hosted evidence, Java boundary and corpus integrity
+
+The dependency-required regression was rerun in full: **127/127 passed**,
+zero skips, errors or failures (including the 117-file frozen baseline test).
+
+The original hosted [workflow run 53097300632](https://github.com/JayaKumarPommala/VARNA/actions/runs/53097300632)
+on commit `58836e92a6af68697b694c12eef586b0b4040c2d` completed successfully.
+Job 164422078990 explicitly passed the public 117-test subset, 12,993
+differential comparisons, 4,155 C bridge checks, and the eight-thread
+ASan/UBSan/**LeakSanitizer** stage (160,000 mutation iterations, 8,000
+receipt cycles, 6,320 ms on that hosted runner). This closes the
+previous hosted leak-check blocker for that bounded harness; it does
+not establish absence of all memory errors under every workload. The
+first hosted run failed due to an undeclared lxml test dependency, which
+was corrected before this successful run.
+
+The standalone Java packed view now clones the input before inspecting
+padding, so its accepted immutable snapshot is the same object validated.
+It explicitly rejects null, impossible count/length combinations,
+reserved/non-semantic slots, and invalid indices. New tests cover all
+64 IDs at each of four packing offsets, every padding position for lengths
+one through seven, length mismatch, integer bounds, and defensive copying.
+Concurrent mutation of the caller's source during construction is outside
+the API contract. OpenJDK 21 source-launch execution passed **133,120**
+membership and **303** boundary/snapshot checks. The same Java invocation
+is added to hosted CI. The GitHub repository inventory still contains
+no accessible BitEngine repository; the standalone bridge is not a
+claim of live BitEngine integration.
+
+A new [corpus receipt audit](../tests/corpus_integrity.py) reconstructs
+each published reader projection in profile 128 and checks source SHA-256,
+stored token bytes, packed bytes, and decoded projection recovery. It
+then seals each frame with a public deterministic **test-only** key,
+compares the complete native receipt with the independent Python receipt,
+verifies it natively, rejects a one-bit mutated frame and rejects an
+incorrect locus context. All 8,328 records from 108 works passed every
+check; 1,313,523 positions, 3,419,521 original UTF-8 bytes and 3,416,749
+projection bytes were reconciled. This authenticates the reconstructed
+projection frames, not a new edition or scholarly interpretation.
+The SHA-256 of the ordered length-prefixed reconstructed stream is
+`6ba9df57318a4a3971fec242c0585b60042d77500f971536ab3f9a1614692045`.
+No original reader shard, archive source, corpus projection, registry,
+native ID, mask or astronomical byte was changed. The full audit is now
+also a hosted-CI step and has a fixed stream digest regression guard.
+
+[Source acquisition follow-up](VARNA_v0.2_Gate1_Evidence_Register.md#2027-01-01-source-acquisition-follow-up-no-new-rule-activation)
+records an alternate 1906 Taittirīya commentary edition and 1858 Weber
+volume for direct page collation. Remaining gates are not waived:
+Kāṇva Nāsikya positive authorization; Dvirvacana Rule 06; independent
+branch pitch/notation evidence; permanent extension segment inventory;
+and VRC's unverified school transformations. Of 122,058 written
+occurrences, 107,828 have grammatical candidates (not necessarily
+selected correct parses), 14,230 lack strict candidates. The 108-work
+commentary reference register is complete at work level, but only 47
+works have local searchable commentary-containing text; 61 have external
+references. A full verse-aligned, licensed commentary transcription is
+not yet established. The owner's software license remains unconfirmed.

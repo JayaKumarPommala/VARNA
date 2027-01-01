@@ -307,3 +307,30 @@ The uploaded Whitney volume (SHA-256 `e74cc1d3953e6440bc38f4721e8d436a1ecf662df2
 The supplied scan jumps directly from printed p.389 (PDF p.278) to printed p.391 (PDF p.279); thus the XXI.14 mūla and its full original commentary beginning on printed p.390 are not available in this scan. The continuation on p.391 explicitly distinguishes nasalization of ha in the commentator's analysis from the editor's interposed transition analysis, and records variant G and M manuscript readings. This is direct evidence of analytical divergence, not proof of a universal nasalized-ha rule. The existing restricted relation-1 rule is retained; no new relation or slot-63 ID is allocated. Exact phonetic/acoustic realization remains undetermined. The full p.390 and independent branch witness are still needed to resolve this issue.
 
 No additional executable rule IDs, pitch mapping, or permanent slot-63 codes were assigned. This review does not certify a complete Śikṣā/Prātiśākhya collation.
+
+### 2027-01-01 source acquisition follow-up (no new rule activation)
+
+The alternate [1906 Mysore edition, *Taittirīya-Prātiśākhya* with
+Tribhāṣyaratna and Vaidikābharaṇa](https://archive.org/details/in.ernet.dli.2015.406939)
+was located and its original Sanskrit catalogue/download listing inspected.
+It is a different edition from the incomplete Whitney scan, not a
+re-upload of that scan. The [alternate PDF](https://archive.org/download/in.ernet.dli.2015.406939/2015.406939.The-Taittiriya.pdf)
+is a source to acquire; the relevant printed leaves were not accessible
+for visual collation in this run. Obtain XXI.12–16 (including the entirety
+of both commentaries on XXI.14), X.8–9 and X.11, with adjacent pages.
+The digital [TP X.8–11](https://sanskritweb.net/yajurveda/tp-comb.pdf#page=35)
+gives the mūla distinction between a+r̥ and preposition-conditioned ār,
+but this witness is known to contain a transcription error in X.7.
+The supplied Whitney p.229 has only the continuation of the X.9 gloss;
+the page sequence skips printed 228 and 230. No new implementation of
+X.8–9 or X.11 is asserted.
+
+For the unresolved Weber comparison, a separately catalogued
+[1858 *Indische Studien*, volume IV](https://n2t.net/ark:/13960/t2v413m9h)
+and a [DLI scan listing](https://commons.wikimedia.org/wiki/File:Indische_Studien_(IA_in.ernet.dli.2015.358275).pdf)
+were located. These are acquisition leads, not inspected rule pages.
+Compare actual IV.101, 110, 115, 163–164 equivalents against Madras and
+the commentary, then independently establish the branch context.
+Neither a non-exclusion of Kāṇva at VIII.35 nor availability of another
+edition supplies positive permission. Rule 06, Kāṇva Nāsikya, the
+branch-specific pitch maps, and slot-63 allocations remain fail-closed.

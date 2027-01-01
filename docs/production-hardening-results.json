@@ -89,5 +89,56 @@
   "leak_sanitizer": "local run failed to initialize (ptrace); disabled in ASan/UBSan rerun; hosted workflow requires leak check",
   "bitengine_repo": "connector 404; isolated C bridge only",
   "scholarly_gate": "not complete; no unsupported rule promotion",
-  "license": "unconfirmed"
+  "license": "unconfirmed",
+  "followup_2027_01_01": {
+    "full_regression": {
+      "panini_commit": "aba3c2da1f81c2dd813bb7a90798413067a68b8c",
+      "heritage_sha256": "b47f05f5f91552284e71caf7d808415b9b1776087aeb778cddf001bf10f07955",
+      "khagola_library_sha256": "d8c71250177657c5ea9cd38d8d84b4f6946fe44f2d6df1aa0c5708a78056994f",
+      "tests": 127,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "unexpected_successes": 0,
+      "passed": 127,
+      "success": true
+    },
+    "hosted_ci": {
+      "commit": "58836e92a6af68697b694c12eef586b0b4040c2d",
+      "run_id": 53097300632,
+      "job_id": 164422078990,
+      "status": "success",
+      "public_regression": 117,
+      "differential": 12993,
+      "native_bridge": 4155,
+      "asan_ubsan_lsan": {
+        "workers": 8,
+        "mutations": 160000,
+        "receipt_cycles": 8000,
+        "elapsed_ms": 6320
+      }
+    },
+    "java_local": {
+      "jdk": "21.0.13.1",
+      "membership": 133120,
+      "boundary_snapshot": 303
+    },
+    "corpus_integrity": {
+      "works": 108,
+      "records": 8328,
+      "positions": 1313523,
+      "raw_bytes": 3419521,
+      "projection_bytes": 3416749,
+      "native_seals": 8328,
+      "python_receipt_matches": 8328,
+      "native_verifications": 8328,
+      "mutated_rejections": 8328,
+      "wrong_locus_rejections": 8328,
+      "packed_matches": 8328,
+      "frame_stream_sha256": "6ba9df57318a4a3971fec242c0585b60042d77500f971536ab3f9a1614692045",
+      "projection_digest": "ae01ff630c2661e76caeb53d332d3f5903ed42835a72e6665653a6c5ffc1f0e5"
+    },
+    "scholarly_gate": "open; alternate editions catalogued, relevant pages not collated; no new permissions",
+    "bitengine_repo": "absent in accessible repository list"
+  }
 }
