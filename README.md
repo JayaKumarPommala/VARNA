@@ -110,3 +110,5 @@ Khagola's astronomical wire format is unchanged. The owner has directed that lic
 ## VRC Engine — Vedic Recitation and Chandas
 
 [Recitation and metrical validation specification](docs/VARNA_v0.2_Recitation.md) · [VRC Engine package](vrc_engine/) · [legacy import](integration/varna_recitation.py) · [tests](tests/test_recitation.py). Eleven explicit word-order schedulers, seven regular metrical count shapes, and aligned RC2 accent-witness comparisons. Gāyatrī received 7+8+8 vs. parallel 8+8+8; 11 explicit surface accent marks and 12 unresolved vowels. Includes scoped Taittirīya vowel joins, lexical accent relations, six RV 1.1.1 witness replays and pairwise boundary audits. Full śākhā-specific rule coverage and certified oral realization remain pending. All 64 IDs, nine masks, archive frames, Khagola and license status unchanged.
+
+**VRC verification:** opt-in structured JSON diagnostics, typed error rejections and bounded projection work; 12,160 stress checks and 12,993 Python–C++ differential checks with zero failures/mismatches. [Diagnostic section](docs/VARNA_v0.2_Recitation.md#7-diagnostic-logging-and-adversarial-regression).

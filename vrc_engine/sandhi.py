@@ -1,8 +1,10 @@
 """Bounded Prātiśākhya projections, never source edits or automatic recitation."""
+from .diagnostics import event, traced
+import logging
 from dataclasses import dataclass
 from reference.codec import CodecError, VOWELS
 from .recitation import _document
-from .accents import accent_inventory
+from .accents import _accent
 
 TP='Taittirīya Prātiśākhya X'
 @dataclass(frozen=True)
@@ -31,6 +33,7 @@ def _tp_vowel(a,b):
         return 36, TP+'.6'
     return None
 
+@traced
 def project_join(left, right, *, eligibility='unknown', accent_basis='unresolved'):
     """Accept two single-pada RC2 frames; return an overlay, not a new frame.
 
@@ -39,7 +42,11 @@ def project_join(left, right, *, eligibility='unknown', accent_basis='unresolved
     pragṛhya, avasāna and other blocking conditions. It is NOT inferred here.
     The result remains conditional even when the gate is asserted.
     """
-    x,y=_document(left),_document(right)
+    return _project_documents(_document(left),_document(right),eligibility,accent_basis)
+
+def _project_documents(x,y,eligibility,accent_basis):
+    if accent_basis not in ('lexical','unresolved','rigvedic-bars'):
+        raise ValueError('unknown accent basis')
     if not x.profile or x.profile==128 or x.profile!=y.profile:
         raise CodecError(14,11,'same asserted śākhā required')
     if x.profile!=4:
@@ -58,15 +65,18 @@ def project_join(left, right, *, eligibility='unknown', accent_basis='unresolved
             if f.index==i and (any(k!=0 for k,v in f.fields) or
                                any(t.type!=15 for t in f.tlvs)):
                 raise CodecError(19,12,'merger has additional phonetic features')
-    a,b=accent_inventory(left)[-1],accent_inventory(right)[0]
+    a,b=(_accent(len(x.tokens)-1,next((f for f in reversed(x.features) if f.index==len(x.tokens)-1),None)),
+         _accent(0,next((f for f in y.features if f.index==0),None)))
     out=None; accent_rule=None
     if accent_basis=='lexical' and a.mark not in (1,2) and b.mark not in (1,2) and not a.recitation and not b.recitation:
         if (a.svara,b.svara) in ((1,1),(1,2),(2,1)):
             out=1; accent_rule=TP+'.10'
         # Deliberately no blanket dependent-svarita, pracaya or unmarked mapping.
     v,rule=match
+    event('join_candidate',profile=x.profile,rule=rule,accent_rule=accent_rule)
     return Join(x.profile,x.tokens,y.tokens,x.tokens[:-1]+(v,)+y.tokens[1:],rule,out,accent_rule)
 
+@traced
 def project_sakala_ekibhava(left_svara,right_svara,*,eligibility='unknown',basis='unresolved'):
     """Only accent relation, not a segment operation. RP III and Uvaṭa 8.54–57.
 
@@ -74,12 +84,15 @@ def project_sakala_ekibhava(left_svara,right_svara,*,eligibility='unknown',basis
     (e.g. Śākalya's i+i). Return None for unresolved lexical values, or
     refuse unverified context. Never use this on bars.
     """
+    if any(type(x) is not int or x not in range(4) for x in (left_svara,right_svara)):
+        raise ValueError('svara class must be integer 0–3')
     if eligibility!='attested-clear' or basis!='lexical':
         raise CodecError(19,12,'explicit eligible lexical ekībhāva required')
     if (left_svara,right_svara) in ((1,1),(1,2),(2,1)):
         return 1
     return None
 
+@traced
 def compare_join_witness(join, witness):
     """Segment-level check against a separately supplied school witness.
 
@@ -88,4 +101,6 @@ def compare_join_witness(join, witness):
     d=_document(witness)
     if d.profile!=join.profile:
         raise CodecError(14,11,'matching witness śākhā required')
-    return d.tokens==join.projected
+    match=d.tokens==join.projected
+    event('join_witness_match' if match else 'join_witness_mismatch',logging.DEBUG if match else logging.WARNING,profile=d.profile)
+    return match

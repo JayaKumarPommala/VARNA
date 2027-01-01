@@ -1,4 +1,6 @@
 """Edition-specific positional witnesses; parigraha is not duplicated text."""
+from .diagnostics import event, traced
+import logging
 from dataclasses import dataclass
 from reference.codec import CodecError
 from .recitation import _document, word_spans
@@ -54,6 +56,7 @@ WITNESSES={
             (5,6),3,6,(3,4),(7,8),(2,3),8,(1,2)),
     SOURCE,'pp. 10–11, textual demonstration'),
 }
+@traced
 def witness_plan(raw, witness_id):
     """Replay only the exact supplied word sequence under the matching school.
 
@@ -69,6 +72,14 @@ def witness_plan(raw, witness_id):
         raise CodecError(19,12,'witness school or word sequence mismatch')
     return WITNESSES[witness_id]
 
+@traced
 def verify_events(plan, observed):
     """Compare typed events: parigraha isn't equivalent to a repeated pada."""
-    return tuple(observed)==plan.events
+    from itertools import zip_longest
+    sentinel=object()
+    for i,(actual,expected) in enumerate(zip_longest(observed,plan.events,fillvalue=sentinel)):
+        if (type(actual) is not Event or type(actual.positions) is not tuple or
+            any(type(x) is not int for x in actual.positions) or actual!=expected):
+            event('witness_event_mismatch',logging.WARNING,event_index=i)
+            return False
+    return True

@@ -173,3 +173,128 @@ IDs, nine Pāṇinian masks, Khagola, wire version or licensing.
 Run `python -m unittest discover -s tests -p 'test_vrc_engine.py' -v`
 for structural and source-witness checks. The original recitation tests
 remain intact and run through the compatibility import.
+
+## 7. Diagnostic logging and adversarial regression
+
+VRC diagnostics are opt-in and silent by default. They use ordinary Python
+logging with a dedicated `varna.vrc` logger and JSON-lines formatter.
+Each top-level call receives its own trace ID, which is shared by nested
+calls. Logs contain operation, event, severity, latency, rule/profile,
+group or token coordinates, and codec status/validation level where relevant.
+No raw frame bytes, source text, caller arguments, exception locals or
+uncontrolled exception messages are serialized. Known codec error details
+come from the fixed validator messages. Unknown faults retain exception type
+and code location; they are re-raised rather than swallowed. Expected blocked
+boundary projections are recorded separately from unexpected exceptions.
+Handlers and rotation policy belong to the caller. Enabling logs never changes
+the canonical stream or the selected rule.
+
+```python
+import logging
+from logging.handlers import RotatingFileHandler
+from vrc_engine import LOGGER, JSONFormatter
+LOGGER.setLevel(logging.DEBUG)
+handler = RotatingFileHandler("vrc-errors.jsonl", maxBytes=5_000_000,
+                              backupCount=3, encoding="utf-8")
+handler.setFormatter(JSONFormatter())
+LOGGER.addHandler(handler)
+# Call schedule, audit_schedule, scan_pada, compare_bundles, etc.
+# Close/remove the handler at application shutdown.
+```
+
+| Event | Interpretation |
+|---|---|
+| start / complete | Call lifecycle; elapsed_ns at completion |
+| rejected | Expected CodecError with status, level, offset/index and reason |
+| invalid_input | Invalid argument type/value/index, with exception class |
+| unexpected_error | Unexpected exception type and code location; re-raised |
+| plan_summary / projection_summary | Word/group/position totals and bounded projected tokens |
+| boundary_blocked / boundary_summary | Conditional join blocked; directed-edge totals and status counts |
+| accent_mismatch / accent_unresolved | Explicit stored accent difference or unavailable evidence |
+| order_mismatch / witness_event_mismatch | First incorrect group/event position |
+| metre_summary / join_witness_mismatch | Metrical shape count or segment-witness disagreement |
+
+### Correctness and resource corrections
+
+- Accent comparisons now include kampa (bit 3) and simple pitch (bit 5), including the difference between absent and explicit zero. Aligned lexical/surface basis remains required; contour-only or unspecified lexical states are still unresolved.
+- Strict bundle comparison verifies the pinned adapter envelope/parse before trusting notation labels. Invalid or forged labels cannot silently pass as evidence.
+- Order and event verifiers reject Boolean and floating-point aliases of integer positions. Word access is explicitly zero-based and rejects negative/non-integer/out-of-range indices.
+- Frame projection checks the total expanded token count, not only the number of word positions, and stores each word slice once.
+- The boundary audit decodes each input once, caches each directed edge result, rejects malformed/out-of-bounds eligibility edges and enforces separate input byte, token and projected-token budgets. A denied reverse edge is still independently denied; duplicate forward edges reuse the immutable result. No partial rows on budget rejection.
+- Unknown accent-basis strings and invalid lexical svara values are rejected instead of quietly treated as missing information.
+- Order verification streams groups without materializing arbitrarily long observed groups. Witness verification stops at the first mismatch.
+
+### Reproducible executed test results
+
+| Suite | Result |
+|---|---:|
+| Python regression | 115 run; 105 passed; 10 skipped; 0 failures |
+| VRC stress (seed 20261231) | 12,160 checks; 0 failures |
+| Independent Python/C++ codec differential | 12,993 checks; 0 mismatches; all statuses 0–22 |
+| Valid byte-exact codec round trips (within differential checks) | 1,668 |
+| Diagnostic JSON-lines in stress run | 26,945 events |
+
+The 10 skips require externally pinned Pāṇini, DCS, Heritage XML,
+Sanskrit-engine or Khagola binary dependencies; the archived historical results
+are not represented as a fresh external run. The in-repository Khagola
+256-byte-domain bridge identity test is part of the passing regression.
+
+| VRC stress category | Checks |
+|---|---:|
+| Independent schedule oracle (11 methods, including 2/3/4-track Ratha) | 1,415 |
+| Order mutation and controls | 992 |
+| All 53 × 53 phonetic boundary combinations under profile 4 | 2,809 |
+| School isolation | 312 |
+| Accent-class/basis combinations | 48 |
+| Generated syllable-weight/count oracle | 1,000 |
+| Exact codec error propagation through VRC | 4,998 |
+| Structurally valid mutations (not claimed detectable) | 474 |
+| Input byte identity checks | 4 |
+| Typed witness-event deletions | 108 |
+
+The 24 positive merger pairs are synthetic tests of scoped rules, not 24
+attested Vedic passages. The mutation audit does not assert all bit-flips
+are detectable: valid mutated frames remain structurally valid, especially
+because the RC2 CRC-32C protects the header rather than the entire payload.
+No new scholarly or acoustic conformance claim follows from structural tests.
+
+Run from the repository root:
+
+```sh
+python -m unittest discover -s tests
+python -m tests.vrc_stress --log /tmp/vrc-errors.jsonl
+python -m compiled.check
+python -m tests.vrc_corpus
+```
+
+[Stress report](vrc-stress-results.json) · [Stress harness](../tests/vrc_stress.py)
+· [Diagnostic regression tests](../tests/test_vrc_diagnostics.py)
+· [Logger implementation](../vrc_engine/diagnostics.py).
+
+### Published Upaniṣad corpus audit
+
+A separate read-only audit of all 108 static reader work shards re-ingested
+the original Sanskrit `sa` fields with profile 128 and unresolved notation,
+without inventing branch identity, pāda divisions or vowel accents.
+
+| Result | Records |
+|---|---:|
+| Sanskrit source byte recovery | 8,328 / 8,328 |
+| Strict accent inventory passed without opaque positions | 286 |
+| Correctly blocked by opaque/ambiguous positions, status 19 | 8,042 |
+| Formal single-pāda-shaped scans (within the 286) | 18 |
+| Scan not applicable (verse delimiter or no vowel, within the 286) | 268 |
+| Unexpected failures | 0 |
+
+The high blocked-record count is a deliberate strictness outcome, not loss
+of source text, nor proof that these passages cannot be read via the
+existing reader/positional audit. No source text or earlier evidence ledger
+has been altered. A structural scan does not establish actual metre or
+recitation tradition. [Per-work report](vrc-corpus-results.json) ·
+[Corpus audit harness](../tests/vrc_corpus.py).
+
+The same harness also tests the 21 source-backed Vedic excerpts separately:
+21/21 source-byte recovery, 14 admissible self-comparisons (88 explicit
+matching accent positions and 111 unresolved positions), and seven expected
+status-19 blocks. Self-comparison checks determinism and marker retention;
+it is not independent pitch attestation.

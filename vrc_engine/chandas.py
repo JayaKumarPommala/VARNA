@@ -1,4 +1,6 @@
 """Read-only metrical scans over native VARṆA tokens."""
+from .diagnostics import event, traced
+import logging
 from dataclasses import dataclass
 from fractions import Fraction
 from reference.codec import CodecError, VOWELS
@@ -11,6 +13,7 @@ class Syllable:
     weight: str
     duration: Fraction
 
+@traced
 def scan_pada(raw):
     """Regular syllable count, syllable weight and vowel duration, separately.
 
@@ -36,10 +39,12 @@ def scan_pada(raw):
         out.append(Syllable(i,v,'P' if mora>=3 else ('G' if mora==2 or closed else 'L'),Fraction(mora)))
     return tuple(out)
 
+@traced
 def assess_metre(frames, metre):
     if metre not in METRES: raise ValueError('unknown regular metre')
     scans=tuple(scan_pada(f) for f in frames)
     actual=tuple(len(s) for s in scans); expected=METRES[metre]
+    event('metre_summary',metre=metre,actual=actual,expected=expected,delta=sum(actual)-sum(expected),shape_matches=actual==expected)
     return {'actual':actual,'expected':expected,'delta':sum(actual)-sum(expected),
             'shape_matches':actual==expected,
             'count_variant':('nicrt' if sum(actual)==sum(expected)-1 else

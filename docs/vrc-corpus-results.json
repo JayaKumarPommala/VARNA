@@ -1,0 +1,718 @@
+{
+  "works": 108,
+  "totals": {
+    "source_recovery": 8328,
+    "records": 8328,
+    "opaque_or_ambiguous": 8042,
+    "accent_inventory_pass": 286,
+    "scan_not_applicable": 268,
+    "formal_scan_pass": 18
+  },
+  "expected_block_statuses": {
+    "19": 8042
+  },
+  "failures": 0,
+  "work_counts": [
+    {
+      "work": "adhyatma",
+      "records": 74,
+      "opaque_or_ambiguous": 72,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2
+    },
+    {
+      "work": "advayataraka",
+      "records": 2,
+      "opaque_or_ambiguous": 2
+    },
+    {
+      "work": "aitareya",
+      "records": 33,
+      "opaque_or_ambiguous": 33
+    },
+    {
+      "work": "akshamalika",
+      "records": 4,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1,
+      "opaque_or_ambiguous": 3
+    },
+    {
+      "work": "akshi",
+      "records": 52,
+      "opaque_or_ambiguous": 52
+    },
+    {
+      "work": "amritabindu",
+      "records": 24,
+      "opaque_or_ambiguous": 23,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "amritanada",
+      "records": 42,
+      "opaque_or_ambiguous": 41,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "annapurna",
+      "records": 347,
+      "opaque_or_ambiguous": 345,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 1,
+      "formal_scan_pass": 1
+    },
+    {
+      "work": "aruneya",
+      "records": 8,
+      "opaque_or_ambiguous": 8
+    },
+    {
+      "work": "atharvashikha",
+      "records": 5,
+      "opaque_or_ambiguous": 5
+    },
+    {
+      "work": "atharvashiras",
+      "records": 43,
+      "accent_inventory_pass": 3,
+      "scan_not_applicable": 3,
+      "opaque_or_ambiguous": 40
+    },
+    {
+      "work": "atma",
+      "records": 33,
+      "opaque_or_ambiguous": 33
+    },
+    {
+      "work": "atmabodha",
+      "records": 44,
+      "opaque_or_ambiguous": 43,
+      "accent_inventory_pass": 1,
+      "formal_scan_pass": 1
+    },
+    {
+      "work": "avadhuta",
+      "records": 36,
+      "opaque_or_ambiguous": 34,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2
+    },
+    {
+      "work": "avyakta",
+      "records": 8,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1,
+      "opaque_or_ambiguous": 7
+    },
+    {
+      "work": "bahvricha",
+      "records": 11,
+      "opaque_or_ambiguous": 10,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "bhasma-jabala",
+      "records": 5,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1,
+      "opaque_or_ambiguous": 4
+    },
+    {
+      "work": "bhavana",
+      "records": 39,
+      "opaque_or_ambiguous": 39
+    },
+    {
+      "work": "bhikshuka",
+      "records": 1,
+      "opaque_or_ambiguous": 1
+    },
+    {
+      "work": "brahma",
+      "records": 6,
+      "opaque_or_ambiguous": 5,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "brahmavidya",
+      "records": 112,
+      "opaque_or_ambiguous": 112
+    },
+    {
+      "work": "brihadaranyaka",
+      "records": 442,
+      "opaque_or_ambiguous": 442
+    },
+    {
+      "work": "brihajjabala",
+      "records": 155,
+      "opaque_or_ambiguous": 140,
+      "accent_inventory_pass": 15,
+      "scan_not_applicable": 13,
+      "formal_scan_pass": 2
+    },
+    {
+      "work": "chandogya",
+      "records": 631,
+      "opaque_or_ambiguous": 631
+    },
+    {
+      "work": "dakshinamurti",
+      "records": 36,
+      "opaque_or_ambiguous": 35,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "darshana",
+      "records": 243,
+      "opaque_or_ambiguous": 237,
+      "accent_inventory_pass": 6,
+      "scan_not_applicable": 6
+    },
+    {
+      "work": "dattatreya",
+      "records": 1,
+      "opaque_or_ambiguous": 1
+    },
+    {
+      "work": "devi",
+      "records": 36,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 34
+    },
+    {
+      "work": "dhyanabindu",
+      "records": 121,
+      "opaque_or_ambiguous": 121
+    },
+    {
+      "work": "ekakshara",
+      "records": 15,
+      "opaque_or_ambiguous": 15
+    },
+    {
+      "work": "ganapati",
+      "records": 20,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 18
+    },
+    {
+      "work": "garbha",
+      "records": 9,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 7
+    },
+    {
+      "work": "garuda",
+      "records": 37,
+      "accent_inventory_pass": 20,
+      "scan_not_applicable": 20,
+      "opaque_or_ambiguous": 17
+    },
+    {
+      "work": "gopala-tapani",
+      "records": 108,
+      "opaque_or_ambiguous": 94,
+      "accent_inventory_pass": 14,
+      "scan_not_applicable": 14
+    },
+    {
+      "work": "hamsa",
+      "records": 24,
+      "opaque_or_ambiguous": 23,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "hayagriva",
+      "records": 17,
+      "accent_inventory_pass": 3,
+      "scan_not_applicable": 3,
+      "opaque_or_ambiguous": 14
+    },
+    {
+      "work": "isha",
+      "records": 18,
+      "opaque_or_ambiguous": 18
+    },
+    {
+      "work": "jabala",
+      "records": 15,
+      "opaque_or_ambiguous": 14,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "jabali",
+      "records": 3,
+      "opaque_or_ambiguous": 3
+    },
+    {
+      "work": "kaivalya",
+      "records": 31,
+      "opaque_or_ambiguous": 28,
+      "accent_inventory_pass": 3,
+      "formal_scan_pass": 2,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "kalagnirudra",
+      "records": 13,
+      "opaque_or_ambiguous": 12,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "kali-santarana",
+      "records": 10,
+      "accent_inventory_pass": 5,
+      "scan_not_applicable": 5,
+      "opaque_or_ambiguous": 5
+    },
+    {
+      "work": "katha",
+      "records": 120,
+      "opaque_or_ambiguous": 120
+    },
+    {
+      "work": "katharudra",
+      "records": 49,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 47
+    },
+    {
+      "work": "kaushitaki-brahmana",
+      "records": 57,
+      "opaque_or_ambiguous": 53,
+      "accent_inventory_pass": 4,
+      "scan_not_applicable": 4
+    },
+    {
+      "work": "kena",
+      "records": 35,
+      "opaque_or_ambiguous": 35
+    },
+    {
+      "work": "krishna",
+      "records": 58,
+      "opaque_or_ambiguous": 32,
+      "accent_inventory_pass": 26,
+      "scan_not_applicable": 26
+    },
+    {
+      "work": "kshurika",
+      "records": 28,
+      "opaque_or_ambiguous": 27,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "kundika",
+      "records": 34,
+      "accent_inventory_pass": 4,
+      "scan_not_applicable": 4,
+      "opaque_or_ambiguous": 30
+    },
+    {
+      "work": "maha",
+      "records": 548,
+      "accent_inventory_pass": 6,
+      "scan_not_applicable": 5,
+      "opaque_or_ambiguous": 542,
+      "formal_scan_pass": 1
+    },
+    {
+      "work": "mahavakya",
+      "records": 3,
+      "opaque_or_ambiguous": 3
+    },
+    {
+      "work": "maitrayani",
+      "records": 104,
+      "opaque_or_ambiguous": 100,
+      "accent_inventory_pass": 4,
+      "formal_scan_pass": 4
+    },
+    {
+      "work": "maitreyi",
+      "records": 80,
+      "accent_inventory_pass": 6,
+      "scan_not_applicable": 6,
+      "opaque_or_ambiguous": 74
+    },
+    {
+      "work": "mandala-brahmana",
+      "records": 97,
+      "opaque_or_ambiguous": 88,
+      "accent_inventory_pass": 9,
+      "scan_not_applicable": 9
+    },
+    {
+      "work": "mandukya",
+      "records": 12,
+      "opaque_or_ambiguous": 12
+    },
+    {
+      "work": "mantrika",
+      "records": 22,
+      "opaque_or_ambiguous": 22
+    },
+    {
+      "work": "mudgala",
+      "records": 38,
+      "opaque_or_ambiguous": 37,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "muktika",
+      "records": 142,
+      "opaque_or_ambiguous": 135,
+      "accent_inventory_pass": 7,
+      "scan_not_applicable": 7
+    },
+    {
+      "work": "mundaka",
+      "records": 64,
+      "opaque_or_ambiguous": 64
+    },
+    {
+      "work": "nadabindu",
+      "records": 59,
+      "opaque_or_ambiguous": 58,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "narada-parivrajaka",
+      "records": 246,
+      "opaque_or_ambiguous": 246
+    },
+    {
+      "work": "narayana",
+      "records": 6,
+      "opaque_or_ambiguous": 6
+    },
+    {
+      "work": "niralamba",
+      "records": 44,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1,
+      "opaque_or_ambiguous": 43
+    },
+    {
+      "work": "nirvana",
+      "records": 11,
+      "opaque_or_ambiguous": 9,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2
+    },
+    {
+      "work": "nrisimha-tapani",
+      "records": 125,
+      "opaque_or_ambiguous": 122,
+      "accent_inventory_pass": 3,
+      "scan_not_applicable": 3
+    },
+    {
+      "work": "paingala",
+      "records": 32,
+      "opaque_or_ambiguous": 31,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "panchabrahma",
+      "records": 42,
+      "opaque_or_ambiguous": 40,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2
+    },
+    {
+      "work": "parabrahma",
+      "records": 18,
+      "opaque_or_ambiguous": 17,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "paramahamsa-parivrajaka",
+      "records": 1,
+      "opaque_or_ambiguous": 1
+    },
+    {
+      "work": "paramahamsa",
+      "records": 7,
+      "opaque_or_ambiguous": 6,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "pashupatabrahma",
+      "records": 51,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 49
+    },
+    {
+      "work": "pranagnihotra",
+      "records": 16,
+      "accent_inventory_pass": 3,
+      "scan_not_applicable": 3,
+      "opaque_or_ambiguous": 13
+    },
+    {
+      "work": "prashna",
+      "records": 67,
+      "opaque_or_ambiguous": 66,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "rama-rahasya",
+      "records": 156,
+      "accent_inventory_pass": 6,
+      "scan_not_applicable": 6,
+      "opaque_or_ambiguous": 150
+    },
+    {
+      "work": "rama-tapani",
+      "records": 247,
+      "opaque_or_ambiguous": 231,
+      "accent_inventory_pass": 16,
+      "formal_scan_pass": 1,
+      "scan_not_applicable": 15
+    },
+    {
+      "work": "rudra-hridaya",
+      "records": 54,
+      "opaque_or_ambiguous": 54
+    },
+    {
+      "work": "rudraksha-jabala",
+      "records": 47,
+      "opaque_or_ambiguous": 45,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2
+    },
+    {
+      "work": "sannyasa",
+      "records": 111,
+      "accent_inventory_pass": 3,
+      "scan_not_applicable": 3,
+      "opaque_or_ambiguous": 108
+    },
+    {
+      "work": "sarasvati-rahasya",
+      "records": 57,
+      "accent_inventory_pass": 6,
+      "scan_not_applicable": 5,
+      "opaque_or_ambiguous": 51,
+      "formal_scan_pass": 1
+    },
+    {
+      "work": "sarvasara",
+      "records": 24,
+      "opaque_or_ambiguous": 24
+    },
+    {
+      "work": "saubhagyalakshmi",
+      "records": 32,
+      "accent_inventory_pass": 4,
+      "scan_not_applicable": 4,
+      "opaque_or_ambiguous": 28
+    },
+    {
+      "work": "savitri",
+      "records": 22,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 20
+    },
+    {
+      "work": "shandilya",
+      "records": 83,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1,
+      "opaque_or_ambiguous": 82
+    },
+    {
+      "work": "sharabha",
+      "records": 37,
+      "opaque_or_ambiguous": 37
+    },
+    {
+      "work": "shariraka",
+      "records": 13,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 11
+    },
+    {
+      "work": "shatyayaniya",
+      "records": 45,
+      "accent_inventory_pass": 3,
+      "scan_not_applicable": 3,
+      "opaque_or_ambiguous": 42
+    },
+    {
+      "work": "shuka-rahasya",
+      "records": 60,
+      "opaque_or_ambiguous": 59,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "shvetashvatara",
+      "records": 113,
+      "opaque_or_ambiguous": 113
+    },
+    {
+      "work": "sita",
+      "records": 39,
+      "opaque_or_ambiguous": 38,
+      "accent_inventory_pass": 1,
+      "formal_scan_pass": 1
+    },
+    {
+      "work": "skanda",
+      "records": 19,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 17
+    },
+    {
+      "work": "subala",
+      "records": 86,
+      "opaque_or_ambiguous": 69,
+      "accent_inventory_pass": 17,
+      "scan_not_applicable": 17
+    },
+    {
+      "work": "surya",
+      "records": 7,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 5
+    },
+    {
+      "work": "taittiriya",
+      "records": 31,
+      "opaque_or_ambiguous": 31
+    },
+    {
+      "work": "tarasara",
+      "records": 19,
+      "opaque_or_ambiguous": 19
+    },
+    {
+      "work": "tejobindu",
+      "records": 479,
+      "accent_inventory_pass": 13,
+      "scan_not_applicable": 13,
+      "opaque_or_ambiguous": 466
+    },
+    {
+      "work": "tripadvibhuti-mahanarayana",
+      "records": 18,
+      "opaque_or_ambiguous": 18
+    },
+    {
+      "work": "tripura-tapini",
+      "records": 32,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 30
+    },
+    {
+      "work": "tripura",
+      "records": 19,
+      "opaque_or_ambiguous": 19
+    },
+    {
+      "work": "trishikhi-brahmana",
+      "records": 180,
+      "opaque_or_ambiguous": 178,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 1,
+      "formal_scan_pass": 1
+    },
+    {
+      "work": "turiyatita-avadhuta",
+      "records": 3,
+      "opaque_or_ambiguous": 3
+    },
+    {
+      "work": "vajrasuchika",
+      "records": 13,
+      "opaque_or_ambiguous": 11,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2
+    },
+    {
+      "work": "varaha",
+      "records": 269,
+      "accent_inventory_pass": 11,
+      "scan_not_applicable": 9,
+      "opaque_or_ambiguous": 258,
+      "formal_scan_pass": 2
+    },
+    {
+      "work": "vasudeva",
+      "records": 3,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1,
+      "opaque_or_ambiguous": 2
+    },
+    {
+      "work": "yajnavalkya",
+      "records": 36,
+      "opaque_or_ambiguous": 35,
+      "accent_inventory_pass": 1,
+      "scan_not_applicable": 1
+    },
+    {
+      "work": "yoga-chudamani",
+      "records": 124,
+      "opaque_or_ambiguous": 123,
+      "accent_inventory_pass": 1,
+      "formal_scan_pass": 1
+    },
+    {
+      "work": "yoga-kundalini",
+      "records": 177,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2,
+      "opaque_or_ambiguous": 175
+    },
+    {
+      "work": "yoga-shikha",
+      "records": 396,
+      "opaque_or_ambiguous": 396
+    },
+    {
+      "work": "yogatattva",
+      "records": 147,
+      "opaque_or_ambiguous": 145,
+      "accent_inventory_pass": 2,
+      "scan_not_applicable": 2
+    }
+  ],
+  "source_witnesses": {
+    "recovered": 21,
+    "compared": 14,
+    "match": 88,
+    "unresolved": 111,
+    "blocked": 7
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "seed": 20261231,
+  "checks": 12160,
+  "categories": {
+    "accent_matrix": 48,
+    "codec_fault_propagation": 4998,
+    "immutable_inputs": 4,
+    "metrical_oracle": 1000,
+    "order_controls": 11,
+    "order_mutations": 981,
+    "sandhi_blocked": 2785,
+    "sandhi_positive": 24,
+    "schedule_oracle": 1415,
+    "school_isolation": 312,
+    "valid_mutations": 474,
+    "witness_event_deletions": 108
+  },
+  "expected_rejection_statuses": {
+    "1": 128,
+    "10": 77,
+    "11": 20,
+    "13": 2392,
+    "14": 3115,
+    "16": 559,
+    "17": 2,
+    "18": 18,
+    "2": 64,
+    "20": 17,
+    "22": 32,
+    "3": 1472,
+    "5": 98,
+    "6": 18,
+    "7": 2,
+    "8": 29,
+    "9": 52
+  },
+  "failures": 0
+}

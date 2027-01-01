@@ -3,9 +3,11 @@
 Plans are index groups, not certified recitation audio or newly sandhied text.
 No change to the codec or source frames. See docs/VARNA_v0.2_Recitation.md.
 """
+from .diagnostics import event, traced
+import logging
 from dataclasses import dataclass
-from fractions import Fraction
-from reference.codec import CodecError, Reader, VOWELS, decode, pack_tokens
+from itertools import zip_longest
+from reference.codec import CodecError, decode, pack_tokens
 
 METHODS = ('samhita','pada','krama','jata','mala','shikha','rekha','dhvaja','danda','ratha','ghana')
 MAX_GROUPS = 100_000
@@ -29,6 +31,7 @@ class Plan:
     tail_policy: str
     certified: bool = False
 
+@traced
 def schedule(method, n, *, tracks=2, max_positions=MAX_POSITIONS):
     """Zero-based positions into a single explicitly selected pada-pāṭha unit.
 
@@ -89,6 +92,7 @@ def schedule(method, n, *, tracks=2, max_positions=MAX_POSITIONS):
         for seq in staff(width):
             for j in range(tracks): add(i+j*width for i in seq)
     covered=tuple(sorted({i for group in groups for i in group}))
+    event('plan_summary',method=method,words=n,groups=len(groups),positions=total,covered=len(covered))
     return Plan(method,tuple(groups),method in ('pada','mala','rekha'),covered,
                 len(covered)==n,'complete windows only; no traditional ending asserted')
 
@@ -100,9 +104,13 @@ def _document(raw):
         raise CodecError(19,12,'ambiguous source; no silent projection')
     return d
 
+@traced
 def word_spans(raw):
     """Only a counted, explicitly separated pada source, NOT automatic sandhi splitting."""
-    d=_document(raw); start=0; out=[]
+    return _word_spans(_document(raw))
+
+def _word_spans(d):
+    start=0; out=[]
     for i,t in enumerate(d.tokens):
         if t==56:
             raise ValueError('select one recitation unit without verse delimiters')
@@ -113,16 +121,29 @@ def word_spans(raw):
     out.append((start,len(d.tokens)))
     return tuple(out)
 
-def plan_frame(raw, method, **kw):
-    d=_document(raw); spans=word_spans(raw); plan=schedule(method,len(spans),**kw)
-    # Source spans retain global feature coordinates. No sandhi or accents recomputed.
-    return plan,tuple(tuple((spans[i],d.tokens[slice(*spans[i])]) for i in g) for g in plan.groups)
+@traced
+def plan_frame(raw, method, *, max_projected_tokens=MAX_POSITIONS, **kw):
+    d=_document(raw); spans=_word_spans(d); plan=schedule(method,len(spans),**kw)
+    if type(max_projected_tokens) is not int or max_projected_tokens<1:
+        raise ValueError('positive projection budget required')
+    total=sum(spans[i][1]-spans[i][0] for group in plan.groups for i in group)
+    if total>min(max_projected_tokens,MAX_POSITIONS):
+        raise CodecError(22,4,'projected token budget exceeded')
+    # Store each source word once, retain global coordinates.
+    words=tuple((span,d.tokens[slice(*span)]) for span in spans)
+    event('projection_summary',projected_tokens=total)
+    return plan,tuple(tuple(words[i] for i in g) for g in plan.groups)
 
+@traced
 def packed_word(raw, index):
     """BitEngine-compatible counted packed view, excludes feature metadata."""
-    d=_document(raw); a,b=word_spans(raw)[index]
+    d=_document(raw); spans=_word_spans(d)
+    if type(index) is not int or not 0<=index<len(spans):
+        raise IndexError('word index outside zero-based spans')
+    a,b=spans[index]
     return b-a,pack_tokens(d.tokens[a:b])
 
+@traced
 def verify_order(plan, observed):
     """Validate explicit position groups against a selected scheduler, without
     claiming recovery of every possible corruption or recognizing audio.
@@ -132,9 +153,13 @@ def verify_order(plan, observed):
     for i, group in enumerate(observed):
         count=i+1
         if i>=len(expected):
+            event('order_mismatch',logging.WARNING,group=i,reason='unexpected group')
             return (False,i,'unexpected group')
-        if tuple(group)!=expected[i]:
+        sentinel=object()
+        if any(type(x) is not int or x!=y for x,y in zip_longest(group,expected[i],fillvalue=sentinel)):
+            event('order_mismatch',logging.WARNING,group=i,reason='position or group boundary mismatch')
             return (False,i,'position or group boundary mismatch')
     if count!=len(expected):
+        event('order_mismatch',logging.WARNING,group=count,reason='missing group')
         return (False,count,'missing group')
     return (True,None,'exact scheduled order')
