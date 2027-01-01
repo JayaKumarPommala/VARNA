@@ -274,3 +274,9 @@ Uvaṭa, Shastri 1931 [digital commentary segment 3.30](https://indike.org/prama
 Current RC1 has no registered origin-history field or positive Śākala rule. These cannot yet be distinct byte-level conformance vectors, and an unregistered TLV11 still fails 14 before a blocking ambiguity can return 19. No invented flag, provenance change or silent surface inference. A future guard must bind the explicit derivation metadata and audited profile before it is executable.
 
 **Freeze decision:** retain 4 permissions, 1 exclusion, 3 commentary-only and 44 no-assertion rows. Separate Mādhyandina and Kāṇva Dvirvacana rows, no automatic inheritance. Keep Kāṇva Nāsikya and Taittirīya alternate nasalized-ha analysis open. No license grant or release tag.
+
+## Supplied facsimiles — 2026-12-31
+
+Madras 1934 printed Vājasaneyi Prātiśākhya (SHA-256 665a9dacc569d8579c053dc7c1a165923c62cae10facb56a5469c62624149471) now visually collated at IV.110 (printed 219/PDF 223), IV.115 (221/225), IV.163–164 (243–244/247–248), VIII.23–24 (316/320), VIII.35 (321/325). IV.163's two commentaries link viccheda/Yama to the second stop under independently authorized doubling; tmanyā is excluded; IV.164 confirms spirant restriction. VIII.35 Anantabhaṭṭa limits the exclusion to Mādhyandina; it does not authorize a specific Kāṇva cluster. This closes the Madras locator gap for these six entries, not the Weber comparison, branch-specific rule scope, or IV.101 antecedent in its entirety. Rule 06 remains unallocated and no new validator permissions are asserted.
+
+Taittirīya Whitney PDF p.278 = printed 389 (XXI.12); p.279 = printed 391 (XXI.15 discussion). Printed 390 is absent in this supplied scan sequence; the exact XXI.14 commentary still needs a complete facsimile. The Uvaṭa supplied searchable transcription confirms digital 3.29 (four Yamas) and 3.30 (spirant-origin restriction), not a second printed critical witness.

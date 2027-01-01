@@ -141,3 +141,28 @@ The already pinned Pramāṇa/Indike commentary catalogue now has an additive li
 [Search the 61 external commentary witnesses](../reader/knowledge/commentary-locators/index.html) · [attribution and scope](../reader/knowledge/commentary-locators/ATTRIBUTION.md).
 
 Rebuild from the repository root: `python -m integration.derivational_evidence DCS_FILES PINNED_PANINI_REPO` and `python -m integration.commentary_locator_index PINNED_CATALOGUE_PAGES`. The corresponding `db(OUT, COPY_PATH)` functions append isolated derivational and external-commentary locator tables to a copy of the previous database. No alteration to canonical frames. Unknown, context-dependent and source-unavailable analyses remain open, including wider kṛt and taddhita, longer compounds, and missing original accent witnesses.
+
+## Sanskrit Heritage and supplied Sanskrit witnesses (2026-12-31)
+
+The previous 19,064-occurrence queue was rechecked with the independently licensed Sanskrit Heritage version 3.84 (2026-09-30), SHA-256 pinned in the [manifest](../reader/knowledge/heritage/manifest.json). 1,289,335 XML records processed, 487 records with unsupported literal spelling excluded. No SLP1 dependency enters the core: the external source notation is converted to immutable native IDs only for matching. Whole-word evidence retains the exact generated XML form, homonym-indexed stem and tag tree. These are generated candidate readings, not attested contextual parses. Compound evidence requires an explicitly labelled initial compound member and independently listed terminal full form, then exact bounded right-branching joining via the pinned Pāṇini vowel rules. Each leaf retains one existence witness, not an exhaustive inventory of competing lemmas. External candidate joins independently listed full forms, with bounded vowel replay and restricted Pāṇinian anusvāra (8.3.23), ru/guṇa (8.2.66, 6.1.113–114, 6.1.87), pūrvarūpa (6.1.109) and conditional final visarga (8.3.15); these depend on the supplied boundary, non-pluta and exception context, not selected by surface alone. All candidates are replay-tested. Rule-origin IDs are citations, not changes to the Pāṇini implementation.
+
+| Coverage | Count |
+|---|---:|
+| Prior strict candidate-bearing spans | 102,994 |
+| Additional generated morphology | 55 |
+| Additional compound candidates | 415 |
+| Additional external sandhi candidates | 613 |
+| **Total additional clean occurrences** | **1,083** |
+| **New strict candidate-bearing occurrences** | **104,077 of 122,058** |
+| Remaining clean occurrences | 12,176 |
+| Remaining marked occurrences | 5,805 |
+| **Remaining total** | **17,981** |
+| Marked avagraha occurrences with new Heritage hypotheses, not strict coverage | 1,284 |
+
+The marked count may overlap previous DCS parallel witnesses; do not add it to strict coverage. Eight candidates per search node, right-branch depth three, length at most 48 native tokens. 287 clean forms hit search bounds. There is no asserted resolution of the preferred grammatical or Vedic reading. Selected source annotations and the remaining queue are published separately under [LGPL-LR](../reader/knowledge/heritage/ATTRIBUTION.md); the software license is still unconfirmed.
+
+### Supplied Sanskrit PDFs
+
+[Hashed inventory and source locators](../reader/knowledge/uploaded-witnesses.json) records six supplied PDFs (4,883 pages). The Adyar combined Sanskrit scan has exactly the earlier SHA-256; it supplies no new machine-readable commentary. Kāśikā is image-only and has no validated Sanskrit OCR. The Bṛhadāraṇyaka accented edition provides 15,776 extracted accent characters; 11 of 442 corpus records have unique entire-paragraph matches after removing only editorial punctuation, spaces, and the written accent characters. Those are separate page and recension locators, not automatic accent imports. No restricted volunteer transcription is republished. Other Bṛhadāraṇyaka records require further collation. Printed VP and TP locators are recorded in the Gate 1 register, with positive Kāṇva Nāsikya and Rule 06 still unallocated. The digital Ṛgveda Uvaṭa text confirms the four-class wording and spirant-origin exception but is not a new independent printed scan.
+
+Rebuild with `python -m integration.heritage_evidence SOURCE_XML_GZ PINNED_PANINI_REPO`; `integration.heritage_evidence.db(OUT, COPY_PATH)` appends separate candidate and marked tables. The 64 IDs, all nine masks, RC2 source and frame data, all commentary source tiers, and Khagola are unchanged.
