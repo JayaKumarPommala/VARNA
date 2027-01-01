@@ -166,3 +166,19 @@ The marked count may overlap previous DCS parallel witnesses; do not add it to s
 [Hashed inventory and source locators](../reader/knowledge/uploaded-witnesses.json) records six supplied PDFs (4,883 pages). The Adyar combined Sanskrit scan has exactly the earlier SHA-256; it supplies no new machine-readable commentary. Kāśikā is image-only and has no validated Sanskrit OCR. The Bṛhadāraṇyaka accented edition provides 15,776 extracted accent characters; 11 of 442 corpus records have unique entire-paragraph matches after removing only editorial punctuation, spaces, and the written accent characters. Those are separate page and recension locators, not automatic accent imports. No restricted volunteer transcription is republished. Other Bṛhadāraṇyaka records require further collation. Printed VP and TP locators are recorded in the Gate 1 register, with positive Kāṇva Nāsikya and Rule 06 still unallocated. The digital Ṛgveda Uvaṭa text confirms the four-class wording and spirant-origin exception but is not a new independent printed scan.
 
 Rebuild with `python -m integration.heritage_evidence SOURCE_XML_GZ PINNED_PANINI_REPO`; `integration.heritage_evidence.db(OUT, COPY_PATH)` appends separate candidate and marked tables. The 64 IDs, all nine masks, RC2 source and frame data, all commentary source tiers, and Khagola are unchanged.
+
+## Iterative Heritage replay pass
+
+The pinned Heritage XML and Pāṇini revision were rechecked against the 17,981-span residual queue. The additive [loop manifest](../reader/knowledge/heritage/loop/manifest.json) pins the preceding manifest and all three output shards. The search uses both left and right binary bracketings, limits of 2, 3, 4 and 6 members, maximum 80 source tokens, eight retained candidates and 12,000 recursive states per search. It stops reprocessing a form when any candidates have been retained; later passes do **not** exhaust alternative parses. Each leaf carries one exact Heritage initial-compound or full-form existence witness; each binary node stores its input junction, output and rule trace. The bounded stop-sandhi engine extends external junctions. Identity concatenation is a lexical segmentation hypothesis, not a proof that all grammatical conditions hold. No candidate is selected as a correct contextual analysis.
+
+| Maximum members | Eligible form examinations | New clean candidate-bearing occurrences | Marked candidate occurrences (not promoted) | Limited form examinations |
+|---:|---:|---:|---:|---:|
+| 2 | 13,161 | 30 | 691 | 0 |
+| 3 | 12,696 | 72 | 400 | 25 |
+| 4 | 12,323 | 229 | 271 | 1,332 |
+| 6 | 11,947 | 524 | 168 | 2,936 |
+| Total | 50,127 | 855 | 1,530 | 4,293 |
+
+The 855 newly candidate-bearing occurrences span 761 distinct forms, with 700 compound and 4,534 external sandhi candidate records. Coverage is now 104,932 of 122,058 written occurrences (85.97%), leaving 11,321 clean and 5,805 marked occurrences, total 17,126. The 1,530 marked occurrences may overlap earlier marked witnesses and do not alter strict coverage. Examination counts include repeated forms across passes, and limited examinations are not unique forms. These counts measure candidate availability, not morphological accuracy or completed philological resolution.
+
+Rebuild: `python -m integration.heritage_loop SOURCE_XML_GZ PINNED_PANINI_REPO`. Apply `integration.heritage_loop.db(OUT, COPY_PATH)` to a copy of the preceding SQLite index. The static reader verifies the parent and shard hashes, presents the new candidate trees and leaves marked barriers intact. The four scholarly gates, local commentary coverage (47 works; 61 external references), 64 IDs, nine masks, canonical frames, Khagola and project licensing remain unchanged. Further expansion requires authoritative contextual evidence; increasing search bounds alone is not a proof of a preferred reading.
