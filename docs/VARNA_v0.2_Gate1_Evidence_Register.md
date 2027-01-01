@@ -280,3 +280,20 @@ Current RC1 has no registered origin-history field or positive Śākala rule. Th
 Madras 1934 printed Vājasaneyi Prātiśākhya (SHA-256 665a9dacc569d8579c053dc7c1a165923c62cae10facb56a5469c62624149471) now visually collated at IV.110 (printed 219/PDF 223), IV.115 (221/225), IV.163–164 (243–244/247–248), VIII.23–24 (316/320), VIII.35 (321/325). IV.163's two commentaries link viccheda/Yama to the second stop under independently authorized doubling; tmanyā is excluded; IV.164 confirms spirant restriction. VIII.35 Anantabhaṭṭa limits the exclusion to Mādhyandina; it does not authorize a specific Kāṇva cluster. This closes the Madras locator gap for these six entries, not the Weber comparison, branch-specific rule scope, or IV.101 antecedent in its entirety. Rule 06 remains unallocated and no new validator permissions are asserted.
 
 Taittirīya Whitney PDF p.278 = printed 389 (XXI.12); p.279 = printed 391 (XXI.15 discussion). Printed 390 is absent in this supplied scan sequence; the exact XXI.14 commentary still needs a complete facsimile. The Uvaṭa supplied searchable transcription confirms digital 3.29 (four Yamas) and 3.30 (spirant-origin restriction), not a second printed critical witness.
+
+### Additional facsimile collation — IV.101 antecedent
+
+The previously missing Madras 1934 IV.101 locator is now verified in the supplied
+scan (printed **214–215**, PDF **218–219**, SHA-256
+665a9dacc569d8579c053dc7c1a165923c62cae10facb56a5469c62624149471).
+The mūla reads **स्वरात् संयोगादिर्द्विरुच्यते सर्वत्र ॥१०१॥**. Uvaṭa
+explicitly says the rule operates at the end, beginning and inside a pada,
+unlike the preceding restricted operation; Anantabhaṭṭa also explicitly
+discusses short and long preceding vowels and contrasts padapāṭha where the
+preceding vowel condition is absent. This verifies the *doubling antecedent*,
+not permission for yama across a word boundary: the distinct IV.163
+अन्तः पदे condition still applies. IV.102–103 on the following page
+further identify exceptions for r/h and stops following ūṣman/antastha.
+Do not reduce IV.101 to a blanket stop+nasal rule. Weber comparison,
+independent Kāṇva authorization, exception precedence and the full relation-3
+registry promotion remain open. Rule 06 remains unallocated.

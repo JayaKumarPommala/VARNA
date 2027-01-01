@@ -99,7 +99,7 @@ packed-word interfaces remain unchanged. The eleven generic schedules in
 | Witness | Evidence | Implementation / limit |
 |---|---|---|
 | Taittirīya Prātiśākhya X.2–6, X.10, Whitney 1871, proofread Sanskrit pp. 34–35 ([text](https://sanskritweb.net/yajurveda/tp-comb.pdf)) | दीर्घः समानाक्षरे सवर्णे; इवर्णपर एकारम्; उवर्णपर ओकारम्; एकारैकारपर ऐकारम्; उदात्तमुदात्तवति | Conditional vowel merger for a/i/u same-quality pairs; a/ā + i/ī, u/ū, e/ai. Explicit lexical udātta + udātta/anudātta (either order) yields udātta on an authorized merger. Other accents remain unresolved. |
-| TP X.7–17 | X.7 digital Sanskrit and English disagree on o/au; X.8–9 requires preverb analysis; X.12–17 distinguish other accent combinations and lexical exceptions. | Not executed until facsimile and context checks; no automatic nasal or pitch transformations. |
+| TP X.7–17 | X.7 digital Sanskrit and English disagree on o/au; X.8–9 requires preverb analysis; X.12–17 distinguish other accent combinations and lexical exceptions. | X.7 and restricted X.12 subsequently collated and enabled (see §8). Remaining rules not executed; no automatic nasal or pitch transformations. |
 | Taittirīya Saṃhitā 1.1.1 ([pada with sentence](https://vedavms.in/docs/TS1-Padam/TS%201.1%20Sanskrit%20Pada%20Paatam%20with%20Vaakyam.pdf), [saṃhitā](https://vedavms.in/docs/TS/TS%201%20Sanskrit.pdf)) | त्वा + ऊर्जे → त्वोर्जे | Actual textual segment witness, independently compared with the conditional projection. Accent not inferred. |
 | Ṛgvedaprātiśākhya III.6 (digital numbering), [mūla](https://sa.wikisource.org/wiki/ऋग्वेदप्रातिशाख्यम्); Uvaṭa 8.54–57, supplied Mangal Deva Shastri edition, pp. 71–72 of the Pramāṇa PDF | Uvaṭa cites 3.11 in his edition: udāttavatyekībhāva udāttaṃ saṃdhyakṣaram; discusses RV 9.86.24 and loss of context in pair recitation, including bahukrama. | An explicitly eligible lexical U/A merger can be assessed separately from phonetic joining. Śākalya i+i and other exceptions must already be excluded; surface bars are not accepted as lexical pitch. No automatic bahukrama or svarita rules. |
 | Vājasaneyi Prātiśākhya, [mūla with Uvvaṭa and Anantabhaṭṭa](https://vishvasa.github.io/sanskrit/shixA/granthAH/yajur-vedaH/shuklaH/vAjasaneyiprAtishAkyam/) | Separate witnesses; numbering and school conditions require collation. | No generalized Mādhyandina or Kāṇva rule enabled from a neighboring branch. |
@@ -134,7 +134,7 @@ not generalized. No “plain line” is automatically appended.
 | 1 Śākala | Bounded lexical ekībhāva relation; six numeric/textual replays, not full branch rules. |
 | 2 Mādhyandina | VP mūla and commentary available; full rule collation pending. |
 | 3 Kāṇva | Separate verification pending; no profile 2 inheritance. |
-| 4 Taittirīya | Scoped X.2–6 and X.10; TS 1.1.1 segment witness; exceptions and context remain explicit. |
+| 4 Taittirīya | Scoped X.2–7, X.10 and restricted X.12; TS 1.1.1 segment witness; exceptions and context remain explicit. |
 | 5 Maitrāyaṇī | Pending independent witness mapping. |
 | 6 Kāṭhaka | Pending independent witness mapping. |
 | 7 Kapiṣṭhala | Pending independent witness mapping. |
@@ -298,3 +298,99 @@ The same harness also tests the 21 source-backed Vedic excerpts separately:
 matching accent positions and 111 unresolved positions), and seven expected
 status-19 blocks. Self-comparison checks determinism and marker retention;
 it is not independent pitch attestation.
+
+## 8. External regression, full-frame integrity and source collation
+
+This update supersedes the execution counts and X.7/X.12 pending status in §7
+and the earlier coverage table, but does not rewrite the historical results.
+
+### External dependencies: zero skipped
+
+All **122/122** test methods passed; **zero skips, failures or errors**.
+All ten formerly skipped external methods ran. Pāṇini was checked out at
+aba3c2da1f81c2dd813bb7a90798413067a68b8c with no tracked changes.
+DCS source witness tests checked the recorded file hashes and token ranges.
+Heritage SL_morph.xml.gz matches the pinned SHA-256
+b47f05f5f91552284e71caf7d808415b9b1776087aeb778cddf001bf10f07955.
+The original Khagola 9f2374e0941c2aef6fdf3e1dc76dc5d9fc8aae17
+compiler and kernel sources were retrieved and checked against their Git blob
+IDs, then built using Node, C11 and strict floating-point options. The
+grid verifier passed; **648/648** actual direct-versus-bridge calls returned
+identical bytes. No upstream code is redistributed here.
+
+[Full regression report](vrc-full-regression-results.json) includes the ten
+method names, source blob IDs, library digest and differential results.
+[Dependency-required runner](../tests/run_full_regression.py) requires
+VARNA_PANINI_PATH, VARNA_DCS_PATH, VARNA_HERITAGE_XML, VARNA_KHAGOLA_LIB;
+it rejects missing dependencies, pin mismatches and any skipped method.
+The caller must supply a Khagola library constructed from the named pin
+(the runner reports its digest, but cannot prove its provenance itself).
+
+### Complete-frame receipt (additive, outside RC2)
+
+[Integrity API](../vrc_engine/integrity.py) implements a detached receipt
+containing byte length and SHA-256 of the *whole canonical frame*, optionally
+HMAC-SHA-256 authenticating the versioned domain, length, digest and
+caller-supplied context. A tagged receipt must have its key; a key supplied to
+verification requires a tagged receipt, preventing a downgrade. Verify
+before parsing or feeding the returned identical immutable bytes to another
+engine. A valid receipt does not resolve accents, verify scholarship, prove
+freshness, or make opaque records uniquely readable. No new wire status:
+IntegrityError is distinct from the existing codec errors 0–22. The
+unmodified reference and compiled codecs still only validate the RC2 wire;
+receipt validation is opt-in at the Python integration boundary.
+
+With SHA-256 alone, the expected receipt must be trusted independently.
+With HMAC use independent cryptographically random secret key material
+(at least 32 bytes); do not store the key with untrusted frames or publish it.
+Supply a unique expected record/version context and track freshness externally
+if replay matters. HMAC authenticates bytes, not a recitation or manuscript.
+No raw text, digest, tag or key appears in diagnostic events. The 16 MB
+per-frame bound and 4 KiB context bound are provisional application limits,
+not wire restrictions.
+
+```python
+from vrc_engine import seal_frame, verify_frame, accent_inventory
+receipt = seal_frame(raw)  # create only at a trusted producer
+verified = verify_frame(raw, receipt)  # expected receipt must be trusted
+accent_inventory(verified)
+```
+
+### Scholarly advances, not blanket school activation
+
+| Source | Verified result and scope |
+|---|---|
+| Taittirīya Prātiśākhya X.7, Whitney 1871, printed p.227 / supplied PDF p.196, Tribhāṣyaratna | ओकारौकारपर औकारम्। The final au is clear in the facsimile and commentary; the digital Sanskrit o reading is a transcription error. Conditional a/ā + o/au → au (native ID 38), with the existing explicit boundary eligibility gate. |
+| Commentary example at the same locator | brahma + odanam → brahmaudanam matches the cited example. Whitney notes it is not found in the Taittirīya text; fixture is a commentary example, not a Saṃhitā attestation. |
+| TP X.12, Whitney printed p.231 / supplied PDF p.198, Tribhāṣyaratna | स्वरितानुदात्तसन्निपाते स्वरितम्। Commentary restricts svarita to nitya. With explicit lexical independent svarita (encoded class/subtype 7) and anudātta, either input order produces a conditional svarita overlay retaining independent subtype 1. Unknown, generic/dependent svarita, surface bars and blocked recitation states do not acquire an accent. |
+| Vājasaneyi Prātiśākhya IV.101, Madras pp.214–215 / supplied PDF pp.218–219 | Both commentaries collated; see [Gate 1 register](VARNA_v0.2_Gate1_Evidence_Register.md). Dvirvacana antecedent verified, but not generalized yama permission across a pada. Rule 06 remains unallocated. |
+
+The supplied Whitney scan SHA-256 is
+e74cc1d3953e6440bc38f4721e8d436a1ecf662df23718e479ed477b883bc003.
+The [digital TP](https://sanskritweb.net/yajurveda/tp-comb.pdf) is retained as a
+cross-check, not as the authority for the disputed X.7 glyph. No X.8–9,
+X.11, residual accent exceptions, Kāṇva nāsikya, school pitch scales,
+or slot-63 allocations are inferred. All other branch isolation remains
+strict. These are conditional textual projections, not oral certification.
+
+### Latest results
+
+| Check | Result |
+|---|---:|
+| Full Python regression, all dependencies | 122/122; zero skips |
+| VRC stress (seed 20261231) | 18,162; zero failures |
+| Profile-4 segment matrix | 2,809: 28 accepted, 2,781 blocked |
+| Other school isolation checks | 364 |
+| Detached receipt mutation rejections | 5,472/5,472 |
+| RC2-valid altered frames detected by receipt (subset) | 474/474 |
+| Diagnostic JSON-lines | 43,493 |
+| Python/C++ differential checks | 12,993; zero mismatches |
+| Actual pinned Khagola comparisons | 648/648 byte identical |
+
+The full integrity stress harness can be rerun via
+`python -m tests.vrc_stress --log /tmp/vrc-errors.jsonl`.
+[Current stress report](vrc-stress-results.json) and
+[receipt tests](../tests/test_vrc_integrity.py) are reproducible synthetic
+coverage, not Vedic textual attestations. The former 12,160-check report is
+preserved at commit bcf1fa5. No source or archived corpus frame changed; all 64
+IDs, nine masks, core registry, compiled codecs and Khagola bytes are unchanged.

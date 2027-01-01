@@ -76,7 +76,7 @@ def run():
     answers={(a,b):out for vowels,out in (((25,26),26),((27,28),28),((29,30),30))
              for a in vowels for b in vowels}
     for a in (25,26):
-        answers.update({(a,b):v for b,v in ((27,35),(28,35),(29,37),(30,37),(35,36),(36,36))})
+        answers.update({(a,b):v for b,v in ((27,35),(28,35),(29,37),(30,37),(35,36),(36,36),(37,38),(38,38))})
     frames={i:frame([i]) for i in range(53)}
     for a in frames:
         for b in frames:
@@ -116,9 +116,14 @@ def run():
              ingest('तत्स॑वि॒तुर्वरे॑ण्यं','devanagari',notation='rigvedic-bars',profile=1).wire,
              ingest(' '.join(WORDS),'devanagari',profile=1).wire]
     for raw in samples:
+        receipt=seal_frame(raw)
+        check(verify_frame(raw,receipt)==raw,'integrity_positive')
         variants=[raw[:n] for n in range(len(raw))]
         variants += [raw[:i]+bytes([raw[i]^(1<<bit)])+raw[i+1:] for i in range(len(raw)) for bit in range(8)]
         for v in variants:
+            try: verify_frame(v,receipt)
+            except IntegrityError: check(True,'integrity_rejected_mutations')
+            else: raise AssertionError('altered frame passed trusted receipt')
             try: d=decode(v,require_unique=True)
             except CodecError as e:
                 expected_rejection(lambda:accent_inventory(v),int(e.status),'codec_fault_propagation')
@@ -127,6 +132,7 @@ def run():
                     expected_rejection(lambda:accent_inventory(v),19,'vrc_blocked_valid_frames')
                 else:
                     check(tuple(x.index for x in accent_inventory(v))==tuple(i for i,t in enumerate(d.tokens) if 25<=t<=38),'valid_mutations')
+                    check(True,'valid_mutations_caught_by_receipt')
         check(raw==bytes(raw),'immutable_inputs')
     # Typed witness corruption, not phonetic or acoustic validation.
     raw=ingest(' '.join(WORDS),'devanagari',profile=1).wire

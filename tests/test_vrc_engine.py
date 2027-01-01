@@ -21,9 +21,9 @@ class VRCTests(unittest.TestCase):
                 for b in family:
                     self.assertEqual(join(a,b).projected,(family[1],))
         for a in (25,26):
-            for b,v in ((27,35),(28,35),(29,37),(30,37),(35,36),(36,36)):
+            for b,v in ((27,35),(28,35),(29,37),(30,37),(35,36),(36,36),(37,38),(38,38)):
                 self.assertEqual(join(a,b).projected,(v,))
-        for b in (31,33,37,38):
+        for b in (31,33):
             with self.assertRaises(CodecError) as e: join(25,b)
             self.assertEqual(e.exception.status,14)
         for profile in (1,2,3,5,6,7,8,9,10,11,12,128):

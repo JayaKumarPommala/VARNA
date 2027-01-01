@@ -17,11 +17,13 @@ class Join:
     accent: int | None
     accent_rule: str | None
     status: str = 'conditional-candidate'
+    accent_subtype: int | None = None
 
 # The short/long pairs whose same-quality merger is explicitly scoped here.
 FAMILIES = {25:26,26:26,27:28,28:28,29:30,30:30}
 A = (25,26)
-# No 10.7 au rule, 10.8–9 contextual r rule or general non-vowel substitutions.
+# X.7 verified in Whitney 1871 p.227 (supplied scan PDF p.196).
+# No 10.8–9 contextual r rule or general non-vowel substitutions.
 def _tp_vowel(a,b):
     if a in FAMILIES and b in FAMILIES and FAMILIES[a]==FAMILIES[b]:
         return FAMILIES[a], TP+'.2'
@@ -31,6 +33,8 @@ def _tp_vowel(a,b):
         return 37, TP+'.5'
     if a in A and b in (35,36):
         return 36, TP+'.6'
+    if a in A and b in (37,38):
+        return 38, TP+'.7'
     return None
 
 @traced
@@ -67,14 +71,18 @@ def _project_documents(x,y,eligibility,accent_basis):
                 raise CodecError(19,12,'merger has additional phonetic features')
     a,b=(_accent(len(x.tokens)-1,next((f for f in reversed(x.features) if f.index==len(x.tokens)-1),None)),
          _accent(0,next((f for f in y.features if f.index==0),None)))
-    out=None; accent_rule=None
+    out=None; accent_rule=None; subtype=None
     if accent_basis=='lexical' and a.mark not in (1,2) and b.mark not in (1,2) and not a.recitation and not b.recitation:
         if (a.svara,b.svara) in ((1,1),(1,2),(2,1)):
             out=1; accent_rule=TP+'.10'
+        # X.12 commentary (Whitney p.231, supplied PDF p.198) restricts
+        # svarita to nitya/independent. Do not infer it from a surface mark.
+        elif ((a.svara,a.subtype,b.svara,b.subtype) in ((3,1,2,0),(2,0,3,1))):
+            out=3; subtype=1; accent_rule=TP+'.12'
         # Deliberately no blanket dependent-svarita, pracaya or unmarked mapping.
     v,rule=match
-    event('join_candidate',profile=x.profile,rule=rule,accent_rule=accent_rule)
-    return Join(x.profile,x.tokens,y.tokens,x.tokens[:-1]+(v,)+y.tokens[1:],rule,out,accent_rule)
+    event('join_candidate',profile=x.profile,rule=rule,accent_rule=accent_rule,accent_subtype=subtype)
+    return Join(x.profile,x.tokens,y.tokens,x.tokens[:-1]+(v,)+y.tokens[1:],rule,out,accent_rule,accent_subtype=subtype)
 
 @traced
 def project_sakala_ekibhava(left_svara,right_svara,*,eligibility='unknown',basis='unresolved'):
