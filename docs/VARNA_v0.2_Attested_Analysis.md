@@ -257,3 +257,22 @@ The 76,221-tree replay is an engineering consistency check, not a scholarly prec
 Source rule checks: [5.4.50 and Kāśikā](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/5/5.4.50.htm), [7.4.32](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/7/7.4.32.htm), [1.4.61](https://www.bhagavadgita.org.in/panini/1/4/61), [2.2.18 and Kāśikā](https://www.sanskritam.world/vyakaranam/sutraani/2/2/18?tab=vyakhya), [7.1.37](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/7/7.1.37.htm), [3.4.21](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/3/3.4.21.htm), [3.3.158 and Kāśikā](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/3/3.3.158.htm), [5.1.119](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/5/5.1.119.htm). The native oracle tests only the scoped a-final to ī-final substitution plus literal verbal surface attachment; it does not claim complete affix realization. In particular, lexical substring matching does not exempt cvi compounds from the lyap check.
 
 The Nādabindu mixed witness shard is digest-checked at its existing Muktabodha pin, with independent locators for the verse and commentary lines 278–289. Paiṅgala's wording is corroborated by [Sanskrit Documents](https://sanskritdocuments.org/doc_upanishhat/paingala.html) and [Sanskrit Wikisource](https://sa.wikisource.org/wiki/पैङ्गलोपनिषत्); their textual independence is not asserted. No external source text is copied into the new report. Eight blockers, one new contextual candidate and two previously stored candidates are explicitly separated. The baseline remains 14,230 unresolved occurrences (8,425 clean and 5,805 marked); there is no new accent or general kṛt/taddhita coverage claim, and no archive, ID, mask or Khagola change.
+
+## Occurrence-level residual review — 2027-01-02
+
+[Search reviewed occurrences](../reader/knowledge/residual-review/index.html) · [Machine-readable manifest](../reader/knowledge/residual-review/manifest.json).
+
+All 14,230 entries in the bounded Heritage sandhi residual occurrence queue were checked against immutable UTF-8 byte spans and record SHA-256 digests. The additive receipt ledger partitions the queue without duplicate loci.
+
+| Disposition | Occurrences |
+|---|---:|
+| Contextual source-backed division candidate | 99 |
+| Sacred syllable ॐ (not ordinary morphology) | 824 |
+| Editorial Bṛhadāraṇyaka citation abbreviation बृह. | 229 |
+| Open clean | 8,326 |
+| Open marked | 4,752 |
+| Total | 14,230 |
+
+The explicit contextual candidates are पश्येम + अक्षभिः + यजत्राः (53; Ṛgveda 1.89.8 padapāṭha, 6.1.101 and lexical s/ru under 8.2.66), तत् + वक्तारम् + अवतु (18; contextual śānti, 8.2.39), and अहम् + एतम् + उपासे (28; Bṛhadāraṇyaka 2.1.2–13 and Kauṣītaki 4.2–17 independently, only with following इति, 6.1.78 and optional 8.3.19). The Bṛhadāraṇyaka commentary gloss receipt is scoped to Kāṇva 2.1.2, not applied as a Kauṣītaki textual witness. Each candidate reproduces its native surface bytes within the reviewed context; no full morphological derivation, unique parse, or Vedic accent reconstruction is claimed.
+
+Candidate-bearing coverage becomes 107,927 of 122,058 including the separately searchable overlay (baseline 107,828 unchanged); 14,131 lack such a candidate, including 1,053 separately classified non-ordinary-morphological occurrences. The remaining open linguistic queue is 13,078. The overlay does not rewrite the baseline index, archived data or any 6-bit ID, mask, or Khagola wire. The scholarly gates remain open.

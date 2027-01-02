@@ -32,6 +32,8 @@ jobs:
         run: python -m integration.compound_precision
       - name: Scoped contextual derivation receipts
         run: python -m integration.contextual_derivation
+      - name: Residual occurrence receipts
+        run: python -m integration.residual_completion
       - name: Native C bridge
         run: |
           gcc -std=c11 -Wall -Wextra -c integration/check_native.c -o /tmp/bridge.o
