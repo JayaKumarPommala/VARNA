@@ -146,3 +146,7 @@ Limits: these checks demonstrate native-ID and explicit-mark correctness for the
 Historical stale vowel postings, adjacent unresolved marks and clipped registered feature spans are covered by three new regression methods. The historical corpus gate now replays adapter-rc1 and asserts the exact bridge guard positions for every record against the existing guard ledger; fresh projection must still equal the audited corrected sequence. See [search precision](VARNA_v0.2_Engine_Integration.md#search-precision-and-immutable-historical-projections).
 
 Executed corpus check: 8,328/8,328 historical guard sets agree exactly with the ledger, totaling 38 suppressed positions in 32 records; 0 additional or missing guards, 18,709 opaque markers retained, 8,328 exact projection recoveries. [Machine-readable results](projection-precision-results.json).
+
+### Derivational precision — 2027-01-02
+
+The public workflow adds a complete independent compound candidate replay gate: 76,221 trees, 46,179 ordered groups and 213,652 junctions. Four conditional tal candidates at two actual Mahopaniṣad occurrences were checked against exact upstream DCS token/lemma witnesses and their pinned file digests. [More details](VARNA_v0.2_Attested_Analysis.md#independent-compound-and-scoped-taddhita-precision--2027-01-02). No source archives, base IDs, masks, Khagola wire or scholarly coverage counts were changed.

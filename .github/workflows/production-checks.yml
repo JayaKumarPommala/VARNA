@@ -28,6 +28,8 @@ jobs:
         run: python -m tests.corpus_integrity
       - name: Fresh projection versus frozen phonetic guard ledger
         run: python -m tests.projection_precision
+      - name: Independent compound candidate replay
+        run: python -m integration.compound_precision
       - name: Native C bridge
         run: |
           gcc -std=c11 -Wall -Wextra -c integration/check_native.c -o /tmp/bridge.o

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "layers": {
+    "attested": {
+      "leaves": 16735,
+      "junctions": 12199,
+      "rule:6.1.101": 3760,
+      "unchanged_junctions": 6817,
+      "trees": 4536,
+      "groups": 1716,
+      "forms_with_trees": 1305,
+      "rule:6.1.87": 784,
+      "rule:6.1.77": 626,
+      "rule:6.1.88": 212,
+      "candidate_rows": 6553
+    },
+    "full": {
+      "leaves": 268399,
+      "junctions": 197287,
+      "unchanged_junctions": 117169,
+      "trees": 71112,
+      "groups": 44063,
+      "forms_with_trees": 14897,
+      "rule:6.1.101": 51009,
+      "rule:6.1.77": 11921,
+      "rule:6.1.87": 14513,
+      "rule:6.1.88": 2660,
+      "rule:6.1.78": 15,
+      "candidate_rows": 22164
+    },
+    "derivation": {
+      "leaves": 4739,
+      "junctions": 4166,
+      "rule:6.1.101": 869,
+      "unchanged_junctions": 2792,
+      "trees": 573,
+      "groups": 400,
+      "forms_with_trees": 72,
+      "rule:6.1.77": 278,
+      "rule:6.1.87": 202,
+      "rule:6.1.88": 25,
+      "candidate_rows": 792
+    }
+  },
+  "total_trees": 76221,
+  "total_groups": 46179,
+  "total_junctions": 213652,
+  "scope": "structural replay only; no contextual grammatical selection; external witness contents not verified by this audit"
+}

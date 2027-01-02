@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "sutra": "5.1.119",
+  "sutra_text": "तस्य भावस्त्वतलौ",
+  "sutra_source": "https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/5/5.1.119.htm",
+  "dcs_commit": "8aeed5a1343d0e48b64eb32af8c00e8c6eb29359",
+  "forms": [
+    {
+      "form_id": 9031,
+      "work": "maha",
+      "record": 243,
+      "raw_start": 13,
+      "raw_length": 21,
+      "target_sha256": "753a966bbf16f9300a2ce69c1e10dec42ab8e93fcdfde930e7dc680eeb6cf7a3",
+      "written": "चञ्चलता",
+      "expected_iast": "cañcalatā",
+      "base": "cañcala",
+      "source_path": "Amṛtabindūpaniṣat/Amṛtabindūpaniṣat-0000-Amṛtabindūpaniṣat, 1-586.conllu",
+      "source_sha256": "fe7824c73c20a83bfa87ec5a640e4b77b243430f1fd33a26e5f00c74ceec72c8",
+      "sentence": "87053",
+      "token": "9",
+      "expected_source_form": "cañcalam",
+      "expected_source_lemma": "cañcala",
+      "candidate_count": 2,
+      "source_file_verified": true,
+      "source_features": "Case=Nom|Gender=Neut|Number=Sing"
+    },
+    {
+      "form_id": 20515,
+      "work": "maha",
+      "record": 491,
+      "raw_start": 180,
+      "raw_length": 36,
+      "target_sha256": "e94b86207ada80f98ba9015676999afe63c04d42f5347baf3798ff06065a84de",
+      "written": "निर्विकल्पता",
+      "expected_iast": "nirvikalpatā",
+      "base": "nirvikalpa",
+      "source_path": "Aṣṭasāhasrikā/Aṣṭasāhasrikā-0008-ASāh, 9-10867.conllu",
+      "source_sha256": "68fb5ab8a84a4b36334251ef960aa22cc2ee0cfc6e7631041f85600496066cd5",
+      "sentence": "655878",
+      "token": "8",
+      "expected_source_form": "nirvikalpa",
+      "expected_source_lemma": "nirvikalpa",
+      "candidate_count": 2,
+      "source_file_verified": true,
+      "source_features": "Case=Cpd"
+    }
+  ],
+  "scope": "literal scoped tal evidence, not contextual selection or general krt/taddhita coverage"
+}

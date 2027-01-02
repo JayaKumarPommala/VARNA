@@ -16,9 +16,11 @@ def member_key(n):
     return member_key(n['left'])+member_key(n['right'])
 def group_trees(trees,cap=PER_NODE):
     """Deduplicate ordered member analyses; keep distinct bracketings as witnesses."""
+    from integration.compound_precision import replay
     groups={}
     for t in trees:
-        k=member_key(t)
+        # Reject malformed rule traces or broken recursive output before publishing.
+        _,k=replay(t)
         g=groups.setdefault(k,[])
         if t not in g:g.append(t)
     keys=sorted(groups)

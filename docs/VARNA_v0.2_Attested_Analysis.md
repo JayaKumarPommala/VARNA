@@ -215,3 +215,29 @@ The [sandhi manifest](../reader/knowledge/heritage/sandhi/manifest.json) pins th
 The new layer adds 2,896 clean occurrences across 2,395 forms (8 compound and 10,967 external candidate records), reaching 107,828/122,058 (88.34%). Remaining: 8,425 clean and 5,805 marked, total 14,230. The 361 marked occurrence hypotheses are new relative to both preceding Heritage marked layers, not necessarily new relative to DCS evidence; no promotion. Bounds: 80 native segments, up to eight member leaves, eight retained candidates, and 6,000 DP states per mode and form. Repeated examinations and limits are pass events, not unique forms. Stops after first candidate-bearing pass per form; this is not an exhaustive grammatical analysis.
 
 Rebuild with `python -m integration.heritage_sandhi SOURCE_XML_GZ PINNED_PANINI_REPO` and append `integration.heritage_sandhi.db(OUT, COPY_PATH)`. The source remains separate under LGPL-LR. No change to canonical RC2 frames, 64 IDs, nine masks, Khagola or scholarly gates. The reader shows generated candidate trees and exact contextual witness pointers separately.
+
+## Independent compound and scoped taddhita precision — 2027-01-02
+
+The literal native-ID junction oracle in [compound_precision.py](../integration/compound_precision.py) checks all existing internal recursive trees before publication. It requires the complete stored rule trace, the explicit rule precondition, exact token output at each junction, valid leaf and group identity, no duplicate trees, and registered witness locator syntax where the layer supplies it. It does not select the samāsa class, infer a contextual reading, or authenticate external source files merely from their locators.
+
+| Layer | Ordered groups | Trees replayed | Internal junctions |
+| --- | ---: | ---: | ---: |
+| Initial attested | 1,716 | 4,536 | 12,199 |
+| Whole DCS overlay | 44,063 | 71,112 | 197,287 |
+| Derivational overlay | 400 | 573 | 4,166 |
+| Total | 46,179 | 76,221 | 213,652 |
+
+All recorded trees passed. No corpus candidate was deleted or promoted. The five existing literal internal junction families (6.1.101, 6.1.87, 6.1.88, 6.1.77, 6.1.78) and unchanged non-vowel-vowel junctions are audited; a different rule trace or invalid boundary must be rejected, not silently replayed using its first rule. Future candidate generation uses this independent guard in group_trees. Negative tests include an added rule, a wrong intermediate output, a forbidden unchanged vowel pair, a shorter-than-permitted leaf, malformed witness locator and an invalid savarṇa/yaṇ substitution. [Machine-readable compound report](compound-precision-results.json).
+
+### Two actual tal source checks
+
+Aṣṭādhyāyī 5.1.119: **तस्य भावस्त्वतलौ**. The Kāśikā explains the two affixes in the sense of an abstract property; its examples distinguish अश्वत्वम् and अश्वता. [Sūtra and original Sanskrit commentary](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/5/5.1.119.htm).
+
+| Archived Mahopaniṣad locus | Exact surface | Scoped base → abstract form | DCS source witness |
+| --- | --- | --- | --- |
+| Record 243 (printed 102) | चञ्चलता | cañcala → cañcalatā | Amṛtabindūpaniṣat, sent 87053 token 9; cañcalam, lemma cañcala |
+| Record 491 (printed 29) | निर्विकल्पता | nirvikalpa → nirvikalpatā | Aṣṭasāhasrikā, sent 655878 token 8; nirvikalpa, lemma nirvikalpa |
+
+Both source files were independently retrieved at DCS commit 8aeed5a1343d0e48b64eb32af8c00e8c6eb29359; their complete SHA-256 digests matched the existing manifest, and the named source rows matched the recorded base lemmas. The archive's exact target byte slices and record SHA-256 also matched. Four stored candidates (stem and conditional feminine nominative singular per surface) were checked; no contextual selection or new kṛt derivation was asserted. [Source receipts](taddhita-precision-results.json). [Replay](../integration/taddhita_precision.py) accepts the two original source files via explicit paths and verifies their full digests before reading the sentence/token rows. The DCS files are not redistributed here.
+
+The 76,221-tree replay is an engineering consistency check, not a scholarly precision percentage. The two source-backed tal candidates do not certify the broader kṛt/taddhita inventory or resolve the remaining 14,230 occurrences. The external evidence regression gate remains separate.
