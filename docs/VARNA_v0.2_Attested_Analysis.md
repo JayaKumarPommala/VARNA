@@ -276,3 +276,39 @@ All 14,230 entries in the bounded Heritage sandhi residual occurrence queue were
 The explicit contextual candidates are पश्येम + अक्षभिः + यजत्राः (53; Ṛgveda 1.89.8 padapāṭha, 6.1.101 and lexical s/ru under 8.2.66), तत् + वक्तारम् + अवतु (18; contextual śānti, 8.2.39), and अहम् + एतम् + उपासे (28; Bṛhadāraṇyaka 2.1.2–13 and Kauṣītaki 4.2–17 independently, only with following इति, 6.1.78 and optional 8.3.19). The Bṛhadāraṇyaka commentary gloss receipt is scoped to Kāṇva 2.1.2, not applied as a Kauṣītaki textual witness. Each candidate reproduces its native surface bytes within the reviewed context; no full morphological derivation, unique parse, or Vedic accent reconstruction is claimed.
 
 Candidate-bearing coverage becomes 107,927 of 122,058 including the separately searchable overlay (baseline 107,828 unchanged); 14,131 lack such a candidate, including 1,053 separately classified non-ordinary-morphological occurrences. The remaining open linguistic queue is 13,078. The overlay does not rewrite the baseline index, archived data or any 6-bit ID, mask, or Khagola wire. The scholarly gates remain open.
+
+## Independent marked replay and Sanskrit witness pass — 2027-01-02
+
+[Search the occurrence-level evidence](../reader/knowledge/residual-witness-review/index.html) · [Manifest](../reader/knowledge/residual-witness-review/manifest.json). This pass rechecked every one of the 13,078 open occurrence receipts against the immutable source record and the pinned parent ledger. It used original Sanskrit in 8 commentary shards, 3 edition witnesses, 23 mixed witnesses and 13 supplementary editions (47 works with usable contexts, 8,287 source records). No unavailable commentary is described as inspected.
+
+| Separate evidence tier | Count |
+|---|---:|
+| Clean occurrences | 8,326 |
+| Avagraha only, no feature loss | 3,640 |
+| Other marked / unsupported | 1,112 |
+| Exact-context eligible (eight phonemes each side) | 5,141 |
+| Same-work whole-written-unit matches | 653 |
+| Of these, explicit internal written whitespace boundaries | 100 |
+| Previously generated marked candidate paths independently replayed | 7,431 / 7,561 |
+| Occurrences with a replayed conditional marked candidate | 1,872 |
+| Both a same-work witness and a replayed marked candidate | 133 |
+| Newly verified scoped contextual divisions | 84 |
+| Residual linguistic occurrences without a contextual candidate after this pass | 12,994 |
+
+The replay operates on native IDs and preserves avagraha 55, uses bounded explicit junction rule sequences, and rejects unsupported paths from the independent success count rather than dropping a feature. 130 paths did not pass the restricted independent replay; this is not proof that those source-based hypotheses are invalid. Source-matching preserves unknown and accent-bearing positions as barriers; it ignores whitespace only, never guesses an accent or removes an avagraha. A matching context or a written boundary does not establish a unique grammatical reading.
+
+Seven scoped division families reproduce the exact written stream in the following original passages (representative edition links, with each local source locus independently checked):
+
+| Surface | Scoped division | Occurrences | Witness |
+|---|---|---:|---|
+| विष्णोर्यत्परमं | विष्णोः + यत् + परमम् (following पदम् required) | 10 | [Ṛgveda 1.22.21 padapāṭha](https://vedshala.org/rigveda/1/22/21) |
+| इदममृतमिदं | इदम् + अमृतम् + इदम् (following ब्रह्म required) | 12 | [Bṛhadāraṇyaka 2.5.2](https://upanishads.org.in/u/brihadaranyaka/p/2.5.2), repeated Madhu passages |
+| यश्चायमध्यात्मं | यः + च + अयम् + अध्यात्मं | 12 | [Bṛhadāraṇyaka 2.5.5](https://upanishads.org.in/u/brihadaranyaka/p/2.5.5), Madhu passages |
+| एतमेवमुपास्ते | एतम् + एवम् + उपास्ते | 9 | [Bṛhadāraṇyaka 2.1.2](https://upanishads.org.in/u/brihadaranyaka/p/2.1.2), repeated 2.1.4–12 |
+| तेजोमयोऽमृतमयः | तेजोमयः + अमृतमयः | 15 | [Bṛhadāraṇyaka 2.5.2](https://upanishads.org.in/u/brihadaranyaka/p/2.5.2), Madhu passages |
+| पुरुषोऽयमेव | पुरुषः + अयम् + एव | 13 | same Madhu passage |
+| योऽयमात्मा | यः + अयम् + आत्मा | 13 | same Madhu passage |
+
+The aḥ + a path is narrowly scoped to lexical -as via Aṣṭādhyāyī 8.2.66, 6.1.113, 6.1.87 and 6.1.109; the [Kāśikā on 6.1.109](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/6/6.1.109.htm) requires pada-final e/o before short a. The Viṣṇu and idam cases require the actual right consonantal context for anusvāra (8.3.23). The yaś-ca case uses s/ru, visarga, sibilant substitution and ścutva (8.2.66, 8.3.15, 8.3.34, 8.4.40), followed by savarṇa length under 6.1.101. These are divisions of the preserved surface, not exhaustive derivations of every component. The Bṛhadāraṇyaka Kāṇva commentary shard is independently checksum-verified during witness traversal; its gloss is never substituted for the mūla.
+
+Additive candidate-bearing coverage is now 108,011 / 122,058 (88.49%; original baseline remains 107,828). Of the 12,994 still-open linguistic occurrences, 8,283 are clean and 4,711 are marked. The 1,053 separately classified non-ordinary-morphological occurrences remain outside this count. Do not add 1,872 conditional marked candidates or 653 exact-context matches to the scoped coverage: these categories overlap, and the 84 new occurrences are the only promotion to the contextual division tier in this pass. All 64 IDs, the nine masks, original frames and Khagola wire are untouched.

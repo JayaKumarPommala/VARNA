@@ -156,3 +156,7 @@ The scoped contextual derivation gate checks the unresolved queue digest, exact 
 ### Residual occurrence receipt gate
 
 The public regression includes exact archive span coverage, contextual rejection, native replay and published evidence digest checks for the additive residual review. Scope and counts are in [the searchable ledger](../reader/knowledge/residual-review/index.html). This is not a claim of complete Sanskrit analysis or a change to the production scholarly gates.
+
+### Residual witness replay gate
+
+The additive [witness/replay audit](../reader/knowledge/residual-witness-review/index.html) adds an independent native-ID marked-junction oracle, whole-written-unit comparison with eight-token same-work context, and complete occurrence receipts. Unknown glyphs and undecoded accents remain barriers. New tests cover archive partition, exact scoped replay, avagraha preconditions, accent barriers, witness byte spans, conditional path replay and generated HTML. The external dependency-required release runner remains unavailable unless its pinned Pāṇini checkout, DCS corpus, Heritage XML and Khagola library are supplied; public CI is not a substitute for that gate.
