@@ -312,3 +312,50 @@ Seven scoped division families reproduce the exact written stream in the followi
 The aḥ + a path is narrowly scoped to lexical -as via Aṣṭādhyāyī 8.2.66, 6.1.113, 6.1.87 and 6.1.109; the [Kāśikā on 6.1.109](https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/6/6.1.109.htm) requires pada-final e/o before short a. The Viṣṇu and idam cases require the actual right consonantal context for anusvāra (8.3.23). The yaś-ca case uses s/ru, visarga, sibilant substitution and ścutva (8.2.66, 8.3.15, 8.3.34, 8.4.40), followed by savarṇa length under 6.1.101. These are divisions of the preserved surface, not exhaustive derivations of every component. The Bṛhadāraṇyaka Kāṇva commentary shard is independently checksum-verified during witness traversal; its gloss is never substituted for the mūla.
 
 Additive candidate-bearing coverage is now 108,011 / 122,058 (88.49%; original baseline remains 107,828). Of the 12,994 still-open linguistic occurrences, 8,283 are clean and 4,711 are marked. The 1,053 separately classified non-ordinary-morphological occurrences remain outside this count. Do not add 1,872 conditional marked candidates or 653 exact-context matches to the scoped coverage: these categories overlap, and the 84 new occurrences are the only promotion to the contextual division tier in this pass. All 64 IDs, the nine masks, original frames and Khagola wire are untouched.
+
+## Shared Pāṇini documents and attested recursive chart
+
+The shared **Panini_Computational_Research** folder was inspected: SOURCE_REGISTRY, COVERAGE_LEDGER, MECHANISM_MASTER, RULE_DEPENDENCIES and PANINI_COMPUTATIONAL_ARCHITECTURE. These explicitly distinguish provisional mechanisms from verified primary text (33 verified text records in the early ledger, zero complete pāda audits). They are useful dependency research, not sufficient to authorize all sūtras.
+
+The shared **Sanskrit_reverse_engine.zip** (SHA-256 `7065dbc9783b283b2b52164929a478e5cc7c5ca3dfa0bb77a9de1971b069fcf1`) was retrieved and its SHA256SUMS checked. All ten bundled reverse-engine tests passed. Its `sutranI.tsv` SHA-256 exactly matches the earlier VARṆA sūtra-source pin `4e1cbc419a7e83278bcf8ecc5babbb0a85e6ed842ace09920b8cda4f0c8cc74e`. The bundle's corpus ranker, root recipes, hand-set weights and finite paradigms are explicitly incomplete: a ranked or generated form is not primary Sanskrit attestation. No private bundle or learned weights are republished.
+
+The pinned [khagola-panini advanced derivation module](https://github.com/JayaKumarPommala/khagola-panini/blob/aba3c2da1f81c2dd813bb7a90798413067a68b8c/sanskrit-engine/sanskrit_engine/advanced_041.py) was inspected directly. It licenses a small subset of kṛt relations, with explicitly enumerated roots for each affix (e.g. bhū/kṛ for ktvā, kṛ for tṛc/tavya, paṭh for anīyar). Its ordinary abstract-property taddhita implementation is limited to short-a bases and tva/tal; descendant realization is limited to nara/dakṣa in that module. The separate purpose and possession pathways are dispatched by the package initializer. These limitations cannot be removed safely by suffix guessing; this change extends the VARṆA-side recursive search, not the upstream Pāṇini package or its scholarly coverage.
+
+### Native recursive search
+
+The new [recursive evidence interface](../reader/knowledge/recursive-evidence/index.html) uses the independently retrieved Sanskrit-Vedic test split (Git blob `e5254651453d43bc1ff297231ad412b191ef14d0`, 2,709 sentences). All source bytes were verified against the Git blob, and the receipt includes exact source token identifiers, Sanskrit forms, lemmas and annotation fields. The source layer is [separately attributed](../reader/knowledge/recursive-evidence/ATTRIBUTION.md) under CC BY-SA 4.0. The training corpus retrieval failed; the result is not an exhaustive Sanskrit lexicon.
+
+A native-ID dynamic chart enumerates both binary branchings, retains all witnessed lexical alternatives for selected leaves, uses distinct initial compound and final independent lexical roles, and verifies forward junctions. Recursion is bounded by strictly shrinking surface length rather than a fixed three/eight-member cutoff. It distinguishes search exhaustion within this finite grammar from resource/candidate truncation (80-token input ceiling; 6,000 states per mode; eight materialized trees, overflow explicitly signaled). No single-vowel leaf or marked-accent deletion is permitted. Candidate paths are not semantic compound classifications.
+
+Original Sanskrit rules consulted in the pinned `sutranI.tsv`:
+
+| Rule | Sanskrit | Executed scope |
+|---|---|---|
+| 6.1.77 | इको यणचि | yaṇ |
+| 6.1.78 | एचोऽयवायावः | ay/av transitions |
+| 6.1.87 | आद्गुणः | guṇa |
+| 6.1.88 | वृद्धिरेचि | vṛddhi |
+| 6.1.101 | अकः सवर्णे दीर्घः | homorganic vowel coalescence |
+| 6.1.109 | एङः पदान्तादति | pūrvarūpa, avagraha preserved |
+| 8.2.66 / 6.1.113 / 6.1.87 / 6.1.109 | ससजुषो रुँः / अतो रोरप्लुतादप्लुते / आद्गुणः / एङः पदान्तादति | narrowly witnessed saḥ/yaḥ + a; no arbitrary visarga-to-s reconstruction |
+| 8.2.39 / 8.4.55 | झलां जशोऽन्ते / खरि च | restricted stop junction replay |
+
+Additional stop, nasal and sibilant transitions use the existing independently checked native oracle, not an asserted comprehensive śākhā sandhi implementation.
+
+| Residual result | Occurrences |
+|---|---:|
+| Context-supported written division | 4 |
+| Conditional candidate only | 419 |
+| Search limited without candidate | 327 |
+| No path in audited finite scope | 11,130 |
+| Other marked (not analysed phonologically) | 1,112 |
+| Outside supported native subinventory | 2 |
+| **Total** | **12,994** |
+
+The chart examined 10,039 distinct eligible forms, visited 826,955 states, and produced candidates for 255 forms. 271 of the candidate-bearing occurrences overlap the previous marked replay evidence; do not add conditional findings to contextual coverage.
+
+Four divisions match whole written units in the prior same-work commentary witness layer with eight native tokens on both sides AND independently replay from source-attested lexical members: कुर्यात् सा (Yogatattva), पुरस्तात् स (Śāṇḍilya), स्यात् सर्वेषु (Nārada-parivrājaka and Sannyāsa). These are exact divisions, not unique syntactic parses or proof of an affix. The four context receipts carry the existing commentary record digest and byte locator and the treebank leaf witnesses.
+
+Updated contextual candidate-bearing coverage: **108,015 / 122,058**; **12,990** linguistic occurrences remain (8,279 clean, 4,711 marked); separately classified non-ordinary occurrences: 1,053. No new complete kṛt/taddhita or Vedic-accent rules are claimed. All 64 native IDs, nine masks, original archive frames, and Khagola wire remain unchanged.
+
+Reproduce with `python -m integration.recursive_evidence /path/to/sa_vedic-ud-test.conllu` (checks source and rebuilt receipt) or `python -m integration.recursive_evidence` (offline receipt, witness native and forward replay checks). See the source-linked manifest and full occurrence-level receipt in the research interface.
