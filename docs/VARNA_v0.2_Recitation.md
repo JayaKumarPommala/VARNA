@@ -394,3 +394,7 @@ The full integrity stress harness can be rerun via
 coverage, not Vedic textual attestations. The former 12,160-check report is
 preserved at commit bcf1fa5. No source or archived corpus frame changed; all 64
 IDs, nine masks, core registry, compiled codecs and Khagola bytes are unchanged.
+
+## Śrutisvara (श्रुतिस्वर) — phonetic realization
+
+The new source-scoped realization layer and recording-audit interface are documented in [Śrutisvara](VARNA_v0.2_Srutisvara.md). Existing schedules and codecs remain unchanged.
