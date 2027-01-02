@@ -150,3 +150,5 @@ Executed corpus check: 8,328/8,328 historical guard sets agree exactly with the 
 ### Derivational precision — 2027-01-02
 
 The public workflow adds a complete independent compound candidate replay gate: 76,221 trees, 46,179 ordered groups and 213,652 junctions. Four conditional tal candidates at two actual Mahopaniṣad occurrences were checked against exact upstream DCS token/lemma witnesses and their pinned file digests. [More details](VARNA_v0.2_Attested_Analysis.md#independent-compound-and-scoped-taddhita-precision--2027-01-02). No source archives, base IDs, masks, Khagola wire or scholarly coverage counts were changed.
+
+The scoped contextual derivation gate checks the unresolved queue digest, exact work/record/byte coordinates, native replay, audited source context and the Nādabindu commentary shard; it reproduces the public review report and HTML without changing any baseline analysis shard. It rejects unreviewed cvi inputs and incorrect source anchors. Eight ktvā spellings are retained as lyap blockers, not normalized or accepted through suffix matching. Run `python -m integration.contextual_derivation` from the repository root.
